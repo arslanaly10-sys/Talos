@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { Dict } from "@/content/en";
 import { Scribble } from "./Scribble";
-import { ArrowDown, Chip, Cloud, Lock, Wheel } from "./Icons";
+import { SplitButton } from "./SplitButton";
+import { Chip, Cloud, Lock, Wheel } from "./Icons";
 
 /** A floating object: outer handles position + tilt, inner bobs. */
 function Float({ pos, rot, delay = 0, children, mobile = false }: { pos: string; rot: number; delay?: number; children: React.ReactNode; mobile?: boolean }) {
@@ -119,9 +119,7 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
             <div className="hidden text-end font-mono text-xs leading-relaxed text-muted uppercase sm:block">
               {t.hero.stats}<br />{t.hero.stats2}
             </div>
-            <Link href="#services" className="flex h-13 items-center gap-2.5 rounded-full border-2 border-ink px-6 py-3 font-semibold transition-colors hover:bg-ink hover:text-white">
-              {t.hero.cta} <ArrowDown size={14} />
-            </Link>
+            <SplitButton href="#services" tone="outline" icon="down">{t.hero.cta}</SplitButton>
           </div>
         </div>
       </div>

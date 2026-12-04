@@ -5,9 +5,10 @@ import { getI18n } from "@/lib/i18n";
 import { services, type ServiceSlug } from "@/content/en";
 import { Eyebrow, SectionHead } from "@/components/Section";
 import { ServiceRows } from "@/components/Blocks";
-import { Check, serviceIcon, ArrowUpRight } from "@/components/Icons";
+import { Check, serviceIcon } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { Scribble } from "@/components/Scribble";
+import { SplitButton } from "@/components/SplitButton";
 import { Approach } from "@/components/Approach";
 
 const isService = (s: string): s is ServiceSlug => (services as readonly string[]).includes(s);
@@ -46,10 +47,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
             </h1>
             <p className="mt-10 text-2xl font-medium text-ink">{d.short}</p>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{d.intro}</p>
-            <Link href={`/${locale}/contact?service=${slug}`} className="mt-10 inline-flex h-14 items-center gap-3 rounded-full bg-ink ps-7 pe-2 font-semibold text-white hover:bg-bronze-deep">
-              {t.nav.cta}
-              <span className="flex size-10 items-center justify-center rounded-full bg-bronze"><ArrowUpRight /></span>
-            </Link>
+            <SplitButton href={`/${locale}/contact?service=${slug}`} tone="ink" size="lg" className="mt-10">{t.nav.cta}</SplitButton>
           </div>
           <div className="relative mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center">
             <div className="absolute inset-0 rounded-full border-2 border-dashed border-line" />

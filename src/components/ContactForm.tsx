@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Dict } from "@/content/en";
-import { ArrowUpRight, Check } from "./Icons";
+import { Check } from "./Icons";
+import { SplitButton } from "./SplitButton";
 
 type Props = { f: Dict["contactPage"]["form"]; services: { slug: string; name: string }[]; locale: "en" | "ar" };
 
@@ -66,14 +67,9 @@ export function ContactForm({ f, services, locale }: Props) {
         {f.consent}
       </label>
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="inline-flex h-14 items-center gap-3 rounded-full bg-ink ps-7 pe-2 font-semibold text-white transition-colors hover:bg-bronze-deep disabled:opacity-60"
-        >
+        <SplitButton type="submit" tone="ink" size="lg" disabled={status === "sending"}>
           {status === "sending" ? f.sending : f.submit}
-          <span className="flex size-10 items-center justify-center rounded-full bg-bronze"><ArrowUpRight /></span>
-        </button>
+        </SplitButton>
         {status === "error" && <p role="alert" className="font-medium text-[#B42318]">{f.error}</p>}
       </div>
     </form>

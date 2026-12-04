@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { Dict } from "@/content/en";
-import { ArrowUpRight, Chip, Cloud, Lock, Shield, Wheel } from "./Icons";
+import { Chip, Cloud, Lock, Shield, Wheel } from "./Icons";
 import { Scribble } from "./Scribble";
+import { SplitButton } from "./SplitButton";
 
 /* ---------- Mosaic tiles (Talos's own tech "photos") ---------- */
 
@@ -102,21 +102,8 @@ export function CtaTicket({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
           </h2>
           <p className="mx-auto mt-9 max-w-md text-base leading-relaxed text-ink-2 sm:text-lg">{t.cta.body}</p>
 
-          <div className="mt-9 flex items-center justify-center gap-1.5">
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex h-13 items-center rounded-full bg-bronze px-7 py-3.5 font-semibold text-white transition-colors hover:bg-bronze-deep"
-            >
-              {t.cta.button}
-            </Link>
-            <Link
-              href={`/${locale}/contact`}
-              aria-label={t.cta.button}
-              tabIndex={-1}
-              className="flex size-13 items-center justify-center rounded-full bg-bronze text-white transition-transform hover:rotate-45 hover:bg-bronze-deep"
-            >
-              <ArrowUpRight size={18} />
-            </Link>
+          <div className="mt-9 flex justify-center">
+            <SplitButton href={`/${locale}/contact`}>{t.cta.button}</SplitButton>
           </div>
 
           <p className="mt-6 text-sm text-muted">
