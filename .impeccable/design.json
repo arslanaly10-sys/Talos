@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T17:05:47+00:00",
+  "title": "Design System: Talos",
+  "extensions": {
+    "colorMeta": {
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#f6f4ef",
+        "tonalRamp": [
+          "#2d2920",
+          "#4d4533",
+          "#726546",
+          "#988657",
+          "#afa079",
+          "#c3baa2",
+          "#d9d5c9",
+          "#f4f3f0"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "#efece4",
+        "tonalRamp": [
+          "#2c2920",
+          "#4c4534",
+          "#706548",
+          "#95855a",
+          "#ad9f7b",
+          "#c2b9a3",
+          "#d9d5c9",
+          "#f4f3f1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule Stone",
+        "canonical": "#d9d5cb",
+        "tonalRamp": [
+          "#2a2823",
+          "#474339",
+          "#686150",
+          "#8a8066",
+          "#a39a85",
+          "#bcb6a9",
+          "#d6d3cc",
+          "#f3f3f1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Guardian Ink",
+        "canonical": "#0f1115",
+        "tonalRamp": [
+          "#22252a",
+          "#383d47",
+          "#4f5769",
+          "#65718b",
+          "#848ea4",
+          "#a9afbc",
+          "#cccfd6",
+          "#f1f2f3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#3a3f4a",
+        "tonalRamp": [
+          "#232529",
+          "#3a3e45",
+          "#525865",
+          "#6a7386",
+          "#888fa0",
+          "#abb0ba",
+          "#cdd0d5",
+          "#f1f2f3"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#5a5f6b",
+        "tonalRamp": [
+          "#242528",
+          "#3c3e44",
+          "#555963",
+          "#6e7482",
+          "#8b909c",
+          "#adb0b8",
+          "#cfd0d4",
+          "#f2f2f3"
+        ]
+      },
+      "bronze": {
+        "role": "primary",
+        "displayName": "Guardian Bronze",
+        "canonical": "#b8732e",
+        "tonalRamp": [
+          "#342618",
+          "#5b4024",
+          "#8a5c2d",
+          "#bd7832",
+          "#cf9459",
+          "#d6b28f",
+          "#e3d1bf",
+          "#f6f2ee"
+        ]
+      },
+      "bronze-deep": {
+        "role": "primary",
+        "displayName": "Forged Bronze",
+        "canonical": "#8a5420",
+        "tonalRamp": [
+          "#352618",
+          "#5d3f23",
+          "#8c5b2b",
+          "#c07630",
+          "#d19357",
+          "#d8b28d",
+          "#e4d1bf",
+          "#f6f2ee"
+        ]
+      },
+      "bronze-light": {
+        "role": "primary",
+        "displayName": "Molten Bronze",
+        "canonical": "#e8b07a",
+        "tonalRamp": [
+          "#372616",
+          "#603f1f",
+          "#935b25",
+          "#ca7626",
+          "#d9934f",
+          "#ddb288",
+          "#e6d1bc",
+          "#f7f2ee"
+        ]
+      },
+      "volt": {
+        "role": "secondary",
+        "displayName": "Volt Pen",
+        "canonical": "#2f5bff",
+        "tonalRamp": [
+          "#0f193e",
+          "#12256e",
+          "#0e2fa9",
+          "#0435ec",
+          "#325cf6",
+          "#7790ee",
+          "#b3c0ef",
+          "#eceff9"
+        ]
+      },
+      "volt-soft": {
+        "role": "secondary",
+        "displayName": "Volt Wash",
+        "canonical": "#dce3ff",
+        "tonalRamp": [
+          "#0f183e",
+          "#12246e",
+          "#0e2da9",
+          "#0432ec",
+          "#3259f6",
+          "#778fee",
+          "#b3bfef",
+          "#eceef9"
+        ]
+      },
+      "marker": {
+        "role": "tertiary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#3e330f",
+          "#6e5812",
+          "#a9850e",
+          "#ecb504",
+          "#f6c832",
+          "#eed277",
+          "#efe1b3",
+          "#f9f6ec"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0a0b0e",
+        "tonalRamp": [
+          "#22242a",
+          "#383c47",
+          "#4f5569",
+          "#656e8b",
+          "#848ca4",
+          "#a9aebc",
+          "#cccfd6",
+          "#f1f2f3"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#15171c",
+        "tonalRamp": [
+          "#23252a",
+          "#393d46",
+          "#515767",
+          "#677188",
+          "#868ea2",
+          "#aaafbb",
+          "#cdcfd5",
+          "#f1f2f3"
+        ]
+      },
+      "graphite-2": {
+        "role": "neutral",
+        "displayName": "Graphite Rule",
+        "canonical": "#2a2c33",
+        "tonalRamp": [
+          "#242529",
+          "#3b3d44",
+          "#545863",
+          "#6d7283",
+          "#8a8f9d",
+          "#adafb8",
+          "#ced0d4",
+          "#f2f2f3"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#f2efe8",
+        "tonalRamp": [
+          "#2d2920",
+          "#4d4533",
+          "#716446",
+          "#988558",
+          "#af9f79",
+          "#c3b9a2",
+          "#d9d4c9",
+          "#f4f3f0"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#b9b4aa",
+        "tonalRamp": [
+          "#292724",
+          "#44413b",
+          "#635e54",
+          "#837c6d",
+          "#9d978a",
+          "#b8b4ad",
+          "#d4d2ce",
+          "#f3f2f2"
+        ]
+      },
+      "signal": {
+        "role": "tertiary",
+        "displayName": "Signal Cyan",
+        "canonical": "#3fe0d0",
+        "tonalRamp": [
+          "#153734",
+          "#1e615a",
+          "#249489",
+          "#24ccbb",
+          "#4ddacc",
+          "#87ded5",
+          "#bce7e2",
+          "#eef7f6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5c5c5c",
+          "#787878",
+          "#949494",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Hero TALOS and footer sign-off only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Inner page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the CTA headline."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names, card titles, stats."
+      },
+      "body-lg": {
+        "displayName": "Body Lg",
+        "purpose": "Section intros."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and form fields."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono uppercase eyebrows and metadata."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "One short handwritten aside per section."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 24px 40px -20px rgba(15,17,21,0.35)",
+        "purpose": "Floating hero cards and objects."
+      },
+      {
+        "name": "float-deep",
+        "value": "0 24px 40px -20px rgba(15,17,21,0.45)",
+        "purpose": "Dark floating objects."
+      },
+      {
+        "name": "bronze-glow",
+        "value": "0 30px 40px -20px rgba(110,63,18,0.6)",
+        "purpose": "Bronze orbs."
+      },
+      {
+        "name": "nav-rest",
+        "value": "0 8px 24px -18px rgba(15,17,21,0.3)",
+        "purpose": "Nav pill at rest."
+      },
+      {
+        "name": "nav-scrolled",
+        "value": "0 12px 32px -16px rgba(15,17,21,0.35)",
+        "purpose": "Nav pill after scroll."
+      },
+      {
+        "name": "ticket",
+        "value": "0 40px 80px -30px rgba(0,0,0,0.7)",
+        "purpose": "CTA ticket over mosaic."
+      },
+      {
+        "name": "paper-edge",
+        "value": "0 1px 0 #e4e0d6",
+        "purpose": "The only shadow on flat cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "scale 0.96, 150ms ease-out",
+        "purpose": "Pressed buttons; never when disabled."
+      },
+      {
+        "name": "ease-swap",
+        "value": "cubic-bezier(0.2, 0, 0, 1) 300ms",
+        "purpose": "Arrow swap and spark turn in the split button."
+      },
+      {
+        "name": "color",
+        "value": "150ms ease-out",
+        "purpose": "Hover fills and border changes."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + translateY(28px), 800ms cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Scroll reveal of sections and rows."
+      },
+      {
+        "name": "draw",
+        "value": "stroke-dash 1.6s cubic-bezier(.6,.1,.2,1)",
+        "purpose": "Scribbles drawing in once."
+      },
+      {
+        "name": "bob",
+        "value": "translateY(-14px), 6s ease-in-out infinite",
+        "purpose": "Floating hero objects."
+      },
+      {
+        "name": "marquee",
+        "value": "translateX(-50%), 40s linear infinite",
+        "purpose": "Marker marquee band; reverses in RTL."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Split Button — Bronze",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action: label pill plus arrow-and-spark pill, Forged Bronze fill, ink on hover.",
+      "html": "<a href=\"#\" class=\"ds-split ds-bronze\"><span class=\"p l\">Start a project</span><span class=\"p i\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 11 3M5 3h6v6\"/></svg><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2\"/></svg></span></a>",
+      "css": ".ds-split{display:inline-flex;align-items:center;gap:4px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;transition:scale .15s ease-out}.ds-split:active{scale:.96}.ds-split:focus-visible{outline:3px solid var(--color-volt,#2f5bff);outline-offset:3px;border-radius:9999px}.ds-split span.p{display:flex;align-items:center;height:52px;border-radius:9999px;border:2px solid;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}.ds-split .l{padding:0 24px}.ds-split .i{gap:8px;padding:0 14px 0 16px}.ds-split .i svg:last-child{transition:transform .3s cubic-bezier(.2,0,0,1)}.ds-split:hover .i svg:last-child{transform:rotate(90deg)}.ds-bronze span.p{background:#8a5420;border-color:#8a5420;color:#fff}.ds-bronze:hover span.p{background:#0f1115;border-color:#0f1115}"
+    },
+    {
+      "name": "Split Button — Ink",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on parchment pages and forms; turns Forged Bronze on hover.",
+      "html": "<a href=\"#\" class=\"ds-split ds-ink\"><span class=\"p l\">Send message</span><span class=\"p i\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 11 3M5 3h6v6\"/></svg><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2\"/></svg></span></a>",
+      "css": ".ds-split{display:inline-flex;align-items:center;gap:4px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;transition:scale .15s ease-out}.ds-split:active{scale:.96}.ds-split:focus-visible{outline:3px solid var(--color-volt,#2f5bff);outline-offset:3px;border-radius:9999px}.ds-split span.p{display:flex;align-items:center;height:52px;border-radius:9999px;border:2px solid;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}.ds-split .l{padding:0 24px}.ds-split .i{gap:8px;padding:0 14px 0 16px}.ds-split .i svg:last-child{transition:transform .3s cubic-bezier(.2,0,0,1)}.ds-split:hover .i svg:last-child{transform:rotate(90deg)}.ds-ink span.p{background:#0f1115;border-color:#0f1115;color:#fff}.ds-ink:hover span.p{background:#8a5420;border-color:#8a5420}"
+    },
+    {
+      "name": "Split Button — Outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action, 2px ink outline, fills ink on hover.",
+      "html": "<a href=\"#\" class=\"ds-split ds-outline\"><span class=\"p l\">Explore services</span><span class=\"p i\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 11 3M5 3h6v6\"/></svg><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2\"/></svg></span></a>",
+      "css": ".ds-split{display:inline-flex;align-items:center;gap:4px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;transition:scale .15s ease-out}.ds-split:active{scale:.96}.ds-split:focus-visible{outline:3px solid var(--color-volt,#2f5bff);outline-offset:3px;border-radius:9999px}.ds-split span.p{display:flex;align-items:center;height:52px;border-radius:9999px;border:2px solid;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}.ds-split .l{padding:0 24px}.ds-split .i{gap:8px;padding:0 14px 0 16px}.ds-split .i svg:last-child{transition:transform .3s cubic-bezier(.2,0,0,1)}.ds-split:hover .i svg:last-child{transform:rotate(90deg)}.ds-outline span.p{background:transparent;border-color:#0f1115;color:#0f1115}.ds-outline:hover span.p{background:#0f1115;color:#fff}"
+    },
+    {
+      "name": "Eyebrow",
+      "kind": "chip",
+      "refersTo": "eyebrow",
+      "description": "Bronze dot plus uppercase mono label above every section title.",
+      "html": "<div class=\"ds-eyebrow\"><span></span>Our services</div>",
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:10px;font:400 12px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#5a5f6b}.ds-eyebrow span{width:8px;height:8px;border-radius:9999px;background:#b8732e}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, Rule Stone border, ink border and volt ring on focus.",
+      "html": "<label class=\"ds-field\">Work email<input class=\"ds-input\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field{display:block;font:500 14px/1.4 Inter,system-ui,sans-serif;color:#0f1115}.ds-input{display:block;margin-top:8px;width:100%;box-sizing:border-box;border:1px solid #d9d5cb;background:#fff;border-radius:16px;padding:14px 16px;font:400 16px Inter,system-ui,sans-serif;color:#0f1115;outline:none;transition:border-color .15s ease-out}.ds-input:hover{border-color:#a9a497}.ds-input:focus-visible{border-color:#0f1115;box-shadow:0 0 0 3px #fff,0 0 0 6px #2f5bff}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating white pill nav with Sand active link and ink CTA.",
+      "html": "<nav class=\"ds-nav\"><b>Talos</b><span class=\"ds-links\"><a href=\"#\" class=\"on\">Home</a><a href=\"#\">Services</a><a href=\"#\">Work</a></span><a href=\"#\" class=\"ds-cta\">Start a project</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 8px 0 20px;background:#fff;border-radius:9999px;box-shadow:0 8px 24px -18px rgba(15,17,21,.3);font:500 15px Inter,system-ui,sans-serif}.ds-nav b{font:800 17px Unbounded,system-ui,sans-serif}.ds-links{display:flex;gap:4px}.ds-links a{color:#0f1115;text-decoration:none;padding:10px 16px;border-radius:9999px;transition:background-color .15s ease-out}.ds-links a:hover,.ds-links a.on{background:#efece4}.ds-cta{display:flex;align-items:center;height:44px;padding:0 20px;border-radius:9999px;background:#0f1115;color:#fff;font-weight:600;text-decoration:none;transition:background-color .15s ease-out}.ds-cta:hover{background:#8a5420}.ds-nav a:focus-visible{outline:3px solid #2f5bff;outline-offset:3px}"
+    },
+    {
+      "name": "Service Row",
+      "kind": "custom",
+      "description": "Numbered list row: number, icon tile, display name, summary, outlined arrow circle.",
+      "html": "<a href=\"#\" class=\"ds-row\"><span class=\"n\">01</span><span class=\"t\">AI Automation</span><span class=\"a\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11 11 3M5 3h6v6\"/></svg></span></a>",
+      "css": ".ds-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 16px;border-block:1px solid #d9d5cb;color:#0f1115;text-decoration:none;transition:background-color .15s ease-out}.ds-row:hover{background:#fff}.ds-row .n{font:400 14px 'JetBrains Mono',monospace;color:#5a5f6b}.ds-row .t{font:800 30px/1.1 Unbounded,system-ui,sans-serif;letter-spacing:-.025em}.ds-row .a{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:9999px;border:2px solid #0f1115;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}.ds-row:hover .a{background:#b8732e;border-color:#b8732e;color:#fff}.ds-row:focus-visible{outline:3px solid #2f5bff;outline-offset:3px}"
+    },
+    {
+      "name": "Stat Cell (Night)",
+      "kind": "card",
+      "refersTo": "card-night",
+      "description": "Huge exact number with a bronze suffix on Graphite.",
+      "html": "<div class=\"ds-stat\"><div class=\"v\">800<span>+</span></div><div class=\"l\">Engineers &amp; specialists</div></div>",
+      "css": ".ds-stat{background:#15171c;border-radius:24px;padding:40px}.ds-stat .v{font:900 72px/1 Unbounded,system-ui,sans-serif;letter-spacing:-.025em;color:#f2efe8}.ds-stat .v span{color:#b8732e}.ds-stat .l{margin-top:16px;font:400 16px Inter,system-ui,sans-serif;color:#b9b4aa}"
+    },
+    {
+      "name": "Certification Seal Card",
+      "kind": "card",
+      "refersTo": "card-paper",
+      "description": "White paper card with a round 3px ink seal; flat with a 1px paper edge.",
+      "html": "<div class=\"ds-cert\"><div class=\"s\"><b>ISO</b><small>27001</small></div><p>Information security</p></div>",
+      "css": ".ds-cert{display:flex;flex-direction:column;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 0 #e4e0d6;font:400 14px Inter,system-ui,sans-serif;color:#3a3f4a}.ds-cert .s{display:flex;flex-direction:column;align-items:center;justify-content:center;width:80px;height:80px;border-radius:9999px;border:3px solid #0f1115;color:#0f1115}.ds-cert b{font:800 16px Unbounded,system-ui,sans-serif}.ds-cert small{font:400 11px 'JetBrains Mono',monospace}.ds-cert p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bronze Guardian",
+    "overview": "Talos is named after the bronze guardian of Greek myth, the first intelligent machine, built to protect. The system works the same way: a solid, warm, watchful structure that enterprise buyers can trust, with a human hand visibly at work on top of it. Bronze is the metal, parchment and night are the ground it stands on, and a yellow marker, a blue pen loop and handwritten notes are the engineer's marks that keep it from feeling cold.\n\nThe energy comes from a creative-studio layout, toned for technology leaders: a giant wordmark, oversized extra-bold headlines, technical objects (chips, shields, terminals, uptime bars, certificate seals) floating around them, and bold hand-drawn scribbles that draw themselves in. Light parchment sections alternate with near-black night sections, so long pages read in chapters. Motion is medium: things bob, reveal and draw, but nothing performs for its own sake.\n\nSecurity and evidence anchor the look. Certifications appear as round seals, numbers appear huge and exact, and every decorative object is something Talos actually works with. Arabic is an equal: every layout mirrors in right-to-left, and only the Latin TALOS wordmark stays fixed.",
+    "keyCharacteristics": [
+      "Giant Unbounded wordmark and extra-bold display headlines with tight tracking.",
+      "Warm parchment light sections alternating with night-black dark sections.",
+      "Bronze as the brand metal, volt blue and marker yellow as hand-drawn accents.",
+      "Bold marker scribbles (loops, underlines, sparks, bolts, arrows) that draw on load.",
+      "Floating 3D-feeling tech objects with soft drop shadows; everything else is flat.",
+      "Chunky, fully rounded pill controls with 2px ink outlines.",
+      "Mono uppercase labels with a bronze dot, like annotations on a spec sheet.",
+      "Full RTL mirroring; Latin wordmark stays fixed."
+    ],
+    "rules": [
+      {
+        "name": "The Forged Fill Rule",
+        "body": "White text never sits on Guardian Bronze. Any bronze surface that carries text uses Forged Bronze (about 6:1); Guardian Bronze (about 3.3:1) is for graphics, icons and large display type.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Pens Rule",
+        "body": "Volt Pen and Highlighter Yellow are marks, not surfaces. They draw, underline, outline and highlight. The exceptions are full-bleed bands (the marquee, one case tint, mosaic tiles), which act like a single pen stroke across the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Chapter Rule",
+        "body": "Pages alternate parchment and night sections; two dark chapters never sit next to each other without a light one between, except the closing CTA running into the footer.",
+        "section": "colors"
+      },
+      {
+        "name": "The Arabic Equal Rule",
+        "body": "On the Arabic site, display text switches to IBM Plex Sans Arabic at 700 with no negative tracking, because Unbounded has no Arabic glyphs. Only the TALOS wordmark stays in Unbounded and stays left-to-right.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Hand Rule",
+        "body": "Handwriting appears at most once per section, as a short aside. It never carries information a reader needs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lifted Objects Rule",
+        "body": "If it does not float, it does not cast a shadow. Hover on rows and cards changes colour (white fill, ink fill), never elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** fill bronze surfaces that carry text with Forged Bronze (#8a5420), never Guardian Bronze.",
+      "**Do** put a bronze-dot mono eyebrow above every section title.",
+      "**Do** use scribbles sparingly: one or two per screen, on the words that matter.",
+      "**Do** make every floating object something Talos actually works with or holds (chips, shields, terminals, seals, uptime charts).",
+      "**Do** keep controls as full pills with 2px ink outlines and at least 44px targets.",
+      "**Do** write layout with logical properties and check every change in Arabic.",
+      "**Do** keep focus rings as a 3px Volt Pen outline.",
+      "**Do** gate movement (translate, bob, draw, reveal) behind reduced-motion; colour changes and the 0.96 press stay."
+    ],
+    "donts": [
+      "**Don't** add shadows to flat cards, rows or inputs; only floating objects lift.",
+      "**Don't** set body text in Highlighter Yellow, Volt Pen or Signal Cyan.",
+      "**Don't** use Unbounded for Arabic text or mirror the TALOS wordmark.",
+      "**Don't** show client logos, case studies, testimonials or contact details that have not been provided; use the bracketed placeholders.",
+      "**Don't** introduce new hues; extend with tints of the existing palette.",
+      "**Don't** copy another brand's style from `design-references/` directly."
+    ]
+  }
+}
