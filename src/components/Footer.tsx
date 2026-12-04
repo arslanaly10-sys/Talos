@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { Dict } from "@/content/en";
 import { services } from "@/content/en";
-import { ArrowUpRight } from "./Icons";
-import { Scribble } from "./Scribble";
+import { CtaTicket } from "./CtaTicket";
 
 async function copyrightYear() {
   "use cache";
@@ -13,24 +12,7 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
   const p = (path = "") => `/${locale}${path}`;
   return (
     <footer className="relative overflow-hidden bg-night text-bone">
-      {/* CTA */}
-      <section className="mx-auto max-w-[1328px] px-6 pt-28 pb-20 text-center sm:px-10 lg:pt-36">
-        <h2 className="font-display relative mx-auto inline-block text-5xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
-          {t.cta.title}
-          <Scribble variant="underline" className="absolute -bottom-7 start-0 h-5 w-full text-marker" />
-        </h2>
-        <p className="mx-auto mt-12 max-w-xl text-lg text-ash">{t.cta.body}</p>
-        <Link
-          href={p("/contact")}
-          className="mt-10 inline-flex h-14 items-center gap-3 rounded-full bg-bone ps-7 pe-2 text-lg font-semibold text-ink transition-colors hover:bg-bronze-light"
-        >
-          {t.cta.button}
-          <span className="flex size-10 items-center justify-center rounded-full bg-bronze text-white"><ArrowUpRight /></span>
-        </Link>
-        <p className="mt-6 text-sm text-ash">
-          {t.cta.orEmail} <span className="text-bone underline decoration-bronze underline-offset-4">{t.contactInfo.email}</span>
-        </p>
-      </section>
+      <CtaTicket t={t} locale={locale} />
 
       {/* Columns */}
       <div className="mx-auto grid max-w-[1328px] grid-cols-2 gap-10 border-t border-graphite-2 px-6 py-14 sm:px-10 md:grid-cols-4">

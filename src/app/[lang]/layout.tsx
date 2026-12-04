@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import { display, sans, mono, arabic } from "@/lib/fonts";
+import { display, sans, mono, arabic, hand } from "@/lib/fonts";
 import { getI18n, dirOf, locales } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { t, locale } = await getI18n();
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${sans.variable} ${mono.variable} ${arabic.variable} antialiased`}>
+    <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${sans.variable} ${mono.variable} ${arabic.variable} ${hand.variable} antialiased`}>
       <body className="min-h-screen font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
           {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}

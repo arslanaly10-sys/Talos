@@ -23,6 +23,7 @@
 
   --font-display: var(--font-unbounded), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), var(--font-arabic), cursive;
   --font-mono: var(--font-mono-jb), var(--font-arabic), ui-monospace, monospace;
 
   --animate-bob: bob 6s ease-in-out infinite;

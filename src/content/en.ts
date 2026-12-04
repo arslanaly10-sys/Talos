@@ -146,6 +146,7 @@ const en = {
     ],
   },
   cta: {
+    eyebrow: "Ready when you are",
     title: "Let's build together.",
     body: "Tell us what you're building — or what keeps you up at night. A senior engineer will reply within one business day.",
     button: "Start a project",
