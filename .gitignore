@@ -43,3 +43,4 @@ next-env.d.ts
 # local-only tool settings
 .claude/settings.local.json
 .impeccable/config.local.json
+*.log
