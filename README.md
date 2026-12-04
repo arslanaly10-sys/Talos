@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Talos — website
 
-## Getting Started
+Bilingual (English / Arabic, RTL) marketing site for **Talos** — AI, cloud & cybersecurity engineering.
+Built with Next.js 16 (App Router, Cache Components) and Tailwind CSS 4.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000  → redirects to /en or /ar
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|---|---|
+| `src/content/en.ts`, `src/content/ar.ts` | **All site copy.** Edit text here. Arabic must keep the same shape as English. |
+| `src/app/[lang]/…` | Pages: home, services (+5 service pages), work, insights, about, careers, contact, legal |
+| `src/components/` | Hero, header, footer, scribbles, section blocks, contact form |
+| `src/app/api/contact/route.ts` | Sends contact-form submissions to HubSpot |
+| `src/proxy.ts` | Redirects `/` to `/en` or `/ar` from the browser language |
+| `src/app/globals.css` | Brand colours (Palette A "Bronze Guardian"), fonts, animations |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Placeholders to replace before launch
 
-## Learn More
+Search the content files for `[` — every placeholder is in square brackets:
+email, phone, offices, delivery-hub cities, careers email, case studies, client logos, legal policy text.
 
-To learn more about Next.js, take a look at the following resources:
+## HubSpot contact form
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. In HubSpot → Marketing → Forms, create a form with fields: `firstname`, `lastname`, `email`, `company`, `phone`, `message`.
+2. Copy the **Portal ID** and **Form GUID** (from the form's embed code).
+3. Set them as environment variables (locally in `.env.local`, and in Vercel → Project → Settings → Environment Variables):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+HUBSPOT_PORTAL_ID=12345678
+HUBSPOT_FORM_GUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
 
-## Deploy on Vercel
+Without them the form shows an error message and the API returns 503.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the GitHub repo in Vercel (framework: Next.js, no extra settings), add the two HubSpot variables, deploy.

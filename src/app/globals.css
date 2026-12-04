@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Talos — Palette A "Bronze Guardian" */
+@theme {
+  --color-parchment: #f6f4ef;
+  --color-sand: #efece4;
+  --color-line: #d9d5cb;
+  --color-ink: #0f1115;
+  --color-ink-2: #3a3f4a;
+  --color-muted: #5a5f6b;
+  --color-bronze: #b8732e;
+  --color-bronze-deep: #8a5420;
+  --color-bronze-light: #e8b07a;
+  --color-volt: #2f5bff;
+  --color-volt-soft: #dce3ff;
+  --color-marker: #ffd23f;
+  --color-night: #0a0b0e;
+  --color-graphite: #15171c;
+  --color-graphite-2: #2a2c33;
+  --color-bone: #f2efe8;
+  --color-ash: #b9b4aa;
+  --color-signal: #3fe0d0;
+
+  --font-display: var(--font-unbounded), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-jb), var(--font-arabic), ui-monospace, monospace;
+
+  --animate-bob: bob 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[dir="rtl"] {
+  --font-sans: var(--font-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+html[dir="rtl"] body { font-family: var(--font-arabic), var(--font-inter), sans-serif; }
+/* Arabic headings use Plex Arabic (Unbounded has no Arabic glyphs) */
+html[dir="rtl"] .font-display:not(.wordmark) { font-family: var(--font-arabic), sans-serif; letter-spacing: 0; font-weight: 700; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+html[dir="rtl"] .animate-marquee { animation-direction: reverse; }
+@keyframes draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+
+.scribble { stroke-dasharray: 1400; animation: draw 1.6s cubic-bezier(.6,.1,.2,1) both; }
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+html { scroll-behavior: smooth; }
+body { background: var(--color-parchment); color: var(--color-ink); }
+::selection { background: var(--color-marker); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-volt); outline-offset: 3px; }

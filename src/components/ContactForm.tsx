@@ -1,0 +1,81 @@
+"use client";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import type { Dict } from "@/content/en";
+import { ArrowUpRight, Check } from "./Icons";
+
+type Props = { f: Dict["contactPage"]["form"]; services: { slug: string; name: string }[]; locale: "en" | "ar" };
+
+const field = "mt-2 w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-base outline-none transition-colors focus:border-ink";
+
+export function ContactForm({ f, services, locale }: Props) {
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  // Preselect the service from ?service=… (links from service pages).
+  useEffect(() => {
+    const s = new URLSearchParams(window.location.search).get("service");
+    if (s && serviceRef.current && services.some((x) => x.slug === s)) serviceRef.current.value = s;
+  }, [services]);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const serviceName = services.find((s) => s.slug === data.service)?.name ?? data.service;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, service: serviceName, locale, pageUri: window.location.href, pageName: document.title }),
+      });
+      if (!res.ok) throw new Error();
+      setStatus("ok");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "ok") {
+    return (
+      <div role="status" className="flex flex-col items-start gap-5 rounded-3xl bg-white p-10 shadow-[0_1px_0_#E4E0D6]">
+        <span className="flex size-14 items-center justify-center rounded-full bg-bronze text-white"><Check size={26} /></span>
+        <p className="text-2xl font-semibold">{f.success}</p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="grid gap-5 rounded-3xl bg-white p-6 shadow-[0_1px_0_#E4E0D6] sm:grid-cols-2 sm:p-10">
+      <label className="text-sm font-medium">{f.firstName} *<input name="firstname" required autoComplete="given-name" className={field} /></label>
+      <label className="text-sm font-medium">{f.lastName} *<input name="lastname" required autoComplete="family-name" className={field} /></label>
+      <label className="text-sm font-medium">{f.email} *<input name="email" type="email" required autoComplete="email" dir="ltr" className={`${field} text-start`} /></label>
+      <label className="text-sm font-medium">{f.company} *<input name="company" required autoComplete="organization" className={field} /></label>
+      <label className="text-sm font-medium">{f.phone}<input name="phone" type="tel" autoComplete="tel" dir="ltr" className={`${field} text-start`} /></label>
+      <label className="text-sm font-medium">{f.service} *
+        <select ref={serviceRef} name="service" required defaultValue="" className={field}>
+          <option value="" disabled>{f.servicePlaceholder}</option>
+          {services.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+          <option value="other">{f.other}</option>
+        </select>
+      </label>
+      <label className="text-sm font-medium sm:col-span-2">{f.message} *<textarea name="message" required rows={5} className={field} /></label>
+      <label className="flex items-start gap-3 text-sm text-ink-2 sm:col-span-2">
+        <input type="checkbox" name="consent" value="yes" required className="mt-0.5 size-5 accent-bronze" />
+        {f.consent}
+      </label>
+      <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex h-14 items-center gap-3 rounded-full bg-ink ps-7 pe-2 font-semibold text-white transition-colors hover:bg-bronze-deep disabled:opacity-60"
+        >
+          {status === "sending" ? f.sending : f.submit}
+          <span className="flex size-10 items-center justify-center rounded-full bg-bronze"><ArrowUpRight /></span>
+        </button>
+        {status === "error" && <p role="alert" className="font-medium text-[#B42318]">{f.error}</p>}
+      </div>
+    </form>
+  );
+}
