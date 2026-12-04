@@ -44,16 +44,22 @@ html[dir="rtl"] .animate-marquee { animation-direction: reverse; }
 
 .scribble { stroke-dasharray: 1400; animation: draw 1.6s cubic-bezier(.6,.1,.2,1) both; }
 
-/* Scroll reveal (see components/Reveal.tsx) */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
+/* Scroll reveal (see components/Reveal.tsx). Content starts hidden only once
+   the inline script in the layout has confirmed JavaScript runs. */
+html.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+html.js .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  html.js .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto !important; }
 }
 
 html { scroll-behavior: smooth; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, summary { text-wrap: pretty; }
+/* Connected Arabic script must not be letter-spaced */
+html[dir="rtl"] .uppercase, html[dir="rtl"] .font-mono { letter-spacing: 0; }
 body { background: var(--color-parchment); color: var(--color-ink); }
 ::selection { background: var(--color-marker); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-volt); outline-offset: 3px; }

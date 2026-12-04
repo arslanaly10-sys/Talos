@@ -30,35 +30,23 @@ const en = {
     switchLabel: "Switch to Arabic",
     menu: "Menu",
     close: "Close",
+    mainLabel: "Main",
+    homeLabel: "Talos home",
   },
   hero: {
-    tagline: "AI, cloud and software — engineered to protect.",
-    leftA: "Build boldly.",
-    leftB: "Stay protected.",
-    stats: "17+ years · 800+ engineers",
-    stats2: "4 global delivery hubs",
+    tagline: "AI, cloud and software, engineered to protect.",
+    position: "Enterprise AI, cloud, software and cybersecurity engineering for teams across the GCC, North America and Europe.",
+    proof: "17+ years · 800+ engineers · 4 global delivery hubs",
+    certs: "ISO 27001 and SOC 2 Type II certified",
     cta: "Explore services",
     cards: {
-      threat: "Threat blocked",
-      threatSub: "auto-response",
-      ai: "AI inference",
-      uptime: "Uptime",
-      pipeline: "ML pipeline · live",
+      ai: "AI agents",
+      pipeline: "Data pipeline · live",
       cloud: "AWS · Azure · GCP",
-      terminal1: "k8s cluster ready",
+      terminal1: "build passed",
       terminal2: "zero-trust enforced",
     },
   },
-  marquee: [
-    "AI Automation",
-    "AI & Data",
-    "Cloud & DevOps",
-    "App Development",
-    "Cybersecurity",
-    "MLOps",
-    "Zero Trust",
-    "Cloud Migration",
-  ],
   home: {
     servicesEyebrow: "What we do",
     servicesTitle: "Five disciplines. One guardian.",
@@ -66,8 +54,9 @@ const en = {
       "From the first model to the last firewall rule, we design, build and protect the systems your business runs on.",
     viewService: "View service",
     allServices: "All services",
-    statsEyebrow: "Who we are",
-    statsTitle: "Built over 17 years. Trusted by teams that can't afford downtime.",
+    securityLabel: "Security layer",
+    statsEyebrow: "Evidence",
+    statsTitle: "Built over 17 years. Independently verified.",
     stats: [
       { value: "17", suffix: "+", label: "Years building digital solutions" },
       { value: "800", suffix: "+", label: "Engineers & specialists" },
@@ -75,39 +64,35 @@ const en = {
       { value: "4", suffix: "", label: "Global delivery hubs" },
     ],
     workEyebrow: "Selected work",
-    workTitle: "Proof, not promises.",
+    workTitle: "Selected work.",
     workAll: "See all work",
     logosTitle: "Trusted by technology leaders",
     whyEyebrow: "Why Talos",
     whyTitle: "Built for production. Not for the slide deck.",
     why: [
       {
-        title: "AI engineers, not just data scientists",
-        body: "We ship production-ready AI with clean data pipelines and measurable business impact — not demos that die after the pilot.",
-      },
-      {
-        title: "Product mindset",
-        body: "Every solution starts from real users and clear business goals, so it keeps creating value long after launch day.",
-      },
-      {
-        title: "Delivery you can plan around",
-        body: "Short, focused cycles keep scope, risk and quality under control from planning all the way to production.",
-      },
-      {
-        title: "Deep industry know-how",
-        body: "FinTech, Healthcare, Logistics and the public sector — we know the regulations and the real-world limits from day one.",
-      },
-      {
-        title: "Global scale, local care",
-        body: "Distributed teams across time zones let you scale fast without slowing delivery or hurting performance.",
-      },
-      {
         title: "Secure by design",
-        body: "Security is built into design, development and deployment — so your systems stay protected as they grow.",
+        body: "Security is part of every design, build and deployment, held to the same standard as our own certifications.",
+        proof: "ISO 27001 · SOC 2 Type II",
+      },
+      {
+        title: "Production AI, not pilots",
+        body: "AI engineers who ship systems into production, with clean data pipelines and measurable business impact.",
+        proof: "AWS Advanced Consulting Partner · Microsoft · Google Cloud",
+      },
+      {
+        title: "Scale, around the clock",
+        body: "Engineers and specialists across four delivery hubs, so work keeps moving in every time zone.",
+        proof: "800+ engineers · 4 delivery hubs",
+      },
+      {
+        title: "Built for the GCC",
+        body: "A full Arabic and English experience, knowledge of regional regulation, and working hours that overlap with yours.",
+        proof: "GCC · North America · Europe",
       },
     ],
     certsEyebrow: "Certified & partnered",
-    certsTitle: "Independently verified. Seriously secure.",
+    certsTitle: "Independently verified.",
     certs: [
       { name: "ISO 27001", detail: "Information Security Management" },
       { name: "SOC 2 Type II", detail: "Security, Availability, Confidentiality" },
@@ -117,27 +102,27 @@ const en = {
       { name: "Forbes", detail: "Technology Council Member" },
     ],
     faqEyebrow: "FAQ",
-    faqTitle: "Questions, answered.",
+    faqTitle: "What buyers ask us.",
     faq: [
       {
-        q: "What should I look for in a technology partner for custom software?",
-        a: "Look for proven delivery at your scale, security built into the process (we hold ISO 27001 and SOC 2 Type II), engineers who have shipped to production, and a clear engagement model. We offer dedicated teams, offshore development centres, fixed-price projects and hybrid models.",
+        q: "How can we work with Talos?",
+        a: "Four ways: a dedicated team that works as an extension of yours, an offshore development centre run by us, a fixed-price project with clear scope, or hybrid delivery that mixes onsite and remote engineers.",
       },
       {
-        q: "How can AI make my operations more efficient?",
-        a: "AI removes repetitive work, speeds up decisions and spots patterns people miss. We start with a focused proof of concept on one high-value workflow, measure the impact, then scale what works into production.",
+        q: "What happens after we send a brief?",
+        a: "A senior engineer replies within one business day. We then start with discovery: workshops and audits to understand your goals, systems, risks and constraints.",
       },
       {
-        q: "What is cloud migration, and why should I consider it?",
-        a: "Cloud migration moves your applications and data from on-premise servers to platforms like AWS, Azure or Google Cloud. It usually means better scalability, resilience and cost control — and it is the foundation for most modern AI work.",
+        q: "How do you handle security and compliance?",
+        a: "Security is part of design, development and deployment, not an add-on. Talos holds ISO 27001 and SOC 2 Type II certifications, and our cybersecurity team covers risk assessment, penetration testing, cloud security and compliance.",
       },
       {
-        q: "How long does a cloud migration take?",
-        a: "It depends on the size and complexity of your estate. A focused workload can move in weeks; a full enterprise migration is planned in phases over several months. We give you a clear roadmap and timeline after the assessment.",
+        q: "Can you take our AI from pilot to production?",
+        a: "Yes. We start with a focused proof of concept on one high-value workflow, measure the impact, then scale what works into production with the data pipelines and MLOps to keep it running.",
       },
       {
-        q: "How does migrating to the cloud affect data security?",
-        a: "Done properly, it improves it. We design encryption, identity and access control, network isolation, monitoring and compliance in from the start, and keep them enforced as your environment grows.",
+        q: "Do you migrate and run cloud platforms?",
+        a: "Yes, across AWS, Azure and Google Cloud: strategy, migration, Kubernetes and DevOps, cost optimisation, and managed cloud with 24/7 support. A focused workload can move in weeks; a full enterprise migration is planned in phases.",
       },
       {
         q: "Do you work with companies in the GCC, US and Europe?",
@@ -148,7 +133,7 @@ const en = {
   cta: {
     eyebrow: "Ready when you are",
     title: "Let's build together.",
-    body: "Tell us what you're building — or what keeps you up at night. A senior engineer will reply within one business day.",
+    body: "Tell us what you're building, or what keeps you up at night. A senior engineer will reply within one business day.",
     button: "Start a project",
     orEmail: "or write to us at",
   },
@@ -161,7 +146,7 @@ const en = {
     terms: "Terms of Service",
     cookies: "Cookie Policy",
     rights: "All rights reserved.",
-    blurb: "AI, cloud and software — engineered to protect.",
+    blurb: "AI, cloud and software, engineered to protect.",
   },
   contactInfo: {
     email: "[EMAIL — e.g. hello@yourdomain.com]",
@@ -194,6 +179,7 @@ const en = {
   },
   serviceDetails: {
     "ai-automation": {
+      security: "Built on our ISO 27001 and SOC 2 controls",
       name: "AI Automation",
       short: "Automate the work that slows your teams down.",
       intro:
@@ -209,8 +195,9 @@ const en = {
       outcomes: ["Less manual work", "Faster decisions", "Proven ROI before you scale"],
     },
     "ai-data": {
+      security: "Governed data, monitored models",
       name: "AI & Data",
-      short: "Turn your data into decisions — and models into products.",
+      short: "Turn your data into decisions, and models into products.",
       intro:
         "Reliable data foundations, machine learning that ships, and the MLOps to keep it running. We make your data trustworthy, useful and ready for AI.",
       capabilities: [
@@ -224,8 +211,9 @@ const en = {
       outcomes: ["Trusted, governed data", "Models in production", "Clear dashboards for leaders"],
     },
     "cloud-devops": {
+      security: "Multi-cloud security and compliance built in",
       name: "Cloud & DevOps",
-      short: "Secure, scalable cloud — without the surprise bills.",
+      short: "Secure, scalable cloud without the surprise bills.",
       intro:
         "Strategy, migration and day-to-day operations across AWS, Azure and Google Cloud. We modernise your infrastructure, automate delivery and keep costs under control.",
       capabilities: [
@@ -240,6 +228,7 @@ const en = {
       outcomes: ["Less downtime", "Faster releases", "Lower cloud spend"],
     },
     "app-development": {
+      security: "Automated QA before every release",
       name: "App Development",
       short: "Web, mobile and SaaS products people love to use.",
       intro:
@@ -255,6 +244,7 @@ const en = {
       outcomes: ["Faster time to market", "Better user experience", "Code that scales"],
     },
     cybersecurity: {
+      security: "Threat detection and 24/7 response",
       name: "Cybersecurity",
       short: "Find the risks early. Stop the attacks fast.",
       intro:
@@ -275,6 +265,7 @@ const en = {
     title: "Selected work.",
     intro: "Real projects for real clients. Full case studies are on the way.",
     placeholderNote: "[Case study details to be added]",
+    logoPlaceholder: "[Client logo]",
     cases: [
       { industry: "FinTech", service: "Cybersecurity", title: "[Client name] — [project headline]" },
       { industry: "Healthcare", service: "AI & Data", title: "[Client name] — [project headline]" },

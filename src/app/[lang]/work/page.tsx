@@ -17,7 +17,7 @@ export default async function Work() {
       <section className="px-6 pb-28 sm:px-10">
         <div className="mx-auto max-w-[1328px]">
           <WorkGrid t={t} />
-          <div className="mt-28"><LogoStrip title={t.home.logosTitle} /></div>
+          <div className="mt-28"><LogoStrip title={t.home.logosTitle} placeholder={t.workPage.logoPlaceholder} /></div>
         </div>
       </section>
     </>

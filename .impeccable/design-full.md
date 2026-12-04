@@ -56,6 +56,16 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
+  nav:
+    fontFamily: "Inter, IBM Plex Sans Arabic, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.4
+  micro:
+    fontFamily: "JetBrains Mono, IBM Plex Sans Arabic, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "JetBrains Mono, IBM Plex Sans Arabic, ui-monospace, monospace"
     fontSize: "12px"
@@ -177,7 +187,7 @@ A warm metal-on-paper palette: bronze and ink carry the brand, two bright accent
 - **Volt Wash** (volt-soft): the pale tint of volt for chart bars and quiet blue surfaces.
 
 ### Tertiary
-- **Highlighter Yellow** (marker): the underline scribble under headlines, the marquee band, text selection, the open state of FAQ toggles. It highlights; it never carries body text.
+- **Highlighter Yellow** (marker): the underline scribble under headlines, text selection, the open state of FAQ toggles. It highlights; it never carries body text.
 - **Signal Cyan** (signal): terminal success lines and chip icons on dark surfaces only. It reads as a system status light.
 
 ### Neutral
@@ -195,7 +205,7 @@ A warm metal-on-paper palette: bronze and ink carry the brand, two bright accent
 ### Named Rules
 **The Forged Fill Rule.** White text never sits on Guardian Bronze. Any bronze surface that carries text uses Forged Bronze (about 6:1); Guardian Bronze (about 3.3:1) is for graphics, icons and large display type.
 
-**The Two Pens Rule.** Volt Pen and Highlighter Yellow are marks, not surfaces. They draw, underline, outline and highlight. The exceptions are full-bleed bands (the marquee, one case tint, mosaic tiles), which act like a single pen stroke across the page.
+**The Two Pens Rule.** Volt Pen and Highlighter Yellow are marks, not surfaces. They draw, underline, outline and highlight. The exceptions are one case tint and the CTA mosaic tiles, which act like a single pen stroke across the page.
 
 **The Chapter Rule.** Pages alternate parchment and night sections; two dark chapters never sit next to each other without a light one between, except the closing CTA running into the footer.
 
@@ -215,7 +225,9 @@ A warm metal-on-paper palette: bronze and ink carry the brand, two bright accent
 - **Title** (800, 24–36px, 1.1): service names in rows, card titles, big stat numbers use 900.
 - **Body large** (400, 18–20px, 1.625): section intros, max about 42rem (max-w-2xl).
 - **Body** (400, 16px, 1.5): everything else, including form fields.
-- **Label** (400, 12px, 0.16em, uppercase mono): eyebrows with a bronze dot, metadata, footer column titles.
+- **Nav** (500, 15px): navigation links and compact controls.
+- **Micro** (400, 12px mono, no tracking): readouts inside decorative objects (terminal lines, card captions). 12px is the floor for any visible text.
+- **Label** (400, 12px, 0.16em, uppercase mono): eyebrows with a bronze dot, metadata, footer column titles. Tracking drops to 0 on the Arabic site, because connected script must not be letter-spaced.
 - **Hand** (700, 24–30px): a single short line of handwritten warmth above a headline, in Guardian Bronze.
 
 ### Named Rules
@@ -225,9 +237,9 @@ A warm metal-on-paper palette: bronze and ink carry the brand, two bright accent
 
 ## Layout
 
-Content sits in a 1328px container with 24px side padding on mobile, 40px on tablet and 56px on large screens. Sections breathe: roughly 96px vertical padding on mobile and up to 144px on desktop. Headlines sit left (start) with intros capped near 42rem; full-bleed elements (hero, marquee, CTA mosaic, footer wordmark) break the container on purpose.
+Content sits in a 1328px container with 24px side padding on mobile, 40px on tablet and 56px on large screens. Sections breathe: roughly 96px vertical padding on mobile and up to 144px on desktop. Headlines sit left (start) with intros capped near 42rem; full-bleed elements (hero, CTA mosaic, footer wordmark) break the container on purpose.
 
-The hero is a full-viewport stage: the wordmark centred at about a third of the height, tech objects floating around it (most hidden below 1024px), a tagline under it and a bottom row with the promise on the start side and stats plus the primary action on the end side. Lists are big numbered rows separated by rules (number, icon tile, name, summary, arrow), not card grids. Dark sections use grids of cards separated by 1px Graphite Rule gaps inside one rounded container. Work cases stagger: every second card drops 80px.
+The hero is a full-viewport stage: the wordmark centred at about a third of the height, five floating objects around it (one per service: AI chip, data pipeline, cloud, deploy terminal, bronze lock; only the lock shows below 1024px), the promise and a plain positioning line under it, and a bottom row with the proof line and certifications on the start side and "Start a project" plus "Explore services" on the end side. Lists are big numbered rows separated by rules (number, icon tile, name, summary, arrow), not card grids. Dark sections use grids of cards separated by 1px Graphite Rule gaps inside one rounded container. Work cases stagger: every second card drops 80px.
 
 Every layout uses logical properties (start/end, ps/pe, ms/me) so it mirrors in Arabic. Directional icons (arrows) flip in RTL; non-directional ones do not.
 
@@ -248,7 +260,7 @@ Flat by default, with lifted objects. Paper and night sections, rows, cards and 
 
 ## Shapes
 
-Round and friendly at the edges, solid in the middle. Controls are full pills (9999px). Cards and grids use 24px corners, icon tiles and inputs 16px, floating hero cards 18px. The CTA ticket is the one near-square object (6px), with punched holes and dashed tear lines to read as a pass. Circles carry meaning: certification seals, arrow buttons, toggle buttons and orbs. Outlines are 2px Guardian Ink on interactive outlines and 3px on seals; hairlines are 1px Rule Stone.
+Round and friendly at the edges, solid in the middle. Controls are full pills (9999px). Cards and grids use 24px corners, icon tiles and inputs 16px, floating hero cards 18px. The CTA ticket is the one near-square object (6px), with real punched holes (masked cut-outs that show the mosaic behind) and dashed tear lines to read as a pass. Circles carry meaning: certification seals, arrow buttons, toggle buttons and orbs. Outlines are 2px Guardian Ink on interactive outlines and 3px on seals; hairlines are 1px Rule Stone.
 
 Hand-drawn scribbles are the irregular counterpoint: loose, heavy strokes (7–14 units in their viewBox) with round caps, drawing in with a stroke-dash animation.
 
@@ -269,7 +281,8 @@ Chunky and confident: full pills, bold labels, big targets.
 
 ### Cards / Containers
 - **Paper card:** white, 24px corners, Paper edge shadow, 24px padding, centred content (certifications).
-- **Night grid:** one 24px-rounded container in Graphite Rule, cells in Graphite or Night with 32–40px padding, separated by 1px gaps (stats, why-us).
+- **Night grid:** one 24px-rounded container in Graphite Rule, cells in Graphite or Night with 32–40px padding, separated by 1px gaps (stats). Certification seals sit below it on Graphite cards in the same dark evidence chapter.
+- **Claim row (why us):** no card; a 2px ink rule on top, a display title, one sentence, and a bronze-deep proof line with a shield icon naming the evidence. Never more than four.
 - **Case card:** tinted full-colour panels (ink, volt, bronze, marker) with a faint 48px grid texture and mono metadata.
 - **Floating hero card:** white, 18px corners, Float shadow, gentle 6s bob.
 
@@ -284,10 +297,10 @@ Chunky and confident: full pills, bold labels, big targets.
 - **Mobile:** an ink menu button opens a full-screen night menu with large links and a full-width bronze contact pill.
 
 ### Scribbles (signature)
-Hand-drawn SVG marks in five shapes: loop, underline, spark, bolt, arrow. Underline in Highlighter Yellow under key headlines; loop in Volt Pen; spark and bolt in Guardian Bronze. They draw in over 1.6s once, never loop.
+Hand-drawn SVG marks in five shapes: loop, underline, spark, bolt, arrow. Underline in Highlighter Yellow under key headlines; loop in Volt Pen; spark and bolt in Guardian Bronze. They draw in over 1.6s once, never loop. The hero carries two: the underline and one bronze spark. Never place a bolt near the lock or shield objects; it reads as a breach.
 
 ### CTA Ticket (signature)
-A parchment ticket (6px corners, punched holes and dashed tear lines on both sides) centred over a mosaic of Talos tech tiles under a 40% night tint. Contents: a handwritten line, a headline with a yellow underline, one sentence, the split button and an email line.
+A parchment ticket (6px corners, punched holes and dashed tear lines on both sides) centred over a mosaic of Talos tech tiles under a 65% night tint. Contents: a handwritten line, a headline with a yellow underline, one sentence, the split button and, once a real address exists, an email link.
 
 ## Do's and Don'ts
 
@@ -295,7 +308,7 @@ A parchment ticket (6px corners, punched holes and dashed tear lines on both sid
 - **Do** fill bronze surfaces that carry text with Forged Bronze (#8a5420), never Guardian Bronze.
 - **Do** put a bronze-dot mono eyebrow above every section title.
 - **Do** use scribbles sparingly: one or two per screen, on the words that matter.
-- **Do** make every floating object something Talos actually works with or holds (chips, shields, terminals, seals, uptime charts).
+- **Do** make every floating object stand for a service Talos delivers, and never print a metric on it that is not backed by evidence.
 - **Do** keep controls as full pills with 2px ink outlines and at least 44px targets.
 - **Do** write layout with logical properties and check every change in Arabic.
 - **Do** keep focus rings as a 3px Volt Pen outline.
@@ -305,6 +318,6 @@ A parchment ticket (6px corners, punched holes and dashed tear lines on both sid
 - **Don't** add shadows to flat cards, rows or inputs; only floating objects lift.
 - **Don't** set body text in Highlighter Yellow, Volt Pen or Signal Cyan.
 - **Don't** use Unbounded for Arabic text or mirror the TALOS wordmark.
-- **Don't** show client logos, case studies, testimonials or contact details that have not been provided; use the bracketed placeholders.
+- **Don't** show client logos, case studies, testimonials or contact details that have not been provided. Placeholder content stays off the home page and conversion moments; it may appear only on its own page (for example /work).
 - **Don't** introduce new hues; extend with tints of the existing palette.
 - **Don't** copy another brand's style from `design-references/` directly.

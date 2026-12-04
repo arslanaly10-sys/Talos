@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T17:06:36+00:00",
+  "generatedAt": "2026-12-04T17:22:22+00:00",
   "title": "Design System: Talos",
   "extensions": {
     "colorMeta": {
@@ -322,6 +322,14 @@
       "hand": {
         "displayName": "Hand",
         "purpose": "One short handwritten aside per section."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Navigation links and compact controls."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Readouts inside decorative objects; 12px floor for visible text."
       }
     },
     "shadows": [
@@ -511,7 +519,7 @@
       },
       {
         "name": "The Two Pens Rule",
-        "body": "Volt Pen and Highlighter Yellow are marks, not surfaces. They draw, underline, outline and highlight. The exceptions are full-bleed bands (the marquee, one case tint, mosaic tiles), which act like a single pen stroke across the page.",
+        "body": "Volt Pen and Highlighter Yellow are marks, not surfaces. They draw, underline, outline and highlight. The exceptions are one case tint and the CTA mosaic tiles, which act like a single pen stroke across the page.",
         "section": "colors"
       },
       {
@@ -539,7 +547,7 @@
       "**Do** fill bronze surfaces that carry text with Forged Bronze (#8a5420), never Guardian Bronze.",
       "**Do** put a bronze-dot mono eyebrow above every section title.",
       "**Do** use scribbles sparingly: one or two per screen, on the words that matter.",
-      "**Do** make every floating object something Talos actually works with or holds (chips, shields, terminals, seals, uptime charts).",
+      "**Do** make every floating object stand for a service Talos delivers, and never print a metric on it that is not backed by evidence.",
       "**Do** keep controls as full pills with 2px ink outlines and at least 44px targets.",
       "**Do** write layout with logical properties and check every change in Arabic.",
       "**Do** keep focus rings as a 3px Volt Pen outline.",
@@ -549,7 +557,7 @@
       "**Don't** add shadows to flat cards, rows or inputs; only floating objects lift.",
       "**Don't** set body text in Highlighter Yellow, Volt Pen or Signal Cyan.",
       "**Don't** use Unbounded for Arabic text or mirror the TALOS wordmark.",
-      "**Don't** show client logos, case studies, testimonials or contact details that have not been provided; use the bracketed placeholders.",
+      "**Don't** show client logos, case studies, testimonials or contact details that have not been provided. Placeholder content stays off the home page and conversion moments; it may appear only on its own page (for example /work).",
       "**Don't** introduce new hues; extend with tints of the existing palette.",
       "**Don't** copy another brand's style from `design-references/` directly."
     ]

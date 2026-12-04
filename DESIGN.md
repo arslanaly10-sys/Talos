@@ -56,6 +56,16 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
+  nav:
+    fontFamily: "Inter, IBM Plex Sans Arabic, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.4
+  micro:
+    fontFamily: "JetBrains Mono, IBM Plex Sans Arabic, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "JetBrains Mono, IBM Plex Sans Arabic, ui-monospace, monospace"
     fontSize: "12px"
@@ -146,7 +156,7 @@ components:
 <!-- impeccable:design-map -->
 Name: Talos
 Colors: primary: bronze #b8732e; secondary: volt #2f5bff; tertiary: marker #ffd23f; neutral: parchment #f6f4ef; primary: bronze-deep #8a5420; primary: bronze-light #e8b07a (+13 more in the sidecar)
-Fonts: Unbounded (wordmark, display, headline, title); Inter (body-lg, body); JetBrains Mono (label); Caveat (hand)
+Fonts: Unbounded (wordmark, display, headline, title); Inter (body-lg, body, nav); JetBrains Mono (micro, label); Caveat (hand)
 Spacing: gutter-sm 24px, gutter-md 40px, gutter-lg 56px, section-sm 96px, section-lg 144px, container 1328px
 Radius: md 6px, xl 16px, 2xl 18px, 3xl 24px, full 9999px
 North Star: "The Bronze Guardian"
@@ -168,7 +178,7 @@ Don't:
 - Don't add shadows to flat cards, rows or inputs; only floating objects lift.
 - Don't set body text in Highlighter Yellow, Volt Pen or Signal Cyan.
 - Don't use Unbounded for Arabic text or mirror the TALOS wordmark.
-- Don't show client logos, case studies, testimonials or contact details that have not been provided; use the bracketed placeholders.
+- Don't show client logos, case studies, testimonials or contact details that have not been provided.
 - Don't introduce new hues; extend with tints of the existing palette.
 - Don't copy another brand's style from `design-references/` directly.
 Do:

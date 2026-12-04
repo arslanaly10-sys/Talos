@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "./Logo";
 import { ArrowUpRight, Menu, Close } from "./Icons";
 import type { Dict } from "@/content/en";
@@ -20,11 +20,36 @@ export function Header({ locale, nav }: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  // Mobile menu: lock scroll, move focus in, keep Tab inside, close on Escape, return focus on close.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    if (open) window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    if (!open) {
+      if (wasOpen.current) triggerRef.current?.focus();
+      wasOpen.current = false;
+      return;
+    }
+    wasOpen.current = true;
+    const menu = menuRef.current;
+    const focusables = () => Array.from(menu?.querySelectorAll<HTMLElement>("a[href], button") ?? []);
+    const raf = requestAnimationFrame(() => focusables()[0]?.focus());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const other = locale === "en" ? "ar" : "en";
@@ -45,14 +70,14 @@ export function Header({ locale, nav }: Props) {
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5 lg:px-14">
         <nav
-          aria-label="Main"
+          aria-label={nav.mainLabel}
           className={`mx-auto flex h-16 max-w-[1328px] items-center justify-between rounded-full bg-white/95 ps-3 pe-2 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-[0_12px_32px_-16px_rgba(15,17,21,0.35)]" : "shadow-[0_8px_24px_-18px_rgba(15,17,21,0.3)]"}`}
         >
-          <Link href={`/${locale}`} className="flex items-center gap-2.5" aria-label="Talos — home">
+          <Link href={`/${locale}`} className="flex items-center gap-2.5" aria-label={nav.homeLabel}>
             <LogoMark />
             <span className="flex flex-col leading-tight">
-              <span className="wordmark font-display text-[17px] font-extrabold">Talos</span>
-              <span className="hidden text-[11px] text-muted sm:block">{nav.tagline}</span>
+              <span className="wordmark font-display text-[17px] font-extrabold max-[400px]:sr-only">Talos</span>
+              <span className="hidden text-xs text-muted sm:block">{nav.tagline}</span>
             </span>
           </Link>
 
@@ -74,18 +99,19 @@ export function Header({ locale, nav }: Props) {
               href={switchHref}
               hrefLang={other}
               aria-label={nav.switchLabel}
-              className={`flex h-11 items-center rounded-full border border-line px-4 text-sm font-semibold transition-colors hover:border-ink ${other === "ar" ? "font-[family-name:var(--font-arabic)]" : ""}`}
+              className={`flex h-11 items-center rounded-full border border-line px-3 text-sm sm:px-4 font-semibold transition-colors hover:border-ink ${other === "ar" ? "font-[family-name:var(--font-arabic)]" : ""}`}
             >
               {nav.switchTo}
             </Link>
             <Link
               href={`/${locale}/contact`}
-              className="hidden h-11 items-center gap-2.5 rounded-full bg-ink ps-5 pe-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-bronze-deep sm:flex"
+              className="flex h-11 items-center gap-2.5 rounded-full bg-ink ps-4 pe-4 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-bronze-deep sm:ps-5 sm:pe-1.5 sm:text-[15px]"
             >
               {nav.cta}
-              <span className="flex size-8 items-center justify-center rounded-full bg-bronze"><ArrowUpRight size={14} /></span>
+              <span className="hidden size-8 items-center justify-center rounded-full bg-bronze sm:flex"><ArrowUpRight size={14} /></span>
             </Link>
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => setOpen(true)}
               aria-expanded={open}
@@ -101,10 +127,12 @@ export function Header({ locale, nav }: Props) {
 
       <div
         id="mobile-menu"
+        ref={menuRef}
         role="dialog"
         aria-modal="true"
         aria-label={nav.menu}
-        className={`fixed inset-0 z-[60] flex flex-col bg-ink p-6 text-bone transition-[opacity,visibility] duration-300 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-0 z-[60] flex flex-col bg-ink p-6 text-bone duration-300 lg:hidden ${open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"}`}
+        inert={!open}
       >
         <div className="flex items-center justify-between">
           <span className="text-sm text-ash">{nav.menu}</span>
@@ -121,7 +149,7 @@ export function Header({ locale, nav }: Props) {
             </li>
           ))}
         </ul>
-        <Link href={`/${locale}/contact`} onClick={() => setOpen(false)} className="mt-auto flex h-14 items-center justify-center gap-2 rounded-full bg-bronze font-semibold text-ink">
+        <Link href={`/${locale}/contact`} onClick={() => setOpen(false)} className="mt-auto flex h-14 items-center justify-center gap-2 rounded-full bg-bronze-deep font-semibold text-white">
           {nav.cta} <ArrowUpRight size={14} />
         </Link>
       </div>

@@ -99,7 +99,7 @@ export function SplitButton(props: AsLink | AsButton) {
 
   const inner = (
     <>
-      <span className={`${pill} ${h} ${tones[tone]} px-6`}>{children}</span>
+      <span className={`${pill} ${h} ${tones[tone]} px-6 whitespace-nowrap`}>{children}</span>
       <span className={`${pill} ${h} ${tones[tone]} gap-2 ps-4 pe-3.5`}>
         <Arrow dir={icon} />
         <Spark />

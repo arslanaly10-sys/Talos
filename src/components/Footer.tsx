@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dict } from "@/content/en";
 import { services } from "@/content/en";
 import { CtaTicket } from "./CtaTicket";
+import { isPlaceholder } from "@/lib/placeholder";
 
 async function copyrightYear() {
   "use cache";
@@ -10,12 +11,17 @@ async function copyrightYear() {
 
 export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
   const p = (path = "") => `/${locale}${path}`;
+  const ci = t.contactInfo;
+  const phone = isPlaceholder(ci.phone) ? null : ci.phone;
+  const email = isPlaceholder(ci.email) ? null : ci.email;
+  const offices = ci.offices.filter((o) => !isPlaceholder(o));
+  const hasContact = Boolean(phone || email || offices.length);
   return (
     <footer className="relative overflow-hidden bg-night text-bone">
       <CtaTicket t={t} locale={locale} />
 
       {/* Columns */}
-      <div className="mx-auto grid max-w-[1328px] grid-cols-2 gap-10 border-t border-graphite-2 px-6 py-14 sm:px-10 md:grid-cols-4">
+      <div className={`mx-auto grid max-w-[1328px] grid-cols-2 gap-10 border-t border-graphite-2 px-6 py-14 sm:px-10 ${hasContact ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
         <div>
           <h3 className="font-mono text-xs tracking-[0.14em] text-ash uppercase">{t.footer.menu}</h3>
           <ul className="mt-4 space-y-2.5">
@@ -35,14 +41,16 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
             ))}
           </ul>
         </div>
-        <div>
-          <h3 className="font-mono text-xs tracking-[0.14em] text-ash uppercase">{t.footer.company}</h3>
-          <ul className="mt-4 space-y-2.5 text-ash">
-            <li dir="ltr" className="text-start">{t.contactInfo.phone}</li>
-            <li>{t.contactInfo.email}</li>
-            {t.contactInfo.offices.map((o) => <li key={o}>{o}</li>)}
-          </ul>
-        </div>
+        {hasContact && (
+          <div>
+            <h3 className="font-mono text-xs tracking-[0.14em] text-ash uppercase">{t.footer.company}</h3>
+            <ul className="mt-4 space-y-2.5 text-ash">
+              {phone && <li dir="ltr" className="text-start"><a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hover:text-bronze-light">{phone}</a></li>}
+              {email && <li><a href={`mailto:${email}`} className="hover:text-bronze-light">{email}</a></li>}
+              {offices.map((o) => <li key={o}>{o}</li>)}
+            </ul>
+          </div>
+        )}
         <div>
           <h3 className="font-mono text-xs tracking-[0.14em] text-ash uppercase">{t.footer.legal}</h3>
           <ul className="mt-4 space-y-2.5">
@@ -59,7 +67,7 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
       </div>
 
       {/* Giant wordmark */}
-      <div aria-hidden="true" dir="ltr" className="wordmark font-display pointer-events-none -mb-[0.22em] select-none text-center text-[22vw] leading-none font-black tracking-[-0.05em] text-bronze">
+      <div aria-hidden="true" dir="ltr" className="wordmark font-display pointer-events-none select-none pb-[0.04em] text-center text-[22vw] leading-none font-black tracking-[-0.05em] text-bronze">
         TALOS
       </div>
     </footer>

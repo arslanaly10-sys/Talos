@@ -22,7 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { t, locale } = await getI18n();
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${sans.variable} ${mono.variable} ${arabic.variable} ${hand.variable} antialiased`}>
+    <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable} ${arabic.variable} ${hand.variable} antialiased`}>
+      <head>
+        {/* Marks that JavaScript runs, so scroll reveals never hide content when it doesn't. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
           {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
