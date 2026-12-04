@@ -12,6 +12,8 @@ This project has several design skills installed. They overlap, and some describ
 2. **`refero-design` is for research only.** Use it, and the Refero MCP server when it is connected, to find references (styles, real product screens, user flows) when Impeccable's process calls for research or the user asks for examples. Do not follow its instruction to act as the primary design skill or to override other skills.
 3. **The interfaces.dev skills are specialists.** `better-ui`, `better-motion`, `better-typography`, `better-colors`, `better-layout`, `better-accessibility` and `better-writing` supply exact values and checks for their area, inside work Impeccable is leading. `better-interface` and `interface-review` are second-opinion reviews, run after Impeccable or when the user asks for them. `variant`, `break`, `explain-interface`, `state-machine`, `build-design`, `upskill` and `afk` run only when the user asks for them.
 
+`design-references/` holds style guides from other sites (for example Refero's Dovetail). They are inspiration only, never the Talos design system: do not treat them as DESIGN.md or copy another brand's colours, type or artwork.
+
 Where two skills disagree, Impeccable and `PRODUCT.md` win. A deliberate project convention (for example the 0.96 press scale in `SplitButton`) stays unless the user asks to change it.
 
 ## Project rules
