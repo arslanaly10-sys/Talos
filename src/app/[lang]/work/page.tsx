@@ -15,23 +15,23 @@ export default async function Work() {
   return (
     <>
       <PageHero eyebrow={w.eyebrow} title={w.title} intro={w.intro} />
-      <section className="px-6 pb-24 sm:px-10">
+      <section className="px-6 pb-16 sm:px-10 lg:pb-20">
         <div className="mx-auto max-w-[1328px]">
           <h2 className="sr-only">{t.home.storiesEyebrow}</h2>
           <Stories t={t} locale={locale} />
         </div>
       </section>
-      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+      <section className="bg-sand px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={t.home.resultsEyebrow} title={w.resultsTitle} />
           <div className="mt-14"><ResultsTable t={t} locale={locale} /></div>
         </div>
       </section>
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={w.caseStudy} title={w.caseStudiesTitle} />
           <div className="mt-12"><CaseList t={t} locale={locale} /></div>
-          <div className="mt-28"><ClientWall title={w.clientsTitle} moreLabel={t.home.clientsMore} /></div>
+          <div className="mt-16"><ClientWall title={w.clientsTitle} moreLabel={t.home.clientsMore} /></div>
         </div>
       </section>
     </>

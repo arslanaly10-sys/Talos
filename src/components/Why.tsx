@@ -15,7 +15,7 @@ export function WhyTalos({ t, dark = false }: { t: Dict; dark?: boolean }) {
   return (
     <div>
       <SectionHead eyebrow={w.eyebrow} title={w.title} intro={w.intro} dark={dark} />
-      <ol className={`mt-16 grid gap-px overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-4 ${dark ? "bg-graphite-2" : "bg-line"}`}>
+      <ol className={`mt-12 grid gap-px overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-4 ${dark ? "bg-graphite-2" : "bg-line"}`}>
         {w.items.map((it, i) => (
           <Reveal as="li" key={it.title} delay={(i % 4) * 60} className={`flex flex-col gap-4 p-7 sm:p-8 ${dark ? "bg-graphite" : "bg-white"}`}>
             <span className={`font-mono text-sm ${dark ? "text-bronze-light" : "text-bronze-deep"}`} dir="ltr">{String(i + 1).padStart(2, "0")}</span>
@@ -53,7 +53,7 @@ export function TechStack({ t }: { t: Dict }) {
   return (
     <div>
       <SectionHead eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
-      <div className="mt-16 divide-y divide-line border-y border-line">
+      <div className="mt-12 divide-y divide-line border-y border-line">
         {s.groups.map((g) => (
           <div key={g.name} className="grid gap-6 py-8 lg:grid-cols-[260px_1fr] lg:gap-10">
             <h3 className="font-display text-xl font-bold tracking-tight">{g.name}</h3>

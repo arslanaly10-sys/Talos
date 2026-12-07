@@ -16,7 +16,7 @@ export default async function Guide() {
   const g = t.guide;
   const n = (i: number) => String(i + 1).padStart(2, "0");
   return (
-    <article className="px-6 pt-40 pb-28 sm:px-10 lg:pt-48 print:px-0 print:pt-0 print:pb-0">
+    <article className="px-6 pt-32 pb-20 sm:px-10 lg:pt-40 print:px-0 print:pt-0 print:pb-0">
       <div className="mx-auto max-w-[1100px]">
         {/* Cover */}
         <header className="border-b border-line pb-14 print:break-after-page print:border-0">

@@ -47,7 +47,7 @@ export function SectionHead({ eyebrow, title, intro, dark = false, className = "
 /** Page header used on inner pages. */
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden px-6 pt-40 pb-16 sm:px-10 lg:pt-48 lg:pb-24">
+    <section className="relative overflow-hidden px-6 pt-32 pb-12 sm:px-10 lg:pt-40 lg:pb-16">
       <div className="mx-auto max-w-[1328px]">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="font-display mt-6 max-w-5xl text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-7xl lg:text-[88px]">{title}</h1>

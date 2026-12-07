@@ -35,7 +35,7 @@ export default async function Legal({ params }: PageProps<"/[lang]/legal/[doc]">
       <PageHero eyebrow={t.footer.legal} title={await titleFor(doc)} intro={d.intro}>
         <p className="mt-6 font-mono text-xs tracking-[0.14em] text-muted uppercase">{t.legal.updated}</p>
       </PageHero>
-      <section className="px-6 pb-28 sm:px-10">
+      <section className="px-6 pb-20 sm:px-10">
         <div className="mx-auto max-w-[1328px]">
           <div className="max-w-3xl">
             {d.sections.map((s, i) => (

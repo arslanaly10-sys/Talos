@@ -37,19 +37,19 @@ export default async function Home() {
       <Hero t={t} locale={locale} />
 
       {/* Services: four core practices in full, five supporting ones as a compact list */}
-      <section id="services" className="scroll-mt-24 px-6 py-24 sm:px-10 lg:py-36">
+      <section id="services" className="scroll-mt-24 px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHead eyebrow={h.servicesEyebrow} title={h.servicesTitle} intro={h.servicesIntro} />
             <Link href={`/${locale}/services`} className={textLink}>{h.allServices} <ArrowUpRight /></Link>
           </div>
-          <div className="mt-16"><ServiceRows t={t} locale={locale} only={coreServices} /></div>
+          <div className="mt-12"><ServiceRows t={t} locale={locale} only={coreServices} /></div>
           <div className="mt-12"><SupportServices t={t} locale={locale} only={supportServices} title={h.moreServices} start={coreServices.length} /></div>
         </div>
       </section>
 
       {/* AI practice */}
-      <section className="bg-night px-6 py-24 text-bone sm:px-10 lg:py-36">
+      <section className="bg-night px-6 py-16 text-bone sm:px-10 lg:py-24">
         <div className="mx-auto grid max-w-[1328px] gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div className="min-w-0">
             <SectionHead eyebrow={ai.eyebrow} title={ai.title} mark={ai.titleMark} intro={ai.body} dark />
@@ -95,7 +95,7 @@ export default async function Home() {
       </section>
 
       {/* Partners */}
-      <section className="px-6 py-20 sm:px-10 lg:py-28">
+      <section className="px-6 py-14 sm:px-10 lg:py-20">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} compact />
           <div className="mt-10"><Partners t={t} compact /></div>
@@ -103,21 +103,21 @@ export default async function Home() {
       </section>
 
       {/* Work: stories, results and clients */}
-      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-36">
+      <section className="bg-sand px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHead eyebrow={h.storiesEyebrow} title={h.storiesTitle} mark={h.storiesTitleMark} />
             <Link href={`/${locale}/work`} className={textLink}>{h.storiesAll} <ArrowUpRight /></Link>
           </div>
-          <div className="mt-16"><Stories t={t} locale={locale} /></div>
-          <div className="mt-20">
+          <div className="mt-12"><Stories t={t} locale={locale} /></div>
+          <div className="mt-12">
             <ClientWall title={h.clientsTitle} only={homeLogos} more={{ href: `/${locale}/work`, label: `${h.clientsAll} (+${moreClients})` }} />
           </div>
         </div>
       </section>
 
       {/* Evidence: numbers, certifications and awards */}
-      <section id="evidence" className="scroll-mt-24 bg-night px-6 py-24 text-bone sm:px-10 lg:py-32">
+      <section id="evidence" className="scroll-mt-24 bg-night px-6 py-16 text-bone sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <SectionHead eyebrow={h.statsEyebrow} title={h.evidenceTitle} dark compact />
@@ -128,15 +128,15 @@ export default async function Home() {
               <span className="min-w-0 flex-1 pb-2 text-lg leading-snug text-ash">{h.evidenceStat.label}</span>
             </p>
           </div>
-          <p className="mt-20 font-mono text-xs tracking-[0.16em] text-ash uppercase">{h.certsTitle}</p>
+          <p className="mt-14 font-mono text-xs tracking-[0.16em] text-ash uppercase">{h.certsTitle}</p>
           <div className="mt-6"><Certs items={h.certs} dark /></div>
-          <p className="mt-16 font-mono text-xs tracking-[0.16em] text-ash uppercase">{h.awardsTitle}</p>
+          <p className="mt-14 font-mono text-xs tracking-[0.16em] text-ash uppercase">{h.awardsTitle}</p>
           <div className="mt-6"><AwardsRow items={h.awards} /></div>
         </div>
       </section>
 
       {/* FAQ (the closing ticket in the footer carries the enquiry) */}
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
             <SectionHead eyebrow={h.faqEyebrow} title={h.faqTitle} compact />

@@ -34,13 +34,13 @@ export default async function ServicesPage() {
         </nav>
       </PageHero>
 
-      <div className="px-6 pb-24 sm:px-10">
+      <div className="px-6 pb-16 sm:px-10 lg:pb-20">
         <div className="mx-auto max-w-[1328px] divide-y divide-line border-t border-line">
           {services.map((slug, i) => {
             const d = t.serviceDetails[slug];
             const Icon = serviceIcon[slug];
             return (
-              <section key={slug} id={slug} aria-labelledby={`${slug}-title`} className="grid scroll-mt-28 gap-10 py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:py-20">
+              <section key={slug} id={slug} aria-labelledby={`${slug}-title`} className="grid scroll-mt-28 gap-10 py-12 lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:py-14">
                 <div className="lg:sticky lg:top-28 lg:self-start">
                   <div className="flex items-center gap-4">
                     <span className="flex size-14 items-center justify-center rounded-2xl bg-sand text-bronze"><Icon size={26} /></span>
@@ -78,7 +78,7 @@ export default async function ServicesPage() {
         </div>
       </div>
       <Approach t={t} />
-      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+      <section className="bg-sand px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]"><TechStack t={t} /></div>
       </section>
     </>

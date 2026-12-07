@@ -40,7 +40,7 @@ export default async function Insights() {
           })}
         </div>
       </section>
-      <section className="px-6 pb-28 sm:px-10">
+      <section className="px-6 pb-20 sm:px-10">
         <div className="mx-auto max-w-[1328px]">
           <h2 className="text-lg font-semibold">{p.nextTitle}</h2>
           <ul className="mt-4 border-t border-line">

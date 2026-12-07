@@ -41,7 +41,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
   return (
     <article>
       {/* Header */}
-      <header className="px-6 pt-40 pb-14 sm:px-10 lg:pt-48 lg:pb-20">
+      <header className="px-6 pt-32 pb-12 sm:px-10 lg:pt-40 lg:pb-16">
         <div className="mx-auto max-w-[1328px]">
           <Eyebrow>
             <Link href={`/${locale}/work`} className="hover:text-ink">{L.back}</Link>
@@ -84,7 +84,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
       )}
 
       {/* Results */}
-      <section aria-labelledby="results" className={`${c.image ? "mt-24" : ""} bg-night px-6 py-24 text-bone sm:px-10 lg:py-32`}>
+      <section aria-labelledby="results" className={`${c.image ? "mt-16" : ""} bg-night px-6 py-16 text-bone sm:px-10 lg:py-24`}>
         <div className="mx-auto max-w-[1328px]">
           <Eyebrow dark><span id="results">{L.results}</span></Eyebrow>
           <ul className={`mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-graphite-2 sm:grid-cols-2 ${c.stats.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
@@ -99,8 +99,8 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
       </section>
 
       {/* Story */}
-      <div className="px-6 py-24 sm:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-[1328px] gap-20">
+      <div className="px-6 py-16 sm:px-10 lg:py-24">
+        <div className="mx-auto grid max-w-[1328px] gap-14">
           <section className="grid gap-8 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
             <H2>{L.summary}</H2>
             <div className="space-y-6 text-lg leading-relaxed text-ink-2">
@@ -118,7 +118,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             </div>
           </section>
 
-          <section className="grid gap-8 border-t border-line pt-20 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
+          <section className="grid gap-8 border-t border-line pt-14 lg:pt-16 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
             <H2>{L.challenge}</H2>
             <div>
               <div className="space-y-6 text-lg leading-relaxed text-ink-2">
@@ -133,7 +133,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             </div>
           </section>
 
-          <section className="grid gap-8 border-t border-line pt-20 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
+          <section className="grid gap-8 border-t border-line pt-14 lg:pt-16 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
             <H2>{L.solution}</H2>
             <div className="grid gap-12">
               {c.solution.map((g) => (
@@ -153,7 +153,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             </div>
           </section>
 
-          <section className="grid gap-8 border-t border-line pt-20 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
+          <section className="grid gap-8 border-t border-line pt-14 lg:pt-16 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
             <H2>{L.outcome}</H2>
             <div className="space-y-6">
               {c.outcome.map((p, i) => (
@@ -162,7 +162,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             </div>
           </section>
 
-          <section className="grid gap-8 border-t border-line pt-20 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
+          <section className="grid gap-8 border-t border-line pt-14 lg:pt-16 lg:grid-cols-[1fr_1.8fr] lg:gap-16">
             <H2>{L.tools}</H2>
             <dl className="grid gap-8 sm:grid-cols-2">
               {c.tools.map((g) => (

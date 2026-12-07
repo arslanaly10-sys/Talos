@@ -22,7 +22,7 @@ export default async function About() {
   return (
     <>
       <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro} />
-      <section className="px-6 pb-24 sm:px-10">
+      <section className="px-6 pb-16 sm:px-10 lg:pb-20">
         <div className="mx-auto grid max-w-[1328px] items-center gap-14 lg:grid-cols-2">
           <div>
             <Eyebrow>{a.whoEyebrow}</Eyebrow>
@@ -38,11 +38,11 @@ export default async function About() {
         </div>
       </section>
 
-      <section className="px-6 pb-24 sm:px-10 lg:pb-32">
+      <section className="px-6 pb-16 sm:px-10 lg:pb-24">
         <div className="mx-auto max-w-[1328px]"><WhyTalos t={t} /></div>
       </section>
 
-      <section className="bg-night px-6 py-24 text-bone sm:px-10 lg:py-32">
+      <section className="bg-night px-6 py-16 text-bone sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.statsEyebrow} title={h.statsTitle} dark />
           <div className="mt-14"><Stats t={t} /></div>
@@ -50,7 +50,7 @@ export default async function About() {
         </div>
       </section>
 
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={a.howEyebrow} title={a.howTitle} intro={a.howIntro} />
           <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
@@ -64,25 +64,25 @@ export default async function About() {
         </div>
       </section>
 
-      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+      <section className="bg-sand px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]"><Industries t={t} locale={locale} /></div>
       </section>
 
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.awardsEyebrow} title={h.awardsTitle} />
           <div className="mt-14"><Awards items={h.awards} /></div>
         </div>
       </section>
 
-      <section className="px-6 pb-24 sm:px-10 lg:pb-32">
+      <section className="px-6 pb-16 sm:px-10 lg:pb-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} intro={h.aiPartnersBody} />
           <div className="mt-14"><Partners t={t} /></div>
         </div>
       </section>
 
-      <section className="px-6 pb-24 sm:px-10 lg:pb-32">
+      <section className="px-6 pb-16 sm:px-10 lg:pb-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={a.valuesEyebrow} title={a.valuesTitle} />
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -97,7 +97,7 @@ export default async function About() {
       </section>
 
       {hubs.length > 0 && (
-        <section className="px-6 pb-24 sm:px-10 lg:pb-32">
+        <section className="px-6 pb-16 sm:px-10 lg:pb-24">
           <div className="mx-auto max-w-[1328px]">
             <SectionHead eyebrow={a.hubsEyebrow} title={a.hubsTitle} />
             <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

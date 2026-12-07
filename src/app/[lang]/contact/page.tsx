@@ -23,7 +23,7 @@ export default async function Contact() {
   return (
     <>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
-      <section data-page="contact" className="px-6 pb-28 sm:px-10">
+      <section data-page="contact" className="px-6 pb-20 sm:px-10">
         <div className="mx-auto grid max-w-[1328px] gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-start">
           <ContactForm f={c.form} services={list} locale={locale} />
           <aside className="flex flex-col gap-6 rounded-3xl bg-night p-8 text-bone sm:p-10">

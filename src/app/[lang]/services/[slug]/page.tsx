@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
   return (
     <>
-      <section className="relative overflow-hidden px-6 pt-40 pb-20 sm:px-10 lg:pt-48 lg:pb-28">
+      <section className="relative overflow-hidden px-6 pt-32 pb-14 sm:px-10 lg:pt-40 lg:pb-20">
         <div className="mx-auto grid max-w-[1328px] items-center gap-14 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <nav aria-label="Breadcrumb">
@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <section className="px-6 pb-24 sm:px-10 lg:pb-32">
+      <section className="px-6 pb-16 sm:px-10 lg:pb-24">
         <div className="mx-auto grid max-w-[1328px] gap-12 lg:grid-cols-[1fr_1.6fr]">
           <SectionHead eyebrow={d.name} title={t.servicesPage.capabilities} className="lg:sticky lg:top-28 lg:self-start" />
           <div className="space-y-12">
@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+      <section className="bg-sand px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={t.home.resultsEyebrow} title={t.servicesPage.proofTitle} />
           <div className="mt-12"><ResultsTable t={t} locale={locale} rows={proof[slug].rows} /></div>
@@ -122,7 +122,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
       <Approach t={t} />
 
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{t.servicesPage.related}</h2>
           <div className="mt-10"><ServiceRows t={t} locale={locale} only={related} /></div>

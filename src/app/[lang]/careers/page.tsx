@@ -17,7 +17,7 @@ export default async function Careers() {
   return (
     <>
       <PageHero eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
-      <section className="bg-night px-6 py-24 text-bone sm:px-10 lg:py-32">
+      <section className="bg-night px-6 py-16 text-bone sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={c.perksEyebrow} title={c.perksTitle} dark />
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-graphite-2 md:grid-cols-2 lg:grid-cols-4">
@@ -31,7 +31,7 @@ export default async function Careers() {
           </div>
         </div>
       </section>
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto max-w-[1328px]">
           <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{c.rolesTitle}</h2>
           <div className="mt-10 flex flex-col items-start gap-6 rounded-3xl border-2 border-dashed border-line p-8 text-lg text-ink-2 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
