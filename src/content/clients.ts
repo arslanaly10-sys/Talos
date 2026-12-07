@@ -1,7 +1,7 @@
 // Client and partner names are proper nouns: they stay in Latin script on both
 // sites. A client gets its official logo by adding the file to
 // public/logos/clients/ and setting `logo` below; until then it shows as a
-// typeset wordmark. `mark` uses a bundled brand mark in its official colours.
+// line of names. `mark` uses a bundled brand mark in its official colours.
 import type { BrandKey } from "./brandMarks";
 
 export type Client = {
@@ -21,25 +21,25 @@ export const clients: Client[] = [
   { name: "Tamimi Group", slug: "tamimi-group", logo: "/logos/clients/tamimi-group.png", logoClass: "h-16" },
   { name: "RGS", slug: "rgs", logo: "/logos/clients/rgs.png", logoClass: "h-14" },
   { name: "Haversack", slug: "haversack", logo: "/work/haversack/logo.png", logoClass: "h-8" },
-  { name: "Interstate", slug: "interstate" },
-  { name: "Signal", slug: "signal" },
+  { name: "Interstate", slug: "interstate", logo: "/logos/clients/interstate.png", logoClass: "h-7" },
+  { name: "Signal", slug: "signal", logo: "/logos/clients/signal.png", logoClass: "h-12 rounded-lg" },
   { name: "Groupon", slug: "groupon", mark: "groupon" },
   { name: "ABB", slug: "abb", mark: "abb", markOnly: true },
-  { name: "Knowles", slug: "knowles" },
-  { name: "Sterne", slug: "sterne" },
+  { name: "Knowles", slug: "knowles", logo: "/logos/clients/knowles.png", logoClass: "h-8" },
+  { name: "Sterne", slug: "sterne", logo: "/logos/clients/sterne.png", logoClass: "h-9" },
   { name: "Lumatax", slug: "lumatax" },
-  { name: "Canvs", slug: "canvs" },
-  { name: "Live More", slug: "live-more" },
+  { name: "Canvs", slug: "canvs", logo: "/logos/clients/canvs.png", logoClass: "h-7" },
+  { name: "Live More", slug: "live-more", logo: "/logos/clients/live-more.png", logoClass: "h-14" },
   { name: "Pendulum", slug: "pendulum" },
-  { name: "Crowd Biotic", slug: "crowd-biotic" },
-  { name: "Adventise Risk", slug: "adventise-risk" },
+  { name: "crowdB", slug: "crowdb", logo: "/logos/clients/crowdb.png", logoClass: "h-10 rounded-md" },
+  { name: "Adventist Risk Management", slug: "adventist-risk", logo: "/logos/clients/adventist-risk.png", logoClass: "h-10 rounded-md" },
   { name: "Sway", slug: "sway" },
   { name: "Southern", slug: "southern" },
-  { name: "Oserison", slug: "oserison" },
-  { name: "Union Marlee", slug: "union-marlee" },
+  { name: "Orison", slug: "orison", logo: "/logos/clients/orison.png", logoClass: "h-12" },
+  { name: "Union", slug: "union", logo: "/logos/clients/union.png", logoClass: "h-12 rounded-lg" },
   { name: "Futureprenure", slug: "futureprenure" },
   { name: "BBJ", slug: "bbj" },
-  { name: "Centereys", slug: "centereys" },
+  { name: "Centraleyes", slug: "centraleyes", logo: "/logos/clients/centraleyes.png", logoClass: "h-12" },
   { name: "Profitoptics", slug: "profitoptics" },
 ];
 

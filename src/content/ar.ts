@@ -433,8 +433,8 @@ const ar: Dict = {
       },
       interstate: {
         client: "Interstate",
-        logo: "",
-        logoSize: [0, 0] as [number, number],
+        logo: "/logos/clients/interstate.png",
+        logoSize: [183, 44] as [number, number],
         image: "",
         imageAlt: `شاحنات نقل الأثاث التابعة لـ${L("Interstate")}`,
         title: `حققنا امتثال ${L("CMMC Level 1")} عبر أكثر من 750 قاعدة برمجية قديمة في أقل من 3 أشهر، دون أي توقف`,

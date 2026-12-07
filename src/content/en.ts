@@ -445,8 +445,8 @@ const en = {
       },
       interstate: {
         client: "Interstate",
-        logo: "",
-        logoSize: [0, 0] as [number, number],
+        logo: "/logos/clients/interstate.png",
+        logoSize: [183, 44] as [number, number],
         image: "",
         imageAlt: "Interstate moving trucks",
         title: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime",
