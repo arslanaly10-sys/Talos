@@ -5,6 +5,7 @@ import { services } from "@/content/en";
 import { PageHero } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Approach } from "@/components/Approach";
+import { TechStack } from "@/components/Why";
 import { SplitButton } from "@/components/SplitButton";
 import { ArrowUpRight, serviceIcon, Shield } from "@/components/Icons";
 
@@ -67,6 +68,9 @@ export default async function ServicesPage() {
           })}
         </div>
       </div>
+      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+        <div className="mx-auto max-w-[1328px]"><TechStack t={t} /></div>
+      </section>
       <Approach t={t} />
     </>
   );

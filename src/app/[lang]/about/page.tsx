@@ -6,6 +6,7 @@ import { Stats, Certs } from "@/components/Blocks";
 import { Awards, ClientWall, Partners } from "@/components/Proof";
 import { Reveal } from "@/components/Reveal";
 import { Scribble } from "@/components/Scribble";
+import { WhyTalos, Industries } from "@/components/Why";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function About() {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const a = t.aboutPage;
   const h = t.home;
   const hubs = a.hubs.filter((x) => !isPlaceholder(x));
@@ -34,6 +35,10 @@ export default async function About() {
             <Scribble variant="loop" className="absolute h-[90%] w-[80%] text-volt" />
           </div>
         </div>
+      </section>
+
+      <section className="px-6 pb-24 sm:px-10 lg:pb-32">
+        <div className="mx-auto max-w-[1328px]"><WhyTalos t={t} /></div>
       </section>
 
       <section className="bg-night px-6 py-24 text-bone sm:px-10 lg:py-32">
@@ -59,13 +64,17 @@ export default async function About() {
       </section>
 
       <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+        <div className="mx-auto max-w-[1328px]"><Industries t={t} locale={locale} /></div>
+      </section>
+
+      <section className="px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.partnersEyebrow} title={h.awardsTitle} />
           <div className="mt-14"><Awards items={h.awards} /></div>
         </div>
       </section>
 
-      <section className="px-6 py-24 sm:px-10 lg:py-32">
+      <section className="px-6 pb-24 sm:px-10 lg:pb-32">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} intro={h.aiPartnersBody} />
           <div className="mt-14"><Partners t={t} /></div>
