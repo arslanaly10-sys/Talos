@@ -116,7 +116,7 @@ const en = {
     aiPartnersTitle: "Official partnerships with AI industry leaders.",
     aiPartnersBody:
       "Our partnerships with OpenAI and Anthropic help us deliver production-ready AI solutions that drive measurable business impact.",
-    aiPartnerLabel: "Official partner",
+    aiPartnerTiers: { OpenAI: "Official Service Partner", Anthropic: "Official Network Partner" } as Record<string, string>,
     techPartnersTitle: "Our partnerships with industry leaders",
     techPartners: {
       AWS: "Advanced Consulting Partner",

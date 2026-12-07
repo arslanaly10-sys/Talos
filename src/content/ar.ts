@@ -107,7 +107,7 @@ const ar: Dict = {
     aiPartnersTitle: "شراكات رسمية مع روّاد الذكاء الاصطناعي.",
     aiPartnersBody:
       `تساعدنا شراكاتنا مع ${L("OpenAI")} و${L("Anthropic")} على تقديم حلول ذكاء اصطناعي جاهزة للإنتاج تحقق أثرًا ملموسًا في الأعمال.`,
-    aiPartnerLabel: "شريك رسمي",
+    aiPartnerTiers: { OpenAI: "شريك خدمات رسمي", Anthropic: "شريك شبكة رسمي" } as Record<string, string>,
     techPartnersTitle: "شراكاتنا مع روّاد الصناعة",
     techPartners: {
       AWS: "شريك استشاري متقدم",

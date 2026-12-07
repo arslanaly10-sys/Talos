@@ -58,7 +58,7 @@ export function Partners({ t }: { t: Dict }) {
           </div>
           <p className="flex items-center gap-2 text-sm font-semibold text-bronze-deep">
             <Shield size={16} className="shrink-0" />
-            {h.aiPartnerLabel}
+            {h.aiPartnerTiers[p.name]}
           </p>
         </Reveal>
       ))}
