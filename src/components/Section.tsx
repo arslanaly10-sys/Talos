@@ -12,7 +12,7 @@ export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?
 }
 
 /** Underline one word of a title with the marker scribble (the One Hand: at most one per section). */
-function Marked({ title, mark }: { title: string; mark?: string }) {
+export function Marked({ title, mark }: { title: string; mark?: string }) {
   const i = mark ? title.indexOf(mark) : -1;
   if (!mark || i < 0) return <>{title}</>;
   // Keep punctuation that follows the marked word on the same line.
@@ -33,11 +33,12 @@ function Marked({ title, mark }: { title: string; mark?: string }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, intro, dark = false, className = "", mark }: { eyebrow: string; title: string; intro?: string; dark?: boolean; className?: string; mark?: string }) {
+/** `compact` is the quieter head for supporting chapters, so the page doesn't open every section at full volume. */
+export function SectionHead({ eyebrow, title, intro, dark = false, className = "", mark, compact = false }: { eyebrow: string; title: string; intro?: string; dark?: boolean; className?: string; mark?: string; compact?: boolean }) {
   return (
-    <Reveal className={`max-w-3xl ${className}`}>
+    <Reveal className={`${compact ? "max-w-4xl" : "max-w-3xl"} ${className}`}>
       <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-      <h2 className="font-display mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"><Marked title={title} mark={mark} /></h2>
+      <h2 className={`font-display mt-5 leading-[1.05] font-extrabold tracking-tight ${compact ? "text-3xl sm:text-4xl lg:text-[44px]" : "text-4xl sm:text-5xl lg:text-6xl"}`}><Marked title={title} mark={mark} /></h2>
       {intro && <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${dark ? "text-ash" : "text-ink-2"}`}>{intro}</p>}
     </Reveal>
   );

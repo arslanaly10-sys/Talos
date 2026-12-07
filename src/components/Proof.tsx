@@ -52,7 +52,7 @@ export function ClientWall({ title, moreLabel, dark = false, only, more }: { tit
       )}
       {more && (
         <p className="mt-8 text-center">
-          <Link href={more.href} className="inline-flex items-center gap-2 font-semibold underline decoration-bronze decoration-2 underline-offset-8">
+          <Link href={more.href} className="-my-2.5 inline-flex items-center gap-2 py-2.5 font-semibold underline decoration-bronze decoration-2 underline-offset-8">
             {more.label} <ArrowUpRight />
           </Link>
         </p>
@@ -62,19 +62,22 @@ export function ClientWall({ title, moreLabel, dark = false, only, more }: { tit
 }
 
 /** Official AI partners (big cards) and technology partners (row). */
-export function Partners({ t }: { t: Dict }) {
+export function Partners({ t, compact = false }: { t: Dict; compact?: boolean }) {
   const h = t.home;
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {aiPartners.map((p, i) => (
-        <Reveal key={p.name} delay={i * 80} className="flex min-w-0 flex-col justify-between gap-12 rounded-3xl bg-white p-7 shadow-[0_1px_0_#E4E0D6] sm:p-10">
+        <Reveal key={p.name} delay={i * 80} className={`flex min-w-0 flex-col justify-between ${compact ? "gap-6" : "gap-12"} rounded-3xl bg-white p-7 shadow-[0_1px_0_#E4E0D6] ${compact ? "sm:p-8" : "sm:p-10"}`}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3" dir="ltr">
             <BrandMark k={p.mark} className="size-10 shrink-0 sm:size-12" />
             <span className="text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</span>
             {"product" in p && (
-              <span className="ms-auto flex items-center gap-2 rounded-full bg-sand px-3.5 py-2 text-sm font-semibold">
-                <BrandMark k={p.product.mark} className="size-5" />
-                <span className="text-ink">{p.product.name}</span>
+              // Below sm the pill drops under the name, start-aligned, instead of floating to the far edge.
+              <span className="flex max-sm:w-full sm:ms-auto">
+                <span className="flex items-center gap-2 rounded-full bg-sand px-3.5 py-2 text-sm font-semibold">
+                  <BrandMark k={p.product.mark} className="size-5" />
+                  <span className="text-ink">{p.product.name}</span>
+                </span>
               </span>
             )}
           </div>
@@ -138,9 +141,9 @@ export function AwardsRow({ items }: { items: { name: string; detail: string }[]
 const storyTints = ["bg-ink text-bone", "bg-volt text-white", "bg-bronze-deep text-white"];
 
 /** Featured success stories with client quotes. */
-export function Stories({ t }: { t: Dict }) {
+export function Stories({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-3">
+    <div className="grid gap-6 lg:grid-cols-3">
       {t.workPage.stories.map((s, i) => (
         <Reveal as="article" key={s.client} delay={i * 80} className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_#E4E0D6]">
           <div className={`relative flex flex-col justify-between gap-10 p-7 ${storyTints[i % 3]}`}>
@@ -155,8 +158,7 @@ export function Stories({ t }: { t: Dict }) {
           </div>
           <div className="flex flex-1 flex-col p-7">
             <h3 className="font-display text-xl leading-snug font-bold tracking-tight">{s.title}</h3>
-            <p className="mt-3 text-sm text-muted">{s.tags}</p>
-            {s.quote && (
+            {s.quote ? (
               <figure className="mt-auto pt-8">
                 <div className="border-t border-line pt-6">
                 <Quote size={24} className="text-bronze rtl:-scale-x-100" />
@@ -164,6 +166,15 @@ export function Stories({ t }: { t: Dict }) {
                 <figcaption className="mt-3 text-sm font-semibold">{s.author}</figcaption>
                 </div>
               </figure>
+            ) : (
+              // No published quote: offer the conversation instead of leaving the card half empty.
+              <div className="mt-auto pt-8">
+                <div className="border-t border-line pt-6">
+                  <Link href={`/${locale}/contact`} className="-my-2.5 inline-flex items-center gap-2 py-2.5 font-semibold underline decoration-bronze decoration-2 underline-offset-8">
+                    {t.home.storyAsk} <ArrowUpRight />
+                  </Link>
+                </div>
+              </div>
             )}
           </div>
         </Reveal>

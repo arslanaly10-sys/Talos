@@ -3,17 +3,18 @@ import { getI18n } from "@/lib/i18n";
 import { Hero, heroLogoSlugs } from "@/components/Hero";
 import { clients } from "@/content/clients";
 import { ServiceRows, SupportServices, Certs, Faq } from "@/components/Blocks";
-import { ClientWall, Partners, AwardsRow, Stories, ResultsTable } from "@/components/Proof";
+import { ClientWall, Partners, AwardsRow, Stories } from "@/components/Proof";
 import { SectionHead } from "@/components/Section";
 import { SplitButton } from "@/components/SplitButton";
 import { ArrowUpRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
-import { coreServices, supportServices } from "@/content/en";
+import { coreServices, supportServices, type ServiceSlug } from "@/content/en";
 
-const textLink = "inline-flex shrink-0 items-center gap-2 self-start font-semibold underline decoration-bronze decoration-2 underline-offset-8 lg:self-auto";
+/* py/-my enlarges the tap target to 44px without moving anything. */
+const textLink = "-my-2.5 inline-flex shrink-0 items-center gap-2 self-start py-2.5 font-semibold underline decoration-bronze decoration-2 underline-offset-8 lg:self-auto";
 
-/** Four results for the home page, the two full case studies first; the rest live on /work. */
-const homeResults = [1, 0, 9, 11];
+/** Services each FAQ answer points to, in FAQ order. */
+const faqServices: ServiceSlug[][] = [["engagement-models"], [], ["cybersecurity"], ["ai-data"], ["cloud-infrastructure"], ["solution-implementation"]];
 /** One row of client logos not already shown in the hero. */
 const homeLogos = ["interstate", "haversack", "signal", "groupon", "abb", "canvs"];
 const moreClients = clients.length - heroLogoSlugs.length - homeLogos.length;
@@ -32,10 +33,7 @@ export default async function Home() {
         <div className="mx-auto max-w-[1328px]">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHead eyebrow={h.servicesEyebrow} title={h.servicesTitle} intro={h.servicesIntro} />
-            <div className="flex flex-wrap items-center gap-6">
-              <Link href={`/${locale}/services`} className={textLink}>{h.allServices} <ArrowUpRight /></Link>
-              <SplitButton href={`/${locale}/contact`} tone="bronze">{t.nav.cta}</SplitButton>
-            </div>
+            <Link href={`/${locale}/services`} className={textLink}>{h.allServices} <ArrowUpRight /></Link>
           </div>
           <div className="mt-16"><ServiceRows t={t} locale={locale} only={coreServices} /></div>
           <div className="mt-12"><SupportServices t={t} locale={locale} only={supportServices} title={h.moreServices} start={coreServices.length} /></div>
@@ -64,8 +62,11 @@ export default async function Home() {
           </div>
           <Reveal className="flex min-w-0 flex-col rounded-3xl bg-graphite p-7 sm:p-10">
             <p className="text-sm font-semibold text-bronze-light">{ai.featureTag}</p>
-            <p className="wordmark font-display mt-8 text-[clamp(72px,10vw,140px)] leading-none font-black tracking-tight" dir="ltr">
-              {ai.featureStat.replace(/x$/, "")}<span className="text-bronze">x</span>
+            <p className="mt-8 flex items-end gap-4">
+              <span className="wordmark font-display text-[clamp(72px,10vw,140px)] leading-none font-black tracking-tight" dir="ltr">
+                {ai.featureStat.replace(/x$/, "")}<span className="text-bronze">x</span>
+              </span>
+              <span className="pb-2 text-lg font-semibold text-ash sm:pb-4">{ai.featureStatLabel}</span>
             </p>
             <h3 className="font-display mt-6 text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">{ai.featureTitle}</h3>
             <p className="mt-5 text-lg leading-relaxed text-ash">{ai.featureBody}</p>
@@ -86,10 +87,10 @@ export default async function Home() {
       </section>
 
       {/* Partners */}
-      <section className="px-6 py-24 sm:px-10 lg:py-36">
+      <section className="px-6 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto max-w-[1328px]">
-          <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} intro={h.aiPartnersBody} />
-          <div className="mt-16"><Partners t={t} /></div>
+          <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} compact />
+          <div className="mt-10"><Partners t={t} compact /></div>
         </div>
       </section>
 
@@ -100,20 +101,18 @@ export default async function Home() {
             <SectionHead eyebrow={h.storiesEyebrow} title={h.storiesTitle} mark={h.storiesTitleMark} />
             <Link href={`/${locale}/work`} className={textLink}>{h.storiesAll} <ArrowUpRight /></Link>
           </div>
-          <div className="mt-16"><Stories t={t} /></div>
-          <h3 className="font-display mt-24 text-2xl font-extrabold tracking-tight sm:text-3xl">{h.workSubhead}</h3>
-          <div className="mt-8"><ResultsTable t={t} locale={locale} rows={homeResults} /></div>
-          <div className="mt-24">
+          <div className="mt-16"><Stories t={t} locale={locale} /></div>
+          <div className="mt-20">
             <ClientWall title={h.clientsTitle} only={homeLogos} more={{ href: `/${locale}/work`, label: `${h.clientsAll} (+${moreClients})` }} />
           </div>
         </div>
       </section>
 
       {/* Evidence: numbers, certifications and awards */}
-      <section className="bg-night px-6 py-24 text-bone sm:px-10 lg:py-36">
+      <section id="evidence" className="scroll-mt-24 bg-night px-6 py-24 text-bone sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-            <SectionHead eyebrow={h.statsEyebrow} title={h.evidenceTitle} dark />
+            <SectionHead eyebrow={h.statsEyebrow} title={h.evidenceTitle} dark compact />
             <p className="flex items-end gap-4 lg:w-[26rem] lg:shrink-0">
               <span className="wordmark font-display text-7xl leading-none font-black tracking-tight sm:text-8xl" dir="ltr">
                 {h.evidenceStat.value}<span className="text-bronze">{h.evidenceStat.suffix}</span>
@@ -129,11 +128,11 @@ export default async function Home() {
       </section>
 
       {/* FAQ (the closing ticket in the footer carries the enquiry) */}
-      <section className="px-6 py-24 sm:px-10 lg:py-36">
+      <section className="px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-            <SectionHead eyebrow={h.faqEyebrow} title={h.faqTitle} />
-            <Faq items={h.faq} />
+            <SectionHead eyebrow={h.faqEyebrow} title={h.faqTitle} compact />
+            <Faq items={h.faq.map((f, i) => ({ ...f, links: (faqServices[i] ?? []).map((slug) => ({ href: `/${locale}/services/${slug}`, label: t.serviceDetails[slug].name })) }))} relatedLabel={h.faqRelated} />
           </div>
         </div>
       </section>

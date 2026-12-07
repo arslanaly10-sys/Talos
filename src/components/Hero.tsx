@@ -1,17 +1,19 @@
 import type { Dict } from "@/content/en";
-import { Scribble } from "./Scribble";
 import { SplitButton } from "./SplitButton";
 import { Chip, Cloud, Lock, Shield } from "./Icons";
+import { Marked } from "./Section";
 import { clients } from "@/content/clients";
 
 /** The four most recognisable client marks; the rest of the wall lives further down. */
 export const heroLogoSlugs = ["neom", "aramco", "visa", "tamimi-group"];
 const heroLogos = heroLogoSlugs.map((s) => clients.find((c) => c.slug === s)).filter((c) => c?.logo);
+/** Optical sizing: the square emblems need more height than the Aramco wordmark to carry the same weight. */
+const heroLogoSize: Record<string, string> = { neom: "h-14", "tamimi-group": "h-14", visa: "h-11", aramco: "h-8" };
 
 /** A floating object: outer handles position + tilt, inner bobs. Decorative only. */
-function Float({ pos, rot, delay = 0, children, mobile = false }: { pos: string; rot: number; delay?: number; children: React.ReactNode; mobile?: boolean }) {
+function Float({ pos, rot, delay = 0, children }: { pos: string; rot: number; delay?: number; children: React.ReactNode }) {
   return (
-    <div aria-hidden="true" className={`absolute ${pos} ${mobile ? "" : "hidden xl:block"} [@media(max-height:760px)]:hidden`} style={{ transform: `rotate(${rot}deg)` }}>
+    <div aria-hidden="true" className={`absolute ${pos} hidden xl:block [@media(max-height:760px)]:hidden`} style={{ transform: `rotate(${rot}deg)` }}>
       <div className="animate-bob" style={{ animationDelay: `${-delay}s` }}>{children}</div>
     </div>
   );
@@ -50,9 +52,9 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
           </div>
         </Float>
 
-        <Float pos="right-[6%] top-[11%] xl:right-[5%] xl:top-[19%]" rot={9} delay={1} mobile>
-          <div className="flex size-[76px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#E8B07A,#B8732E_55%,#6E3F12)] text-[#FFF6EA] shadow-[0_30px_40px_-20px_rgba(110,63,18,0.6)] xl:size-[136px]">
-            <Lock size={48} className="size-8 xl:size-14" />
+        <Float pos="right-[5%] top-[19%]" rot={9} delay={1}>
+          <div className="flex size-[136px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#E8B07A,#B8732E_55%,#6E3F12)] text-[#FFF6EA] shadow-[0_30px_40px_-20px_rgba(110,63,18,0.6)]">
+            <Lock size={56} />
           </div>
         </Float>
 
@@ -73,45 +75,44 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
         </Float>
         </div>
 
-        {/* ---- Wordmark, promise, proof: one flow column so nothing overlaps at any height ---- */}
-        <div className="relative z-10 flex min-h-[100svh] flex-col px-5 pt-[clamp(112px,18svh,200px)] pb-6 sm:px-10 sm:pb-8 lg:px-14">
-          <div className="flex flex-col items-center">
-            <h1 id="hero-title" className="wordmark font-display relative text-[length:clamp(84px,min(17vw,24svh),240px)] leading-none font-black tracking-[-0.05em]">
-              <span aria-hidden="true" className="wordmark relative block">
-                <Scribble variant="spark" className="absolute -top-[18%] -left-[10%] w-[0.32em] text-bronze" />
-                TALOS
-                <Scribble variant="underline" className="absolute -bottom-[16%] left-[-4%] h-[0.28em] w-[108%] text-marker" />
-              </span>
-              <span className="sr-only">{`Talos: ${t.hero.tagline}`}</span>
+        {/* ---- Promise first, then the signature, the buttons, and the proof band ---- */}
+        <div className="relative z-10 flex min-h-[100svh] flex-col px-5 pt-[clamp(104px,16svh,184px)] pb-6 sm:px-10 sm:pb-8 lg:px-14">
+          <div className="mx-auto flex max-w-[1000px] flex-col items-center text-center" dir={dir}>
+            <h1 id="hero-title" className="font-display text-[length:clamp(34px,min(6.4vw,8.6svh),92px)] leading-[1.04] font-black tracking-[-0.035em] text-balance">
+              <Marked title={t.hero.tagline} mark={t.hero.taglineMark} />
             </h1>
-            <div className="mt-6 max-w-2xl text-center [@media(min-height:860px)]:mt-10" dir={dir}>
-              <p aria-hidden="true" className="font-display text-xl leading-snug font-bold tracking-tight sm:text-3xl">{t.hero.tagline}</p>
-              <p className="mt-3 text-base leading-relaxed text-ink-2 sm:text-lg">{t.hero.position}</p>
-            </div>
-          </div>
-
-          <div className="mt-auto flex flex-col gap-6 pt-8 lg:flex-row [@media(min-height:860px)]:pt-14 lg:items-end lg:justify-between" dir={dir}>
-            <div className="flex flex-col gap-4">
-              <div className="text-[15px] leading-relaxed font-medium text-ink-2 sm:text-base">
-                <p>{t.hero.proof}</p>
-                <p className="flex items-center gap-2 text-ink">
-                  <Shield size={16} className="shrink-0 text-bronze-deep" />
-                  <span>{t.hero.certs}</span>
-                </p>
-              </div>
-              <ul aria-label={t.home.clientsTitle} className="max-sm:[@media(max-height:740px)]:hidden flex flex-wrap items-center gap-x-6 gap-y-3" dir="ltr">
-                {heroLogos.map((c) => c && (
-                  <li key={c.slug} className="flex h-12 w-28 items-center justify-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.logo} alt={c.name} className="max-h-12 max-w-28 object-contain" />
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <p aria-hidden="true" className="mt-6 flex items-center gap-3 text-muted [@media(min-height:860px)]:mt-8" dir="ltr">
+              <span className="h-px w-10 bg-current" />
+              <span className="wordmark font-display text-[length:clamp(26px,3.2vw,40px)] leading-none font-black tracking-[-0.05em] text-ink">TALOS</span>
+              <span className="h-px w-10 bg-current" />
+            </p>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg [@media(min-height:860px)]:mt-8">{t.hero.position}</p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 [@media(min-height:860px)]:mt-9">
               <SplitButton href={`/${locale}/contact`}>{t.nav.cta}</SplitButton>
               <SplitButton href="#services" tone="outline" icon="down" className="max-sm:hidden">{t.hero.cta}</SplitButton>
             </div>
+          </div>
+
+          <div className="mt-auto flex flex-col items-center gap-5 pt-10 text-center lg:flex-row lg:items-end lg:justify-between lg:text-start [@media(min-height:860px)]:pt-14" dir={dir}>
+            <div className="text-[15px] leading-relaxed font-medium text-ink-2 sm:text-base">
+              <p>
+                {t.hero.proof.split(" · ").map((fact, i) => (
+                  <span key={fact}>{i > 0 && " · "}<span className="whitespace-nowrap">{fact}</span></span>
+                ))}
+              </p>
+              <a href="#evidence" className="mt-0.5 inline-flex items-center gap-2 text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-bronze">
+                <Shield size={16} className="shrink-0 text-bronze-deep" />
+                <span>{t.hero.certs}</span>
+              </a>
+            </div>
+            <ul aria-label={t.home.clientsTitle} className="max-sm:[@media(max-height:740px)]:hidden flex flex-nowrap items-center justify-center gap-x-2 sm:gap-x-5 lg:gap-x-4 xl:gap-x-6" dir="ltr">
+              {heroLogos.map((c) => c && (
+                <li key={c.slug} className="flex h-14 w-[76px] items-center justify-center sm:w-24 xl:w-28">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.logo} alt={c.name} className={`${heroLogoSize[c.slug] ?? "h-12"} max-w-full object-contain`} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

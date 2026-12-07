@@ -15,7 +15,7 @@ export default async function Work() {
     <>
       <PageHero eyebrow={w.eyebrow} title={w.title} intro={w.intro} />
       <section className="px-6 pb-24 sm:px-10">
-        <div className="mx-auto max-w-[1328px]"><Stories t={t} /></div>
+        <div className="mx-auto max-w-[1328px]"><Stories t={t} locale={locale} /></div>
       </section>
       <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">

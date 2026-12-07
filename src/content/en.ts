@@ -42,6 +42,7 @@ const en = {
   },
   hero: {
     tagline: "AI, cloud and software, engineered to protect.",
+    taglineMark: "protect",
     position: "Enterprise AI, cloud, software and cybersecurity engineering for teams across the GCC, North America and Europe, with security built into every system we ship.",
     proof: "18+ years · 800+ professionals · 150+ AI specialists",
     certs: "ISO 27001 · SOC 2 Type II · CMMI DEV 3",
@@ -82,9 +83,10 @@ const en = {
       ],
       featureTag: "Canvs AI · SaaS & technology",
       featureStat: "10x",
-      featureTitle: "OpenAI-powered analytics for Canvs AI: 10x scalability, 6x faster insights.",
+      featureStatLabel: "scalability",
+      featureTitle: "An OpenAI-powered analytics platform for Canvs AI.",
       featureBody:
-        "Talos engineered the analytics platform behind Canvs AI on OpenAI models, so it scales ten times further and turns data into insight six times faster.",
+        "Talos engineered the platform on OpenAI models. It now turns raw data into insight six times faster.",
       featureCta: "See our work in AI",
       successTitle: "Our AI success",
       success: [
@@ -100,6 +102,8 @@ const en = {
     storiesTitleMark: "shipped",
     workSubhead: "Results by industry",
     storiesAll: "All case studies",
+    faqRelated: "Related services",
+    storyAsk: "Ask us about this project",
     statsEyebrow: "Evidence",
     evidenceTitle: "Certified, audited and recognised.",
     evidenceStat: { value: "73", suffix: "%", label: "of clients return for long-term partnerships" },
@@ -694,6 +698,12 @@ const en = {
     title: "Let's talk.",
     intro: "Tell us about your project. A senior engineer will reply within one business day.",
     details: "Contact details",
+    nextTitle: "What happens next",
+    nextSteps: [
+      "A senior engineer replies within one business day.",
+      "We start with discovery: workshops and audits of your goals, systems, risks and constraints.",
+      "Talos holds ISO 27001, SOC 2 Type II, ISO 20000, ISO 9001 and CMMI DEV 3.",
+    ],
     form: {
       firstName: "First name",
       lastName: "Last name",
@@ -704,6 +714,12 @@ const en = {
       servicePlaceholder: "Choose a service",
       other: "Something else",
       message: "Tell us about your project",
+      messageOptional: "Anything we should know? (optional)",
+      requests: {
+        guide: { label: "You are requesting the C-Suite Guide to AI for Businesses in 2026.", submit: "Request the guide" },
+        webinar: { label: "You are requesting the recording of \"FinOps for AI Workflows\".", submit: "Request the recording" },
+      } as Record<string, { label: string; submit: string }>,
+      requestNote: "A member of the team will reply within one business day.",
       topics: {
         guide: "Please send me the C-Suite Guide to AI for Businesses in 2026.",
         webinar: "Please send me the recording of \"FinOps for AI Workflows: Controlling Cloud Costs for Businesses\".",
