@@ -232,6 +232,13 @@ const en = {
       name: "AI & Data Innovation",
       short: "Turning your data into models, agents and automations that run in production, with governance from day one.",
       security: "AI governance, risk management and monitoring",
+      /** The 15 capabilities in four clusters (indexes into items), so the page reads as a map, not a pile. */
+      groups: [
+        { title: "Strategy", items: [2, 14, 13, 11, 10] },
+        { title: "Build", items: [0, 1, 4, 3, 5, 12] },
+        { title: "Data", items: [8, 7] },
+        { title: "Operate & govern", items: [6, 9] },
+      ],
       items: [
         { name: "AI Pods", body: "Build production-ready AI systems in weeks with a focused AI team." },
         { name: "AI Agents, Workflows & Agentic OS", body: "Connect, govern and scale AI agents across real business workflows." },

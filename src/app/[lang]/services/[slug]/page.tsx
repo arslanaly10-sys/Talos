@@ -83,18 +83,28 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
       <section className="px-6 pb-24 sm:px-10 lg:pb-32">
         <div className="mx-auto grid max-w-[1328px] gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHead eyebrow={d.name} title={t.servicesPage.capabilities} />
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {d.items.map((c, i) => (
-              <Reveal as="li" key={c.name} delay={(i % 4) * 50} className="flex items-start gap-3 rounded-2xl bg-white p-5 shadow-[0_1px_0_#E4E0D6]">
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-bronze-deep text-white"><Check size={15} /></span>
-                <span>
-                  <span className="block font-semibold">{c.name}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-ink-2">{c.body}</span>
-                </span>
-              </Reveal>
+          <SectionHead eyebrow={d.name} title={t.servicesPage.capabilities} className="lg:sticky lg:top-28 lg:self-start" />
+          <div className="space-y-12">
+            {("groups" in d ? d.groups : [{ title: "", items: d.items.map((_, i) => i) }]).map((g) => (
+              <div key={g.title || "all"}>
+                {g.title && <h3 className="mb-4 font-semibold text-bronze-deep">{g.title}</h3>}
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {g.items.map((n, i) => {
+                    const c = d.items[n];
+                    return (
+                      <Reveal as="li" key={c.name} delay={(i % 4) * 50} className="flex items-start gap-3 rounded-2xl bg-white p-5 shadow-[0_1px_0_#E4E0D6]">
+                        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-bronze-deep text-white"><Check size={15} /></span>
+                        <span>
+                          <span className="block font-semibold">{c.name}</span>
+                          <span className="mt-1 block text-sm leading-relaxed text-ink-2">{c.body}</span>
+                        </span>
+                      </Reveal>
+                    );
+                  })}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

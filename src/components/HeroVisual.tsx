@@ -207,7 +207,13 @@ export function HeroVisual({ children }: { children?: ReactNode }) {
     io.observe(el);
     document.addEventListener("visibilitychange", resume);
     if (reduce) draw(1e6);
-    else { start = performance.now(); raf = requestAnimationFrame(loop); }
+    else {
+      draw(0);
+      const go = () => { start = performance.now(); raf = requestAnimationFrame(loop); };
+      const idle = (cb: () => void) => (typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 600 }) : setTimeout(cb, 200));
+      if (document.readyState === "complete") idle(go);
+      else window.addEventListener("load", () => idle(go), { once: true });
+    }
 
     // Cursor parallax for the whole visual (chips move further than the shield).
     const section = box.closest("section");
