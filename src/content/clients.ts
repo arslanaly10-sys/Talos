@@ -20,6 +20,7 @@ export const clients: Client[] = [
   { name: "Visa", slug: "visa", logo: "/logos/clients/visa.png", logoClass: "h-14" },
   { name: "Tamimi Group", slug: "tamimi-group", logo: "/logos/clients/tamimi-group.png", logoClass: "h-16" },
   { name: "RGS", slug: "rgs", logo: "/logos/clients/rgs.png", logoClass: "h-14" },
+  { name: "Haversack", slug: "haversack", logo: "/work/haversack/logo.png", logoClass: "h-8" },
   { name: "Signal", slug: "signal" },
   { name: "Groupon", slug: "groupon", mark: "groupon" },
   { name: "ABB", slug: "abb", mark: "abb", markOnly: true },

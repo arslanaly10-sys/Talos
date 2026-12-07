@@ -108,7 +108,7 @@ export default async function Home() {
             <SectionHead eyebrow={h.resultsEyebrow} title={h.resultsTitle} />
             <Link href={`/${locale}/work`} className={textLink}>{h.storiesAll} <ArrowUpRight /></Link>
           </div>
-          <div className="mt-14"><ResultsTable t={t} limit={8} /></div>
+          <div className="mt-14"><ResultsTable t={t} locale={locale} limit={8} /></div>
         </div>
       </section>
 

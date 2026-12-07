@@ -336,8 +336,93 @@ const en = {
     caseStudiesTitle: "Case studies",
     caseStudy: "Case study",
     clientsTitle: "Trusted by hundreds of teams",
+    casePage: {
+      back: "All work",
+      label: "Case study",
+      results: "Results delivered",
+      summary: "Executive summary",
+      industry: "Industry",
+      projectType: "Project type",
+      service: "Service",
+      challenge: "Business challenge",
+      solution: "Solution highlights",
+      outcome: "Outcome",
+      tools: "Tools & technologies",
+      view: "View case study",
+      cta: "Start a similar project",
+    },
+    casePages: {
+      haversack: {
+        client: "Haversack Logistics",
+        logo: "/work/haversack/logo.png",
+        image: "/work/haversack/hero.webp",
+        imageAlt: "A freight truck on an open highway at sunset",
+        title: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%",
+        industry: "Logistics & transportation (LTL / FTL)",
+        projectType: "Custom transportation management system (TMS) development",
+        service: "engineering" as ServiceSlug,
+        stats: [
+          { value: "40%", label: "Lower third-party licensing fees, with full cost control" },
+          { value: "$207M+", label: "Client savings from route optimisation and automation" },
+          { value: "$24.6M", label: "Potential losses prevented through real-time visibility and documentation" },
+          { value: "98%", label: "Referral rating driven by transparency and measurable results" },
+        ],
+        summary: [
+          "Haversack Logistics is a logistics management and technology firm working across less-than-truckload (LTL) and full-truckload (FTL) operations. It helps shippers optimise their supply chains through visibility, automation and control. Unlike traditional 3PLs, Haversack is a first-party logistics (1PL) enablement partner: it helps shippers own their logistics processes instead of outsourcing them.",
+          "Talos designed and built a custom TMS to replace the third-party platform Haversack had been using, integrated it with project44 for real-time visibility, and added a digital bidding module for carriers.",
+        ],
+        challenge: {
+          body: "Haversack relied on MercuryGate, a logistics management system that limited its scalability, data visibility and customisation. It was feature-heavy but too rigid for Haversack's business model and workflows. To keep growing and stay competitive, Haversack needed a bespoke TMS that could:",
+          needs: [
+            "Centralise FTL and LTL shipment management",
+            "Give real-time visibility across carriers and customers",
+            "Automate dispatch and tracking workflows",
+            "Create an efficient digital freight bidding experience for carriers",
+          ],
+        },
+        solution: [
+          {
+            title: "A bespoke TMS, from order intake to invoicing and claims",
+            points: [
+              "Order management: central creation and management of shipment orders with customer, route and contract data",
+              "Carrier portal: carrier onboarding and performance tracking through a scoring mechanism",
+              "Client portal: clients publish truckload (TL) orders, review carrier bids and choose carriers on price and performance",
+              "Admin portal: staff onboard clients and carriers, set global policies, manage claims and oversee every business unit",
+              "Freight audit & billing: invoices generated automatically against contracted rates, cutting billing errors and disputes",
+              "Analytics & reporting: dashboards for cost per mile, carrier scorecards and profitability",
+            ],
+          },
+          {
+            title: "project44 visibility integration",
+            points: [
+              "Real-time shipment tracking and predictive visibility",
+              "LTL APIs for rating, dispatch, tracking and imaging, plus TL tracking",
+              "More accurate shipments and more transparency for customers, built on project44's recommended practices",
+            ],
+          },
+          {
+            title: "Digital bidding and carrier gamification",
+            points: [
+              "Carriers bid on available truckloads in real time, competing on rate, reliability and capacity",
+              "Each load goes automatically to the carrier with the best performance and price",
+              "Carriers earn points for on-time deliveries, won bids and met SLAs; top performers unlock premium loads",
+              "A live leaderboard ranks carriers to encourage transparency and healthy competition",
+            ],
+          },
+        ],
+        outcome:
+          "Haversack now runs on a TMS it owns, built around its 1PL model rather than a third-party product. Orders, carriers, billing and claims sit in one system, with real-time tracking through project44. Carriers compete openly for loads, and clients get the transparency and measurable results that drive Haversack's referrals.",
+        tools: [
+          { group: "Core platform", items: ["Proprietary transportation management system", "LTL & FTL management"] },
+          { group: "Shipment visibility & integrations", items: ["project44", "LTL rating, dispatch, tracking & imaging APIs", "Truckload tracking"] },
+          { group: "Freight operations", items: ["Order management", "Freight audit & billing", "Claims management"] },
+          { group: "Carrier management", items: ["Digital freight bidding", "Automated carrier selection", "Performance-based scoring"] },
+          { group: "Portals & analytics", items: ["Admin portal", "Carrier portal", "Client portal", "Operational dashboards & reporting"] },
+        ],
+      },
+    },
     results: [
-      { industry: "LTL & FTL logistics", result: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%" },
+      { industry: "LTL & FTL logistics", result: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%", slug: "haversack" },
       { industry: "Moving & relocation logistics", result: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime" },
       { industry: "Freight forwarding & customs brokerage", result: "Replaced a COBOL legacy system with a new .NET Core order platform: 10x faster order processing" },
       { industry: "Uniform & facility services", result: "63% fewer delayed deliveries through hub-and-spoke route optimisation" },
@@ -355,6 +440,7 @@ const en = {
       { industry: "Financial services · Fintua", result: "~50% lower AWS infrastructure costs while scaling tax compliance automation across 25+ European jurisdictions" },
     ],
     caseStudies: [
+      { industry: "LTL & FTL logistics · Haversack", title: "A custom-built TMS replaced Mercury Gate and cut third-party fees by 40%", slug: "haversack" },
       { industry: "SaaS & technology", title: "50% cloud cost savings via app tuning and infrastructure optimisation" },
       { industry: "Media & entertainment · Slava", title: "Embedding agentic AI in Slack to eliminate workflow bottlenecks" },
       { industry: "Agriculture · GreenGro Biologicals", title: "50% less support workload with AI-powered document retrieval" },

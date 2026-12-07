@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { Dict } from "@/content/en";
 import { brandMarks, type BrandKey } from "@/content/brandMarks";
 import { clients, aiPartners, techPartners } from "@/content/clients";
-import { Quote, Shield } from "./Icons";
+import { ArrowUpRight, Quote, Shield } from "./Icons";
 import { Reveal } from "./Reveal";
 
 /** An official brand mark in its brand colours. Decorative: the name is always given as text too. */
@@ -131,7 +132,7 @@ export function Stories({ t }: { t: Dict }) {
 }
 
 /** Results by industry, as a real table. Stacks on small screens. */
-export function ResultsTable({ t, limit }: { t: Dict; limit?: number }) {
+export function ResultsTable({ t, locale, limit }: { t: Dict; locale: "en" | "ar"; limit?: number }) {
   const w = t.workPage;
   const rows = limit ? w.results.slice(0, limit) : w.results;
   return (
@@ -146,7 +147,15 @@ export function ResultsTable({ t, limit }: { t: Dict; limit?: number }) {
         {rows.map((r) => (
           <tr key={r.industry + r.result.slice(0, 12)} className="border-b border-line max-md:flex max-md:flex-col max-md:gap-1.5 max-md:py-5">
             <th scope="row" className="py-5 pe-6 text-start align-top text-sm font-semibold text-bronze-deep max-md:p-0">{r.industry}</th>
-            <td className="py-5 text-lg leading-snug max-md:p-0">{r.result}</td>
+            <td className="py-5 text-lg leading-snug max-md:p-0">
+              {r.slug ? (
+                <Link href={`/${locale}/work/${r.slug}`} className="group inline-flex items-start gap-2 underline decoration-bronze decoration-2 underline-offset-[6px] hover:decoration-ink">
+                  <span>{r.result}</span>
+                  <span className="sr-only"> ({w.casePage.view})</span>
+                  <ArrowUpRight className="mt-1.5 shrink-0" />
+                </Link>
+              ) : r.result}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -155,13 +164,20 @@ export function ResultsTable({ t, limit }: { t: Dict; limit?: number }) {
 }
 
 /** Case study list. */
-export function CaseList({ t }: { t: Dict }) {
+export function CaseList({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
   return (
     <ul className="grid gap-x-10 md:grid-cols-2">
       {t.workPage.caseStudies.map((c) => (
         <li key={c.title} className="border-b border-line py-6">
           <p className="text-sm font-semibold text-bronze-deep">{c.industry}</p>
-          <p className="mt-2 font-display text-xl leading-snug font-bold tracking-tight">{c.title}</p>
+          {c.slug ? (
+            <Link href={`/${locale}/work/${c.slug}`} className="mt-2 flex items-start gap-3 font-display text-xl leading-snug font-bold tracking-tight underline decoration-bronze decoration-2 underline-offset-[6px] hover:decoration-ink">
+              <span>{c.title}</span>
+              <ArrowUpRight className="mt-1.5 shrink-0" />
+            </Link>
+          ) : (
+            <p className="mt-2 font-display text-xl leading-snug font-bold tracking-tight">{c.title}</p>
+          )}
         </li>
       ))}
     </ul>

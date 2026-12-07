@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Work() {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const w = t.workPage;
   return (
     <>
@@ -20,13 +20,13 @@ export default async function Work() {
       <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={t.home.resultsEyebrow} title={w.resultsTitle} />
-          <div className="mt-14"><ResultsTable t={t} /></div>
+          <div className="mt-14"><ResultsTable t={t} locale={locale} /></div>
         </div>
       </section>
       <section className="px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={w.caseStudy} title={w.caseStudiesTitle} />
-          <div className="mt-12"><CaseList t={t} /></div>
+          <div className="mt-12"><CaseList t={t} locale={locale} /></div>
           <div className="mt-28"><ClientWall title={w.clientsTitle} /></div>
         </div>
       </section>
