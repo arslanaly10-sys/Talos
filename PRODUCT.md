@@ -39,7 +39,7 @@ Visitors arrive from search, referrals and outbound sales, often on desktop at w
 
 - Name: **Talos** (Arabic: تالوس). Wordmark set in Unbounded, always Latin "TALOS" even on the Arabic site.
 - Personality (user-confirmed): bold & confident, trustworthy & secure, innovative & futuristic, friendly & human.
-- Approved direction: layout energy inspired by creative-studio sites (giant wordmark, bold hand-drawn marker scribbles, floating 3D/tech objects), toned for enterprise buyers; light hero with dark sections; medium motion.
+- Approved direction: layout energy inspired by creative-studio sites (giant wordmark, bold hand-drawn marker scribbles, floating 3D/tech objects), toned for enterprise buyers. The home hero is dark (night background, bronze light, faint grid and grain) with a "living system" centrepiece: the Talos shield drawn as a network of nodes that assembles, then carries data pulses; the headline rises in word by word, the bronze underline draws itself, and glass chips drift with the cursor and on scroll. Everything below the hero keeps the light/dark section rhythm. Motion is medium and always respects reduced motion (a still, assembled frame).
 - Approved palette "Bronze Guardian": parchment #F6F4EF, ink #0F1115, bronze #B8732E, volt blue #2F5BFF, marker yellow #FFD23F.
 
 ## Evidence on Hand

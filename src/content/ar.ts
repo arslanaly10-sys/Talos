@@ -42,7 +42,7 @@ const ar: Dict = {
       pipeline: "خط بيانات · مباشر",
       cloud: "AWS · Azure · GCP",
       terminal1: "build passed",
-      terminal2: "zero-trust enforced",
+      terminal2: "الثقة الصفرية مُفعّلة",
     },
   },
   home: {

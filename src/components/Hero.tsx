@@ -1,119 +1,122 @@
 import type { Dict } from "@/content/en";
 import { SplitButton } from "./SplitButton";
 import { Chip, Cloud, Lock, Shield } from "./Icons";
-import { Marked } from "./Section";
+import { Scribble } from "./Scribble";
+import { HeroVisual } from "./HeroVisual";
 import { clients } from "@/content/clients";
 
 /** The four most recognisable client marks; the rest of the wall lives further down. */
 export const heroLogoSlugs = ["neom", "aramco", "visa", "tamimi-group"];
 const heroLogos = heroLogoSlugs.map((s) => clients.find((c) => c.slug === s)).filter((c) => c?.logo);
 /** Optical sizing: the square emblems need more height than the Aramco wordmark to carry the same weight. */
-const heroLogoSize: Record<string, string> = { neom: "h-14", "tamimi-group": "h-14", visa: "h-11", aramco: "h-8" };
+const heroLogoSize: Record<string, string> = { neom: "h-12", "tamimi-group": "h-12", visa: "h-8", aramco: "h-6" };
 
-/** A floating object: outer handles position + tilt, inner bobs. Decorative only. */
-function Float({ pos, rot, delay = 0, children }: { pos: string; rot: number; delay?: number; children: React.ReactNode }) {
+/** The headline rises in word by word; the marked word gets the hand-drawn underline once the words have landed. */
+function HeroTitle({ title, mark }: { title: string; mark: string }) {
+  const words = title.split(" ");
   return (
-    <div aria-hidden="true" className={`absolute ${pos} hidden xl:block [@media(max-height:760px)]:hidden`} style={{ transform: `rotate(${rot}deg)` }}>
-      <div className="animate-bob" style={{ animationDelay: `${-delay}s` }}>{children}</div>
+    <>
+      {words.map((w, i) => {
+        const at = mark ? w.indexOf(mark) : -1;
+        const style = { animationDelay: `${0.08 + i * 0.07}s` };
+        return (
+          <span key={i}>
+            {i > 0 && " "}
+            <span className="hero-word inline-block" style={style}>
+              {at < 0 ? w : (
+                <>
+                  {w.slice(0, at)}
+                  <span className="relative isolate inline-block">
+                    {mark}
+                    <Scribble variant="underline" className="hero-underline absolute -bottom-[0.16em] -left-[2%] -z-10 h-[0.2em] w-[104%] text-bronze" />
+                  </span>
+                  {w.slice(at + mark.length)}
+                </>
+              )}
+            </span>
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+/** Glass chip that floats around the shield. Its parallax depth comes from --depth (see .hero-depth). */
+function FloatChip({ pos, depth, delay, children }: { pos: string; depth: number; delay: number; children: React.ReactNode }) {
+  return (
+    <div className={`hero-depth hero-chip absolute ${pos}`} style={{ "--depth": `${depth}px`, animationDelay: `${delay}s` } as React.CSSProperties}>
+      <div className="animate-bob" style={{ animationDelay: `${-delay * 2}s` }}>
+        <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 font-mono text-xs text-bone shadow-[0_24px_48px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md sm:text-[13px]">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
 
-const card = "rounded-[18px] bg-white shadow-[0_24px_40px_-20px_rgba(15,17,21,0.35)]";
-
-/*
- * One floating object per core practice:
- * AI (chip), Data (pipeline), Cloud (cloud),
- * Engineering (deploy terminal), Cybersecurity (bronze lock).
- */
 export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
   const c = t.hero.cards;
   const dir = locale === "ar" ? "rtl" : "ltr";
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden" aria-labelledby="hero-title">
-      <div className="relative mx-auto max-w-[1440px]" dir="ltr">
-        <div className="absolute inset-0">
-        {/* ---- Floating objects ---- */}
-        <Float pos="left-[7%] top-[23%] 2xl:left-[3%]" rot={6} delay={2}>
-          <div className="flex h-[124px] w-[156px] flex-col justify-between rounded-[18px] bg-ink p-4 text-signal shadow-[0_24px_40px_-20px_rgba(15,17,21,0.45)]">
-            <Chip size={46} />
-            <div className="font-mono text-xs text-bone" dir="auto">{c.ai}</div>
-          </div>
-        </Float>
+    <section className="hero-surface relative isolate overflow-hidden bg-night text-bone" aria-labelledby="hero-title">
+      {/* Atmosphere: bronze light, a faint engineering grid and film grain. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-[20%] end-[-10%] size-[90vmax] rounded-full bg-[radial-gradient(circle,rgba(184,115,46,0.22),transparent_60%)]" />
+        <div className="absolute -bottom-[30%] start-[-20%] size-[70vmax] rounded-full bg-[radial-gradient(circle,rgba(63,224,208,0.06),transparent_60%)]" />
+        <div className="hero-grid absolute inset-0" />
+        <div className="hero-grain absolute inset-0" />
+      </div>
 
-        <Float pos="right-[3%] top-[45%]" rot={-5} delay={3}>
-          <div className={`${card} w-[220px] p-4`}>
-            <div className="mb-1.5 text-xs text-muted" dir="auto">{c.pipeline}</div>
-            <svg aria-hidden="true" viewBox="0 0 188 90" className="w-full" fill="none" stroke="#2F5BFF" strokeWidth="1.6">
-              <path d="M20 45 70 18M20 45l50 27M70 18l50 27M70 72l50-27M120 45l48-25M120 45l48 25M70 18v54" />
-              <g fill="#fff" strokeWidth="2.4"><circle cx="20" cy="45" r="7" /><circle cx="70" cy="18" r="7" /><circle cx="70" cy="72" r="7" /><circle cx="168" cy="20" r="7" /><circle cx="168" cy="70" r="7" /></g>
-              <circle cx="120" cy="45" r="10" fill="#B8732E" stroke="#B8732E" />
-            </svg>
+      <div className="mx-auto flex min-h-[100svh] max-w-[1440px] flex-col px-5 pt-[clamp(108px,15svh,168px)] pb-6 sm:px-10 sm:pb-8 lg:px-14" dir={dir}>
+        <div className="grid flex-1 items-center gap-y-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-x-10">
+          <div className="relative z-10">
+            <a href="#evidence" className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1.5 ps-2 pe-3.5 text-[13px] font-medium text-ash transition-colors hover:border-bronze-light/50 hover:text-bone">
+              <span className="flex size-6 items-center justify-center rounded-full bg-bronze-deep text-white"><Shield size={13} /></span>
+              <span dir="ltr">{t.hero.certs}</span>
+            </a>
+            <h1 id="hero-title" className="mt-6 font-display text-[length:clamp(36px,min(5.4vw,8.4svh),84px)] leading-[1.04] font-black tracking-[-0.035em] text-balance text-white">
+              <HeroTitle title={t.hero.tagline} mark={t.hero.taglineMark} />
+            </h1>
+            <p className="hero-fade mt-6 max-w-xl text-base leading-relaxed text-ash sm:text-lg [animation-delay:.55s]">{t.hero.position}</p>
+            <div className="hero-fade mt-8 flex flex-wrap items-center gap-3 [animation-delay:.7s]">
+              <SplitButton href={`/${locale}/contact`}>{t.nav.cta}</SplitButton>
+              <SplitButton href="#services" tone="outline-light" icon="down" className="max-sm:hidden">{t.hero.cta}</SplitButton>
+            </div>
           </div>
-        </Float>
 
-        <Float pos="right-[5%] top-[19%]" rot={9} delay={1}>
-          <div className="flex size-[136px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#E8B07A,#B8732E_55%,#6E3F12)] text-[#FFF6EA] shadow-[0_30px_40px_-20px_rgba(110,63,18,0.6)]">
-            <Lock size={56} />
+          <div className="relative max-lg:mx-auto max-lg:w-full max-lg:max-w-[360px] max-lg:[@media(max-height:760px)]:hidden">
+            <HeroVisual>
+              <FloatChip pos="top-[14%] start-[-4%]" depth={22} delay={1.7}>
+                <span className="text-signal"><Chip size={18} /></span>
+                <span dir="auto">{c.ai}</span>
+              </FloatChip>
+              <FloatChip pos="top-[46%] end-[-3%] max-sm:end-0" depth={30} delay={1.9}>
+                <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-signal/70" /><span className="relative size-2 rounded-full bg-signal" /></span>
+                <span className="text-bronze-light"><Lock size={16} /></span>
+                <span dir="auto">{c.terminal2}</span>
+              </FloatChip>
+              <FloatChip pos="bottom-[8%] start-[4%]" depth={16} delay={2.1}>
+                <span className="text-[#8fa6ff]"><Cloud size={18} /></span>
+                <span dir="ltr">{c.cloud}</span>
+              </FloatChip>
+            </HeroVisual>
           </div>
-        </Float>
-
-        <Float pos="left-[3%] top-[64%]" rot={5} delay={4}>
-          <div dir="ltr" className="w-[228px] rounded-2xl bg-ink px-4 py-3.5 font-mono text-xs leading-[1.7] text-ash shadow-[0_24px_40px_-20px_rgba(15,17,21,0.45)]">
-            <div className="mb-2 flex gap-1.5"><span className="size-2 rounded-full bg-[#FF6A3D]" /><span className="size-2 rounded-full bg-marker" /><span className="size-2 rounded-full bg-signal" /></div>
-            <div><span className="text-bronze-light">$</span> talos deploy --secure</div>
-            <div className="text-signal">✓ {c.terminal1}</div>
-            <div className="text-signal">✓ {c.terminal2}</div>
-          </div>
-        </Float>
-
-        <Float pos="left-[5%] top-[44%]" rot={-6} delay={3}>
-          <div className="flex w-[170px] flex-col gap-2.5 rounded-[18px] bg-volt p-4 text-white shadow-[0_24px_40px_-20px_rgba(47,91,255,0.6)]">
-            <Cloud size={40} />
-            <div className="font-mono text-xs">{c.cloud}</div>
-          </div>
-        </Float>
         </div>
 
-        {/* ---- Promise first, then the signature, the buttons, and the proof band ---- */}
-        <div className="relative z-10 flex min-h-[100svh] flex-col px-5 pt-[clamp(104px,16svh,184px)] pb-6 sm:px-10 sm:pb-8 lg:px-14">
-          <div className="mx-auto flex max-w-[1000px] flex-col items-center text-center" dir={dir}>
-            <h1 id="hero-title" className="font-display text-[length:clamp(34px,min(6.4vw,8.6svh),92px)] leading-[1.04] font-black tracking-[-0.035em] text-balance">
-              <Marked title={t.hero.tagline} mark={t.hero.taglineMark} />
-            </h1>
-            <p aria-hidden="true" className="mt-6 flex items-center gap-3 text-muted [@media(min-height:860px)]:mt-8" dir="ltr">
-              <span className="h-px w-10 bg-current" />
-              <span className="wordmark font-display text-[length:clamp(26px,3.2vw,40px)] leading-none font-black tracking-[-0.05em] text-ink">TALOS</span>
-              <span className="h-px w-10 bg-current" />
-            </p>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg [@media(min-height:860px)]:mt-8">{t.hero.position}</p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 [@media(min-height:860px)]:mt-9">
-              <SplitButton href={`/${locale}/contact`}>{t.nav.cta}</SplitButton>
-              <SplitButton href="#services" tone="outline" icon="down" className="max-sm:hidden">{t.hero.cta}</SplitButton>
-            </div>
-          </div>
-
-          <div className="mt-auto flex flex-col items-center gap-5 pt-10 text-center lg:flex-row lg:items-end lg:justify-between lg:text-start [@media(min-height:860px)]:pt-14" dir={dir}>
-            <div className="text-[15px] leading-relaxed font-medium text-ink-2 sm:text-base">
-              <p>
-                {t.hero.proof.split(" · ").map((fact, i) => (
-                  <span key={fact}>{i > 0 && " · "}<span className="whitespace-nowrap">{fact}</span></span>
-                ))}
-              </p>
-              <a href="#evidence" className="mt-0.5 inline-flex items-center gap-2 text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-bronze">
-                <Shield size={16} className="shrink-0 text-bronze-deep" />
-                <span>{t.hero.certs}</span>
-              </a>
-            </div>
-            <ul aria-label={t.home.clientsTitle} className="max-sm:[@media(max-height:740px)]:hidden flex flex-nowrap items-center justify-center gap-x-2 sm:gap-x-5 lg:gap-x-4 xl:gap-x-6" dir="ltr">
-              {heroLogos.map((c) => c && (
-                <li key={c.slug} className="flex h-14 w-[76px] items-center justify-center sm:w-24 xl:w-28">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.logo} alt={c.name} className={`${heroLogoSize[c.slug] ?? "h-12"} max-w-full object-contain`} />
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="hero-fade mt-8 flex flex-col items-center gap-5 border-t border-white/10 pt-6 text-center [animation-delay:.9s] lg:flex-row lg:justify-between lg:text-start">
+          <p className="text-[15px] leading-relaxed font-medium text-ash sm:text-base">
+            {t.hero.proof.split(" · ").map((fact, i) => (
+              <span key={fact}>{i > 0 && <span className="px-2 text-bronze-light/60">/</span>}<span className="whitespace-nowrap text-bone">{fact}</span></span>
+            ))}
+          </p>
+          <ul aria-label={t.home.clientsTitle} className="max-sm:[@media(max-height:740px)]:hidden flex flex-nowrap items-center justify-center gap-2 sm:gap-3" dir="ltr">
+            {heroLogos.map((cl) => cl && (
+              <li key={cl.slug} className="flex h-14 w-[78px] items-center justify-center rounded-2xl bg-bone px-2 sm:w-28">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={cl.logo} alt={cl.name} className={`${heroLogoSize[cl.slug] ?? "h-10"} max-w-full object-contain`} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

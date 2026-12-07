@@ -50,12 +50,12 @@ export function CookieConsent({ t, locale }: { t: Dict["cookieBanner"]; locale: 
   if (choice === "accepted") return (<><Analytics /><SpeedInsights /></>);
   if (choice === "declined") return null;
   return (
-    <section data-consent-banner aria-label={t.label} className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:start-6 sm:bottom-6 sm:max-w-md print:hidden">
-      <div className="rounded-3xl bg-ink p-5 text-bone shadow-[0_24px_48px_-16px_rgba(15,17,21,0.55)] sm:p-6">
-        <p className="leading-relaxed">{t.text}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => save("accepted")} className="h-11 rounded-full bg-bronze-deep px-5 font-semibold text-white transition-[scale] active:scale-[0.96]">{t.accept}</button>
-          <button type="button" onClick={() => save("declined")} className="h-11 rounded-full border-2 border-graphite-2 px-5 font-semibold transition-[scale] hover:border-ash active:scale-[0.96]">{t.decline}</button>
+    <section data-consent-banner aria-label={t.label} className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:end-6 sm:bottom-6 sm:max-w-sm print:hidden">
+      <div className="rounded-3xl border border-white/10 bg-ink p-4 text-bone shadow-[0_24px_48px_-16px_rgba(15,17,21,0.55)] sm:p-5">
+        <p className="text-sm leading-relaxed sm:text-[15px]">{t.text}</p>
+        <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+          <button type="button" onClick={() => save("accepted")} className="h-10 rounded-full bg-bronze-deep px-5 font-semibold text-white transition-[scale] active:scale-[0.96]">{t.accept}</button>
+          <button type="button" onClick={() => save("declined")} className="h-10 rounded-full border-2 border-graphite-2 px-5 font-semibold transition-[scale] hover:border-ash active:scale-[0.96]">{t.decline}</button>
           <Link href={`/${locale}/legal/cookies`} className="-my-2.5 ms-auto py-2.5 text-sm text-ash underline underline-offset-4 hover:text-bone">{t.more}</Link>
         </div>
       </div>
