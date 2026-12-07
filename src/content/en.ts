@@ -355,6 +355,7 @@ const en = {
       haversack: {
         client: "Haversack Logistics",
         logo: "/work/haversack/logo.png",
+        logoSize: [167, 47] as [number, number],
         image: "/work/haversack/hero.webp",
         imageAlt: "A freight truck on an open highway at sunset",
         title: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%",
@@ -371,8 +372,10 @@ const en = {
           "Haversack Logistics is a logistics management and technology firm working across less-than-truckload (LTL) and full-truckload (FTL) operations. It helps shippers optimise their supply chains through visibility, automation and control. Unlike traditional 3PLs, Haversack is a first-party logistics (1PL) enablement partner: it helps shippers own their logistics processes instead of outsourcing them.",
           "Talos designed and built a custom TMS to replace the third-party platform Haversack had been using, integrated it with project44 for real-time visibility, and added a digital bidding module for carriers.",
         ],
+        summaryPoints: [] as string[],
         challenge: {
-          body: "Haversack relied on MercuryGate, a logistics management system that limited its scalability, data visibility and customisation. It was feature-heavy but too rigid for Haversack's business model and workflows. To keep growing and stay competitive, Haversack needed a bespoke TMS that could:",
+          body: ["Haversack relied on MercuryGate, a logistics management system that limited its scalability, data visibility and customisation. It was feature-heavy but too rigid for Haversack's business model and workflows. To keep growing and stay competitive, Haversack needed a bespoke TMS that could:"],
+          needsTitle: "",
           needs: [
             "Centralise FTL and LTL shipment management",
             "Give real-time visibility across carriers and customers",
@@ -382,6 +385,7 @@ const en = {
         },
         solution: [
           {
+            body: "",
             title: "A bespoke TMS, from order intake to invoicing and claims",
             points: [
               "Order management: central creation and management of shipment orders with customer, route and contract data",
@@ -393,6 +397,7 @@ const en = {
             ],
           },
           {
+            body: "",
             title: "project44 visibility integration",
             points: [
               "Real-time shipment tracking and predictive visibility",
@@ -401,6 +406,7 @@ const en = {
             ],
           },
           {
+            body: "",
             title: "Digital bidding and carrier gamification",
             points: [
               "Carriers bid on available truckloads in real time, competing on rate, reliability and capacity",
@@ -410,8 +416,9 @@ const en = {
             ],
           },
         ],
-        outcome:
+        outcome: [
           "Haversack now runs on a TMS it owns, built around its 1PL model rather than a third-party product. Orders, carriers, billing and claims sit in one system, with real-time tracking through project44. Carriers compete openly for loads, and clients get the transparency and measurable results that drive Haversack's referrals.",
+        ],
         tools: [
           { group: "Core platform", items: ["Proprietary transportation management system", "LTL & FTL management"] },
           { group: "Shipment visibility & integrations", items: ["project44", "LTL rating, dispatch, tracking & imaging APIs", "Truckload tracking"] },
@@ -420,10 +427,73 @@ const en = {
           { group: "Portals & analytics", items: ["Admin portal", "Carrier portal", "Client portal", "Operational dashboards & reporting"] },
         ],
       },
+      interstate: {
+        client: "Interstate",
+        logo: "",
+        logoSize: [0, 0] as [number, number],
+        image: "",
+        imageAlt: "Interstate moving trucks",
+        title: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime",
+        industry: "Logistics, moving & relocation",
+        projectType: "CMMC compliance, identity & access management, legacy application modernisation",
+        service: "engineering" as ServiceSlug,
+        stats: [
+          { value: "<3 months", label: "To CMMC Level 1 certification, passed with no issues" },
+          { value: "Zero", label: "Downtime while rolling out MFA across existing applications" },
+          { value: "750+", label: "Code repositories prioritised for Level 2 remediation" },
+        ],
+        summary: [
+          "Interstate is a family-owned transportation, logistics, supply chain and storage company founded in 1943. Headquartered in Springfield, Virginia, it serves enterprises, government agencies, military personnel and residential customers across the U.S. and international markets. Its clients include the U.S. Department of Defense, its largest customer, as well as the U.S. Food and Drug Administration, AOL and George Mason University.",
+          "Talos ran the work in two phases:",
+        ],
+        summaryPoints: [
+          "Phase 1: a fixed-cost engagement that delivered CMMC Level 1.",
+          "Phase 2: an ongoing staff augmentation engagement that is modernising Interstate's legacy applications for Level 2.",
+        ],
+        challenge: {
+          body: [
+            "The DoD required Cybersecurity Maturity Model Certification (CMMC) from all of its contractors. Interstate had no CMMC compliance in place, and the DoD was its largest customer. A previous vendor had failed to deliver on time, so Interstate came to Talos with its deadline already close.",
+            "The challenge went beyond a single system. Interstate ran on a large set of in-house applications covering claims, container shipping, corporate move management, accounting and HR. Many were built on technologies that had reached end of life or had known security vulnerabilities.",
+          ],
+          needsTitle: "Key challenges",
+          needs: [
+            "No existing CMMC compliance, with the company's main revenue source at stake",
+            "A tight certification deadline after a previous vendor missed its timelines",
+            "No multi-factor authentication across a large, varied application estate",
+            "Legacy technology across the business, including COBOL, Web Forms, VBScript, AngularJS and older .NET Framework versions",
+            "Security vulnerabilities and end-of-life packages across about 750 code repositories and 12–15 websites",
+            "Live operations that couldn't go down while changes were made",
+            "Strict security requirements for how any outside team could access client systems",
+          ],
+        },
+        solution: [
+          {
+            body: "Talos delivered CMMC Level 1 through a fixed-cost engagement of about 2.5 months. The team built Interstate MFA, a custom middleware component with its own admin panel, which adds authenticator-app multi-factor authentication to Interstate's existing applications using the Duo SDK. It was built separately and then plugged in, so live operations kept running with no downtime.",
+            title: "Phase 1: CMMC Level 1 with zero-downtime MFA",
+            points: [] as string[],
+          },
+          {
+            body: "A dedicated Talos team is modernising Interstate's legacy applications across claims, shipping, move management, accounting and HR. The team is moving outdated systems such as COBOL to supported platforms and using .NET 10 for new development. It is also fixing security vulnerabilities and replacing end-of-life packages across about 750 repositories and 12–15 websites, starting with business-critical systems. Automated code security scanning is now part of development.",
+            title: "Phase 2: Legacy modernisation and security remediation for Level 2",
+            points: [] as string[],
+          },
+        ],
+        outcome: [
+          "Interstate passed CMMC Level 1 certification with no issues and remains eligible for government work. New government deals are now coming in. MFA is in place across its existing applications, and the rollout caused no downtime.",
+          "Phase 2 is bringing Interstate's legacy application estate in line with Level 2 ahead of a January deadline. Security scanning is built into the code pipeline, which lowers the company's compliance risk. With a dedicated team in place, planning and delivery are more predictable, and the client has praised the work.",
+        ],
+        tools: [
+          { group: "Platforms & frameworks", items: [".NET 10", ".NET 8", ".NET Framework (4.6.1, 4.7.2, 4.8)", "ASP.NET Core Web API", "ASP.NET Core Razor Pages", ".NET MVC", "C#", "Angular"] },
+          { group: "Identity & security", items: ["Active Directory", "Duo SDK", "Semgrep", "Gitleaks", "Trivy", "Arctic Wolf (SIEM)"] },
+          { group: "Integrations", items: ["Azure Document Intelligence", "Bank of America APIs", "Talkdesk", "Sirva", "DevExpress", "RESTful APIs"] },
+          { group: "Cloud & data", items: ["Microsoft Azure", "Microsoft SQL Server", "SSRS"] },
+          { group: "Legacy stack modernised", items: ["COBOL", "Web Forms", "AngularJS", "VBScript", "Older .NET Framework versions"] },
+        ],
+      },
     },
     results: [
       { industry: "LTL & FTL logistics", result: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%", slug: "haversack" },
-      { industry: "Moving & relocation logistics", result: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime" },
+      { industry: "Moving & relocation logistics", result: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime", slug: "interstate" },
       { industry: "Freight forwarding & customs brokerage", result: "Replaced a COBOL legacy system with a new .NET Core order platform: 10x faster order processing" },
       { industry: "Uniform & facility services", result: "63% fewer delayed deliveries through hub-and-spoke route optimisation" },
       { industry: "Logistics & supply chain", result: "Automated high-volume billing on Dynamics 365: up to 40% faster month-end close and 25% higher billing accuracy" },
@@ -440,6 +510,7 @@ const en = {
       { industry: "Financial services · Fintua", result: "~50% lower AWS infrastructure costs while scaling tax compliance automation across 25+ European jurisdictions" },
     ],
     caseStudies: [
+      { industry: "Moving & relocation logistics · Interstate", title: "CMMC Level 1 in under 3 months across 750+ legacy codebases, with zero downtime", slug: "interstate" },
       { industry: "LTL & FTL logistics · Haversack", title: "A custom-built TMS replaced Mercury Gate and cut third-party fees by 40%", slug: "haversack" },
       { industry: "SaaS & technology", title: "50% cloud cost savings via app tuning and infrastructure optimisation" },
       { industry: "Media & entertainment · Slava", title: "Embedding agentic AI in Slack to eliminate workflow bottlenecks" },
