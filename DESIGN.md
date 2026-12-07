@@ -178,7 +178,7 @@ Don't:
 - Don't add shadows to flat cards, rows or inputs; only floating objects lift.
 - Don't set body text in Highlighter Yellow, Volt Pen or Signal Cyan.
 - Don't use Unbounded for Arabic text or mirror the TALOS wordmark.
-- Don't show client logos, case studies, testimonials or contact details that have not been provided; brand marks stay single-colour (currentColor), never full-colour.
+- Don't show client logos, case studies, testimonials or contact details that have not been provided; partner and client logos appear in their official colours, on light surfaces only.
 - Don't introduce new hues; extend with tints of the existing palette.
 - Don't copy another brand's style from `design-references/` directly.
 Do:

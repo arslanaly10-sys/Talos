@@ -1,12 +1,25 @@
 // Client and partner names are proper nouns: they stay in Latin script on both
-// sites. A client gets a real logo by dropping an SVG at
-// public/logos/clients/<slug>.svg and setting `logo` below; until then it shows
-// as a typeset wordmark. `mark` uses a bundled single-colour brand mark.
+// sites. A client gets its official logo by adding the file to
+// public/logos/clients/ and setting `logo` below; until then it shows as a
+// typeset wordmark. `mark` uses a bundled brand mark in its official colours.
 import type { BrandKey } from "./brandMarks";
 
-export type Client = { name: string; slug: string; mark?: BrandKey; markOnly?: boolean; logo?: string };
+export type Client = {
+  name: string;
+  slug: string;
+  mark?: BrandKey;
+  markOnly?: boolean;
+  /** Official logo file in public/logos/clients, with its display height class. */
+  logo?: string;
+  logoClass?: string;
+};
 
 export const clients: Client[] = [
+  { name: "NEOM", slug: "neom", logo: "/logos/clients/neom.png", logoClass: "h-16" },
+  { name: "Aramco", slug: "aramco", logo: "/logos/clients/aramco.png", logoClass: "h-10" },
+  { name: "Visa", slug: "visa", logo: "/logos/clients/visa.png", logoClass: "h-14" },
+  { name: "Tamimi Group", slug: "tamimi-group", logo: "/logos/clients/tamimi-group.png", logoClass: "h-16" },
+  { name: "RGS", slug: "rgs", logo: "/logos/clients/rgs.png", logoClass: "h-14" },
   { name: "Signal", slug: "signal" },
   { name: "Groupon", slug: "groupon", mark: "groupon" },
   { name: "ABB", slug: "abb", mark: "abb", markOnly: true },

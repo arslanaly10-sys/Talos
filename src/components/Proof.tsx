@@ -4,23 +4,23 @@ import { clients, aiPartners, techPartners } from "@/content/clients";
 import { Quote, Shield } from "./Icons";
 import { Reveal } from "./Reveal";
 
-/** A single-colour brand mark (inherits currentColor). Decorative: the name is always shown as text beside it. */
+/** An official brand mark in its brand colours. Decorative: the name is always given as text too. */
 export function BrandMark({ k, className = "" }: { k: BrandKey; className?: string }) {
   const m = brandMarks[k];
-  return <svg viewBox={m.viewBox} fill="currentColor" aria-hidden="true" className={className} dangerouslySetInnerHTML={{ __html: m.body }} />;
+  return <svg viewBox={m.viewBox} fill="currentColor" aria-hidden="true" className={className} style={{ color: m.color }} dangerouslySetInnerHTML={{ __html: m.body }} />;
 }
 
-/** Client logo wall. Clients with a bundled mark or an uploaded logo show it; the rest are typeset wordmarks. */
+/** Client logo wall: official logos in full colour; clients without a logo file yet are typeset wordmarks. */
 export function ClientWall({ title, dark = false }: { title: string; dark?: boolean }) {
   return (
     <div>
       <p className={`text-center font-mono text-xs tracking-[0.16em] uppercase ${dark ? "text-ash" : "text-muted"}`}>{title}</p>
       <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14 sm:gap-y-8" dir="ltr">
         {clients.map((c) => (
-          <li key={c.slug} className={`flex h-10 items-center gap-2.5 transition-colors ${dark ? "text-bone/70 hover:text-bone" : "text-ink/65 hover:text-ink"}`}>
+          <li key={c.slug} className={`flex min-h-12 items-center gap-2.5 ${dark ? "text-bone" : "text-ink"}`}>
             {c.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.logo} alt={c.name} className="max-h-9 max-w-[140px] object-contain" />
+              <img src={c.logo} alt={c.name} loading="lazy" className={`${c.logoClass ?? "h-10"} w-auto object-contain`} />
             ) : c.mark && c.markOnly ? (
               <>
                 <BrandMark k={c.mark} className="h-12 w-16" />
@@ -50,7 +50,7 @@ export function Partners({ t }: { t: Dict }) {
             <BrandMark k={p.mark} className="size-12 shrink-0" />
             <span className="wordmark font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{p.name}</span>
             {"product" in p && (
-              <span className="ms-auto flex items-center gap-2 rounded-full bg-sand px-3.5 py-2 text-sm font-semibold text-bronze-deep">
+              <span className="ms-auto flex items-center gap-2 rounded-full bg-sand px-3.5 py-2 text-sm font-semibold">
                 <BrandMark k={p.product.mark} className="size-5" />
                 <span className="text-ink">{p.product.name}</span>
               </span>
