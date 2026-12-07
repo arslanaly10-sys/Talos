@@ -6,13 +6,27 @@ import { getI18n } from "@/lib/i18n";
 import { services, type ServiceSlug } from "@/content/en";
 import { Eyebrow, SectionHead } from "@/components/Section";
 import { ServiceRows } from "@/components/Blocks";
-import { Check, serviceIcon, Shield } from "@/components/Icons";
+import { ResultsTable } from "@/components/Proof";
+import { HeroVisual } from "@/components/HeroVisual";
+import { ArrowUpRight, Check, serviceIcon, Shield } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
-import { Scribble } from "@/components/Scribble";
 import { SplitButton } from "@/components/SplitButton";
 import { Approach } from "@/components/Approach";
 
 const isService = (s: string): s is ServiceSlug => (services as readonly string[]).includes(s);
+
+/** Rows of workPage.results that evidence each service, and its published case study if any. */
+const proof: Record<ServiceSlug, { rows: number[]; caseSlug?: string }> = {
+  "ai-data": { rows: [9, 10, 12] },
+  "cloud-infrastructure": { rows: [15, 7, 8] },
+  engineering: { rows: [0, 2, 5], caseSlug: "haversack" },
+  cybersecurity: { rows: [1], caseSlug: "interstate" },
+  "advisory-strategy": { rows: [10, 11, 3] },
+  "solution-implementation": { rows: [4, 12] },
+  "optimization-quality": { rows: [3, 14, 15] },
+  "engagement-models": { rows: [5, 0, 11] },
+  "business-enablement": { rows: [4, 13, 12] },
+};
 
 export async function generateStaticParams() {
   return services.map((slug) => ({ slug }));
@@ -40,31 +54,36 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       <section className="relative overflow-hidden px-6 pt-40 pb-20 sm:px-10 lg:pt-48 lg:pb-28">
         <div className="mx-auto grid max-w-[1328px] items-center gap-14 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <Eyebrow>
-              <Link href={`/${locale}/services`} className="hover:text-ink">{t.servicesPage.eyebrow}</Link>
-            </Eyebrow>
+            <nav aria-label="Breadcrumb">
+              <Eyebrow>
+                <Link href={`/${locale}/services`} className="underline decoration-line underline-offset-4 hover:text-ink hover:decoration-bronze">{t.nav.services}</Link>
+                <span aria-hidden="true" className="px-2">/</span>
+                <span aria-current="page">{d.name}</span>
+              </Eyebrow>
+            </nav>
             <h1 className="font-display relative mt-6 inline-block text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-7xl lg:text-[88px]">
               {d.name}
-              <Scribble variant="underline" className="absolute -bottom-4 start-0 h-5 w-full text-marker" />
             </h1>
             <p className="mt-10 max-w-2xl text-xl leading-relaxed text-ink-2 sm:text-2xl">{d.short}</p>
             <p className="mt-5 flex items-center gap-2 font-semibold text-bronze-deep"><Shield size={18} className="shrink-0" />{d.security}</p>
-            <SplitButton href={`/${locale}/contact?service=${slug}`} tone="ink" size="lg" className="mt-10">{t.nav.cta}</SplitButton>
+            <SplitButton href={`/${locale}/contact?service=${slug}`} size="lg" className="mt-10">{t.nav.cta}</SplitButton>
           </div>
-          <div className="relative mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center">
-            <div className="absolute inset-0 rounded-full border-2 border-dashed border-line" />
-            <div className="animate-bob flex size-[62%] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#E8B07A,#B8732E_55%,#6E3F12)] text-[#FFF6EA] shadow-[0_40px_60px_-30px_rgba(110,63,18,0.7)]">
-              <Icon size={110} strokeWidth={1.6} />
-            </div>
-            <Scribble variant="spark" className="absolute top-[6%] end-[8%] w-14 text-volt" />
-            <Scribble variant="loop" className="absolute -bottom-[4%] start-[2%] w-32 text-volt" />
+          {/* The hero's living shield, carrying this service: one brand visual across the site. */}
+          <div className="relative isolate mx-auto w-full max-w-[460px] overflow-hidden rounded-[32px] bg-night p-6 shadow-[0_40px_80px_-40px_rgba(15,17,21,0.6)]">
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_60%_35%,rgba(184,115,46,0.25),transparent_65%)]" />
+            <HeroVisual>
+              <div className="absolute bottom-[6%] start-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-2xl border border-white/10 bg-graphite/90 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-bone backdrop-blur-md rtl:translate-x-1/2">
+                <span className="text-bronze-light"><Icon size={18} /></span>
+                {d.name}
+              </div>
+            </HeroVisual>
           </div>
         </div>
       </section>
 
       <section className="px-6 pb-24 sm:px-10 lg:pb-32">
         <div className="mx-auto grid max-w-[1328px] gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHead eyebrow={t.servicesPage.capabilities} title={d.name} />
+          <SectionHead eyebrow={d.name} title={t.servicesPage.capabilities} />
           <ul className="grid gap-3 sm:grid-cols-2">
             {d.items.map((c, i) => (
               <Reveal as="li" key={c.name} delay={(i % 4) * 50} className="flex items-start gap-3 rounded-2xl bg-white p-5 shadow-[0_1px_0_#E4E0D6]">
@@ -76,6 +95,18 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
+        <div className="mx-auto max-w-[1328px]">
+          <SectionHead eyebrow={t.home.resultsEyebrow} title={t.servicesPage.proofTitle} />
+          <div className="mt-12"><ResultsTable t={t} locale={locale} rows={proof[slug].rows} /></div>
+          {proof[slug].caseSlug && (
+            <Link href={`/${locale}/work/${proof[slug].caseSlug}`} className="mt-10 inline-flex items-center gap-2 py-2.5 font-semibold underline decoration-bronze decoration-2 underline-offset-8 hover:decoration-ink">
+              {t.servicesPage.proofCase} <ArrowUpRight />
+            </Link>
+          )}
         </div>
       </section>
 

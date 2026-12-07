@@ -67,6 +67,13 @@ html[dir="rtl"] .animate-marquee { animation-direction: reverse; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Plex Arabic reads smaller than Inter at the same size: lift small body text a step on the Arabic site. */
+html[dir="rtl"] .text-sm:not(.font-mono):not([class*="sm:text-"]):not([class*="md:text-"]):not([class*="lg:text-"]) { font-size: 0.9375rem; line-height: 1.7; }
+html[dir="rtl"] .text-base:not(.font-mono):not([class*="sm:text-"]):not([class*="md:text-"]):not([class*="lg:text-"]) { font-size: 1.0625rem; line-height: 1.75; }
+
+/* The contact page is the CTA: no "Start a project" ticket under its own form. */
+body:has([data-page="contact"]) [data-cta-ticket] { display: none; }
+
 /* Scroll reveal (see components/Reveal.tsx). Content starts hidden only once
    the inline script in the layout has confirmed JavaScript runs. */
 html.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }

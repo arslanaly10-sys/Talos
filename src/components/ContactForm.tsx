@@ -57,7 +57,7 @@ export function ContactForm({ f, services, locale }: Props) {
     else if (!EMAIL.test(d.email.trim())) e.email = E.email;
     if (!d.company?.trim()) e.company = E.required;
     if (d.phone?.trim() && !PHONE.test(d.phone.trim())) e.phone = E.phone;
-    if (!request && !d.service) e.service = E.required;
+    if (!request && !d.service) e.service = E.service;
     if (!request) {
       if (!d.message?.trim()) e.message = E.required;
       else if (d.message.trim().length < 10) e.message = E.short;
@@ -164,7 +164,7 @@ export function ContactForm({ f, services, locale }: Props) {
         <p className="mt-3 text-sm text-muted">{f.privacy}</p>
       </div>
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
-        <SplitButton type="submit" tone="ink" size="lg" disabled={status === "sending"}>
+        <SplitButton type="submit" size="lg" disabled={status === "sending"}>
           {status === "sending" ? f.sending : request?.submit ?? f.submit}
         </SplitButton>
         {status === "error" && <p role="alert" className="font-medium text-[#B42318]">{f.error}</p>}

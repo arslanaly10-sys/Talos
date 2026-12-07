@@ -141,14 +141,21 @@ export function Header({ locale, nav }: Props) {
           </button>
         </div>
         <ul className="mt-10 flex flex-col gap-2">
-          {[...links, { href: `/${locale}/contact`, label: nav.contact }].map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} onClick={() => setOpen(false)} className="font-display block py-1 text-4xl font-medium tracking-tight hover:text-bronze-light">
-                {l.label}
-              </Link>
-            </li>
-          ))}
+          {[...links, { href: `/${locale}/contact`, label: nav.contact, exact: false }].map((l) => {
+            const active = isActive(l.href, l.exact);
+            return (
+              <li key={l.href}>
+                <Link href={l.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={`font-display flex items-center gap-3 py-1 text-4xl font-medium tracking-tight hover:text-bronze-light ${active ? "text-bronze-light" : ""}`}>
+                  {active && <span aria-hidden="true" className="size-2 rounded-full bg-bronze-light" />}
+                  {l.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
+        <Link href={switchHref} hrefLang={other} onClick={() => setOpen(false)} aria-label={nav.switchLabel} className={`mt-8 self-start rounded-full border border-graphite-2 px-5 py-2.5 font-semibold ${other === "ar" ? "font-[family-name:var(--font-arabic)]" : ""}`}>
+          {nav.switchTo}
+        </Link>
         <Link href={`/${locale}/contact`} onClick={() => setOpen(false)} className="mt-auto flex h-14 items-center justify-center gap-2 rounded-full bg-bronze-deep font-semibold text-white">
           {nav.cta} <ArrowUpRight size={14} />
         </Link>

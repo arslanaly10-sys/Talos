@@ -157,7 +157,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
             <H2>{L.outcome}</H2>
             <div className="space-y-6">
               {c.outcome.map((p, i) => (
-                <p key={p.slice(0, 24)} className={i === 0 ? "font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl" : "text-lg leading-relaxed text-ink-2"}>{p}</p>
+                <p key={p.slice(0, 24)} className={i === 0 ? "text-xl leading-snug font-semibold text-ink sm:text-[22px]" : "text-lg leading-relaxed text-ink-2"}>{p}</p>
               ))}
             </div>
           </section>
@@ -177,7 +177,7 @@ export default async function CaseStudy({ params }: PageProps<"/[lang]/work/[slu
           </section>
 
           <div className="flex flex-wrap items-center gap-6 border-t border-line pt-14">
-            <SplitButton href={`/${locale}/contact?service=${c.service}`} tone="ink" size="lg">{L.cta}</SplitButton>
+            <SplitButton href={`/${locale}/contact?service=${c.service}`} size="lg">{L.cta}</SplitButton>
             <Link href={`/${locale}/work`} className="inline-flex items-center gap-2 font-semibold underline decoration-bronze decoration-2 underline-offset-8">{L.back} <ArrowUpRight /></Link>
           </div>
         </div>

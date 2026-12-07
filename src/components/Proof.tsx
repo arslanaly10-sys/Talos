@@ -138,7 +138,7 @@ export function AwardsRow({ items }: { items: { name: string; detail: string }[]
   );
 }
 
-const storyTints = ["bg-ink text-bone", "bg-volt text-white", "bg-bronze-deep text-white"];
+const storyTints = ["bg-ink text-bone", "bg-sand text-ink", "bg-bronze-deep text-white"];
 
 /** Featured success stories with client quotes. */
 export function Stories({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
@@ -215,23 +215,47 @@ export function ResultsTable({ t, locale, limit, rows: pick }: { t: Dict; locale
   );
 }
 
-/** Case study list. */
+/**
+ * Case studies: the published ones as large linked cards, every other project as a quiet list,
+ * so nothing that looks like a link is a dead end.
+ */
 export function CaseList({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
+  const w = t.workPage;
+  const linked = w.caseStudies.filter((c) => c.slug);
+  const rest = w.caseStudies.filter((c) => !c.slug);
   return (
-    <ul className="grid gap-x-10 md:grid-cols-2">
-      {t.workPage.caseStudies.map((c) => (
-        <li key={c.title} className="border-b border-line py-6">
-          <p className="text-sm font-semibold text-bronze-deep">{c.industry}</p>
-          {c.slug ? (
-            <Link href={`/${locale}/work/${c.slug}`} className="mt-2 flex items-start gap-3 font-display text-xl leading-snug font-bold tracking-tight underline decoration-bronze decoration-2 underline-offset-[6px] hover:decoration-ink">
-              <span>{c.title}</span>
-              <ArrowUpRight className="mt-1.5 shrink-0" />
+    <>
+      <ul className="grid gap-6 md:grid-cols-2">
+        {linked.map((c) => (
+          <li key={c.title}>
+            <Link href={`/${locale}/work/${c.slug}`} className="group flex h-full flex-col justify-between gap-12 rounded-3xl bg-night p-8 text-bone transition-colors hover:bg-graphite sm:p-10">
+              <span>
+                <span className="text-sm font-semibold text-bronze-light">{c.industry}</span>
+                <span className="mt-4 block font-display text-2xl leading-snug font-bold tracking-tight text-white sm:text-[28px]">{c.title}</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-semibold underline decoration-bronze-light decoration-2 underline-offset-8">
+                {w.casePage.view} <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+              </span>
             </Link>
-          ) : (
-            <p className="mt-2 font-display text-xl leading-snug font-bold tracking-tight">{c.title}</p>
-          )}
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+      {rest.length > 0 && (
+        <div className="mt-16">
+          <h3 className="text-lg font-semibold">{w.moreProjects}</h3>
+          <ul className="mt-4 grid gap-x-10 md:grid-cols-2">
+            {rest.map((c) => (
+              <li key={c.title} className="border-b border-line py-4">
+                <p className="text-sm font-semibold text-bronze-deep">{c.industry}</p>
+                <p className="mt-1 leading-snug text-ink-2">{c.title}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href={`/${locale}/contact`} className="mt-8 inline-flex items-center gap-2 py-2.5 font-semibold underline decoration-bronze decoration-2 underline-offset-8 hover:decoration-ink">
+            {w.askAboutAny} <ArrowUpRight />
+          </Link>
+        </div>
+      )}
+    </>
   );
 }

@@ -6,7 +6,7 @@ import { isPlaceholder } from "@/lib/placeholder";
 
 /* ---------- Mosaic tiles (Talos's own tech "photos") ---------- */
 
-const tiles: React.ReactNode[] = [
+const tiles = (L: { people: string; uptime: string }): React.ReactNode[] => [
   // 0 terminal
   <div key="t" className="flex h-full flex-col justify-center bg-graphite p-5 font-mono text-xs leading-[1.8] text-ash" dir="ltr">
     <div><span className="text-bronze-light">$</span> talos audit --all</div>
@@ -19,7 +19,7 @@ const tiles: React.ReactNode[] = [
     <div className="flex h-20 items-end gap-1.5">
       {[45, 70, 55, 85, 65, 95].map((h, i) => <div key={i} className={`flex-1 rounded-sm ${i % 2 ? "bg-volt" : "bg-volt-soft"}`} style={{ height: `${h}%` }} />)}
     </div>
-    <div className="font-mono text-xs text-ash" dir="ltr">uptime</div>
+    <div className="text-xs text-ash">{L.uptime}</div>
   </div>,
   // 3 chip
   <div key="c" className="flex h-full items-center justify-center bg-ink text-signal"><Chip size={64} /></div>,
@@ -30,9 +30,9 @@ const tiles: React.ReactNode[] = [
     </div>
   </div>,
   // 5 cloud
-  <div key="cl" className="flex h-full items-center justify-center bg-volt text-white"><Cloud size={72} /></div>,
+  <div key="cl" className="flex h-full items-center justify-center bg-graphite text-volt-soft"><Cloud size={72} /></div>,
   // 6 24/7
-  <div key="247" className="flex h-full items-center justify-center bg-marker" dir="ltr"><span className="font-display text-5xl font-black tracking-tight text-ink">24/7</span></div>,
+  <div key="247" className="flex h-full items-center justify-center bg-ink" dir="ltr"><span className="relative font-display text-5xl font-black tracking-tight text-bone">24/7<span className="absolute inset-x-0 -bottom-2 h-1 rounded-full bg-marker" /></span></div>,
   // 7 SOC 2
   <div key="soc" className="flex h-full items-center justify-center bg-graphite" dir="ltr">
     <div className="flex size-24 flex-col items-center justify-center rounded-full border-2 border-bronze">
@@ -52,7 +52,7 @@ const tiles: React.ReactNode[] = [
   // 10 800+
   <div key="800" className="flex h-full flex-col justify-end bg-ink p-5" dir="ltr">
     <span className="font-display text-5xl font-black tracking-tight text-bone">800<span className="text-bronze">+</span></span>
-    <span className="mt-1 font-mono text-xs text-ash">professionals</span>
+    <span className="mt-1 text-xs text-ash">{L.people}</span>
   </div>,
   // 11 k8s wheel
   <div key="k" className="flex h-full items-center justify-center bg-graphite text-bone [&_circle:nth-of-type(2)]:fill-bronze [&_circle:nth-of-type(2)]:stroke-bronze"><Wheel size={64} /></div>,
@@ -74,12 +74,13 @@ function TearLine({ side }: { side: "start" | "end" }) {
 }
 
 export function CtaTicket({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
+  const mosaic = tiles({ people: t.cta.mosaicPeople, uptime: t.cta.mosaicUptime });
   return (
-    <section className="relative isolate overflow-hidden py-16 sm:py-24" aria-labelledby="cta-title">
+    <section data-cta-ticket className="relative isolate overflow-hidden py-16 sm:py-24" aria-labelledby="cta-title">
       {/* Mosaic */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 grid grid-cols-3 grid-rows-4 gap-1.5 md:grid-cols-6 md:grid-rows-3">
         {order.map((tileIndex, i) => (
-          <div key={i} className={`overflow-hidden ${i >= 12 ? "hidden md:block" : ""}`}>{tiles[tileIndex]}</div>
+          <div key={i} className={`overflow-hidden ${i >= 12 ? "hidden md:block" : ""}`}>{mosaic[tileIndex]}</div>
         ))}
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/40" />

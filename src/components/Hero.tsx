@@ -46,7 +46,7 @@ function FloatChip({ pos, depth, delay, children }: { pos: string; depth: number
   return (
     <div className={`hero-depth hero-chip absolute ${pos}`} style={{ "--depth": `${depth}px`, animationDelay: `${delay}s` } as React.CSSProperties}>
       <div className="animate-bob" style={{ animationDelay: `${-delay * 2}s` }}>
-        <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 font-mono text-xs text-bone shadow-[0_24px_48px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md sm:text-[13px]">
+        <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-graphite/85 px-3.5 py-2.5 text-[13px] font-medium text-bone shadow-[0_24px_48px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md sm:text-[13px]">
           {children}
         </div>
       </div>
@@ -90,13 +90,12 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
                 <span className="text-signal"><Chip size={18} /></span>
                 <span dir="auto">{c.ai}</span>
               </FloatChip>
-              <FloatChip pos="top-[46%] end-[-3%] max-sm:end-0" depth={30} delay={1.9}>
-                <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-signal/70" /><span className="relative size-2 rounded-full bg-signal" /></span>
+              <FloatChip pos="top-[52%] end-[-3%] max-xl:end-0" depth={30} delay={1.9}>
                 <span className="text-bronze-light"><Lock size={16} /></span>
                 <span dir="auto">{c.terminal2}</span>
               </FloatChip>
               <FloatChip pos="bottom-[8%] start-[4%]" depth={16} delay={2.1}>
-                <span className="text-[#8fa6ff]"><Cloud size={18} /></span>
+                <span className="text-volt-soft"><Cloud size={18} /></span>
                 <span dir="ltr">{c.cloud}</span>
               </FloatChip>
             </HeroVisual>
@@ -104,12 +103,14 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
         </div>
 
         <div className="hero-fade mt-8 flex flex-col items-center gap-5 border-t border-white/10 pt-6 text-center [animation-delay:.9s] lg:flex-row lg:justify-between lg:text-start">
-          <p className="text-[15px] leading-relaxed font-medium text-ash sm:text-base">
-            {t.hero.proof.split(" · ").map((fact, i) => (
-              <span key={fact}>{i > 0 && <span className="px-2 text-bronze-light/60">/</span>}<span className="whitespace-nowrap text-bone">{fact}</span></span>
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-[15px] leading-relaxed font-medium text-bone sm:text-base lg:justify-start">
+            {t.hero.proof.split(" · ").map((fact) => (
+              <li key={fact} className="flex items-center gap-2 whitespace-nowrap"><span aria-hidden="true" className="size-1.5 rounded-full bg-bronze-light" />{fact}</li>
             ))}
-          </p>
-          <ul aria-label={t.home.clientsTitle} className="max-sm:[@media(max-height:740px)]:hidden flex flex-nowrap items-center justify-center gap-2 sm:gap-3" dir="ltr">
+          </ul>
+          <div className="flex flex-col items-center gap-2.5 max-sm:[@media(max-height:740px)]:hidden lg:flex-row lg:gap-5">
+          <p className="font-mono text-xs tracking-[0.16em] text-ash uppercase">{t.home.clientsTitle}</p>
+          <ul aria-label={t.home.clientsTitle} className="flex flex-nowrap items-center justify-center gap-2 sm:gap-3" dir="ltr">
             {heroLogos.map((cl) => cl && (
               <li key={cl.slug} className="flex h-14 w-[78px] items-center justify-center rounded-2xl bg-bone px-2 sm:w-28">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -117,6 +118,7 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </div>
     </section>

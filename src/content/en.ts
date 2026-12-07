@@ -45,16 +45,16 @@ const en = {
   hero: {
     tagline: "AI, cloud and software, engineered to protect.",
     taglineMark: "protect",
-    position: "Enterprise AI, cloud, software and cybersecurity engineering for teams across the GCC, North America and Europe, with security built into every system we ship.",
+    position: "Production AI, cloud platforms and secure software for enterprises and government across the GCC, North America and Europe, built inside our ISO 27001 and SOC 2 Type II controls.",
     proof: "18+ years · 800+ professionals · 150+ AI specialists",
     certs: "ISO 27001 · SOC 2 Type II · CMMI DEV 3",
     cta: "Explore services",
     cards: {
-      ai: "AI agents",
+      ai: "OpenAI · Anthropic partner",
       pipeline: "Data pipeline · live",
       cloud: "AWS · Azure · GCP",
       terminal1: "build passed",
-      terminal2: "zero-trust enforced",
+      terminal2: "Security in every release",
     },
   },
   home: {
@@ -88,7 +88,7 @@ const en = {
       featureStatLabel: "scalability",
       featureTitle: "An OpenAI-powered analytics platform for Canvs AI.",
       featureBody:
-        "Talos engineered the platform on OpenAI models. It now turns raw data into insight six times faster.",
+        "Built on OpenAI models, the platform scales 10x and turns raw data into insight six times faster.",
       featureCta: "See our work in AI",
       successTitle: "Our AI success",
       success: [
@@ -106,7 +106,7 @@ const en = {
     storiesAll: "All case studies",
     faqRelated: "Related services",
     storyAsk: "Ask us about this project",
-    statsEyebrow: "Evidence",
+    statsEyebrow: "Proof",
     evidenceTitle: "Certified, audited and recognised.",
     evidenceStat: { value: "73", suffix: "%", label: "of clients return for long-term partnerships" },
     clientsAll: "See all clients",
@@ -135,6 +135,7 @@ const en = {
       { name: "Forbes", detail: "Coaches Council · Technology Council" },
     ],
     partnersEyebrow: "Partners",
+    awardsEyebrow: "Recognition",
     aiPartnersTitle: "Official partners of OpenAI and Anthropic.",
     aiPartnersBody:
       "Talos is an official OpenAI Service Partner and Anthropic Network Partner, and builds production AI on both companies' models.",
@@ -151,7 +152,7 @@ const en = {
     whyEyebrow: "Why Talos",
     whyTitle: "Built for production. Not for the slide deck.",
     faqEyebrow: "FAQ",
-    faqTitle: "What buyers ask us.",
+    faqTitle: "What technology leaders ask us first.",
     faq: [
       {
         q: "How can we work with Talos?",
@@ -180,6 +181,8 @@ const en = {
     ],
   },
   cta: {
+    mosaicPeople: "professionals",
+    mosaicUptime: "uptime",
     eyebrow: "Ready when you are",
     title: "Have a deadline, an audit or a stalled pilot?",
     body: "Tell us what you're up against. A senior engineer replies within one business day.",
@@ -195,6 +198,8 @@ const en = {
     terms: "Terms of Service",
     cookies: "Cookie Policy",
     rights: "All rights reserved.",
+    formerly: "Formerly Virtual IP.",
+    certs: "Certifications",
     blurb: "AI, cloud and software, engineered to protect.",
   },
   contactInfo: {
@@ -204,11 +209,12 @@ const en = {
   },
   servicesPage: {
     eyebrow: "Our services",
-    title: "Services that power growth, not just delivery.",
+    title: "Nine services. One security standard.",
     intro:
-      "Partner with us across AI, cloud, engineering and product to build reliable digital solutions that grow with your business.",
+      "AI, cloud, engineering and cybersecurity, plus the advisory, implementation and delivery models around them. Every engagement runs inside the controls behind our ISO 27001 and SOC 2 Type II certifications.",
     capabilities: "What we offer",
     goTo: "Go to",
+    moreItems: "more capabilities on the service page",
     approachEyebrow: "How we work",
     approachTitle: "From first call to fully protected.",
     approach: [
@@ -218,6 +224,8 @@ const en = {
       { title: "Protect & scale", body: "Monitoring, support and continuous improvement after go-live." },
     ],
     related: "Related services",
+    proofTitle: "Proof from the work.",
+    proofCase: "Read the full case study",
   },
   serviceDetails: {
     "ai-data": {
@@ -331,9 +339,9 @@ const en = {
       security: "Every team works inside our certified controls",
       items: [
         { name: "Dedicated Team", body: "A full team that works as an extension of yours." },
-        { name: "Offshore Development Center", body: "Scale your goals with a dedicated offshore team and global talent." },
-        { name: "Fixed Price Projects", body: "Deliver defined projects with fixed costs and clear milestones." },
-        { name: "Hybrid Delivery Model", body: "A delivery model that adapts as your needs evolve." },
+        { name: "Offshore Development Centre", body: "Scale your goals with a dedicated offshore team and global talent." },
+        { name: "Fixed-Price Projects", body: "Deliver defined projects with fixed costs and clear milestones." },
+        { name: "Hybrid Delivery Model", body: "Combine a dedicated team with fixed-price phases, and rebalance as priorities change." },
       ],
     },
     "business-enablement": {
@@ -356,7 +364,9 @@ const en = {
     industry: "Industry",
     result: "Result",
     caseStudiesTitle: "Case studies",
-    caseStudy: "Case study",
+    moreProjects: "More projects",
+    askAboutAny: "Ask us about any of these projects",
+    caseStudy: "Case studies",
     clientsTitle: "Clients include",
     casePage: {
       back: "All work",
@@ -380,7 +390,7 @@ const en = {
         logoSize: [167, 47] as [number, number],
         image: "/work/haversack/hero.webp",
         imageAlt: "A freight truck on an open highway at sunset",
-        title: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%",
+        title: "Replaced MercuryGate with a custom-built TMS and cut third-party fees by 40%",
         industry: "Logistics & transportation (LTL / FTL)",
         projectType: "Custom transportation management system (TMS) development",
         service: "engineering" as ServiceSlug,
@@ -455,10 +465,10 @@ const en = {
         logoSize: [183, 44] as [number, number],
         image: "",
         imageAlt: "Interstate moving trucks",
-        title: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime",
+        title: "Reached CMMC Level 1 in under 3 months with zero downtime, and put 750+ repositories on the road to Level 2",
         industry: "Logistics, moving & relocation",
         projectType: "CMMC compliance, identity & access management, legacy application modernisation",
-        service: "engineering" as ServiceSlug,
+        service: "cybersecurity" as ServiceSlug,
         stats: [
           { value: "<3 months", label: "To CMMC Level 1 certification, passed with no issues" },
           { value: "Zero", label: "Downtime while rolling out MFA across existing applications" },
@@ -514,8 +524,8 @@ const en = {
       },
     },
     results: [
-      { industry: "LTL & FTL logistics", result: "Replaced Mercury Gate with a custom-built TMS and cut third-party fees by 40%", slug: "haversack" },
-      { industry: "Moving & relocation logistics", result: "Achieved CMMC Level 1 compliance across 750+ legacy codebases in under 3 months, with zero downtime", slug: "interstate" },
+      { industry: "LTL & FTL logistics", result: "Replaced MercuryGate with a custom-built TMS and cut third-party fees by 40%", slug: "haversack" },
+      { industry: "Moving & relocation logistics", result: "Reached CMMC Level 1 in under 3 months with zero downtime, and put 750+ repositories on the road to Level 2", slug: "interstate" },
       { industry: "Freight forwarding & customs brokerage", result: "Replaced a COBOL legacy system with a new .NET Core order platform: 10x faster order processing" },
       { industry: "Uniform & facility services", result: "63% fewer delayed deliveries through hub-and-spoke route optimisation" },
       { industry: "Logistics & supply chain", result: "Automated high-volume billing on Dynamics 365: up to 40% faster month-end close and 25% higher billing accuracy" },
@@ -532,8 +542,8 @@ const en = {
       { industry: "Financial services · Fintua", result: "~50% lower AWS infrastructure costs while scaling tax compliance automation across 25+ European jurisdictions" },
     ],
     caseStudies: [
-      { industry: "Moving & relocation logistics · Interstate", title: "CMMC Level 1 in under 3 months across 750+ legacy codebases, with zero downtime", slug: "interstate" },
-      { industry: "LTL & FTL logistics · Haversack", title: "A custom-built TMS replaced Mercury Gate and cut third-party fees by 40%", slug: "haversack" },
+      { industry: "Moving & relocation logistics · Interstate", title: "CMMC Level 1 in under 3 months with zero downtime, and 750+ repositories on the road to Level 2", slug: "interstate" },
+      { industry: "LTL & FTL logistics · Haversack", title: "A custom-built TMS replaced MercuryGate and cut third-party fees by 40%", slug: "haversack" },
       { industry: "SaaS & technology", title: "50% cloud cost savings via app tuning and infrastructure optimisation" },
       { industry: "Media & entertainment · Slava", title: "Embedding agentic AI in Slack to eliminate workflow bottlenecks" },
       { industry: "Agriculture · GreenGro Biologicals", title: "50% less support workload with AI-powered document retrieval" },
@@ -603,7 +613,7 @@ const en = {
         ],
       },
       {
-        title: "Decide what \"working\" means before you build",
+        title: "Decide what “working” means before you build",
         body: "A pilot without a baseline can only ever be called promising.",
         points: [
           "Measure today's cycle time, error rate and cost per case on the chosen workflow.",
@@ -788,6 +798,7 @@ const en = {
     title: "Ideas from the forge.",
     intro: "Practical thinking on AI, cloud and security from our engineers.",
     soon: "Coming soon",
+    nextTitle: "Next from our engineers",
     resources: [
       { kind: "Whitepaper", topic: "guide", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Read the guide" },
       { kind: "Webinar", topic: "webinar", title: "FinOps for AI Workflows: Controlling Cloud Costs for Businesses", cta: "Request the recording" },
@@ -809,7 +820,7 @@ const en = {
       { title: "A mature delivery process", body: "CMMI DEV 3, ISO 9001 and ISO 20000: predictable milestones, documented quality and service management you can audit." },
       { title: "Partners, not vendors", body: "73% of our clients come back for long-term partnerships. We stay after launch to run, measure and improve what we built." },
       { title: "Deep cloud expertise", body: "AWS Advanced Consulting Partner, with Microsoft and Google Cloud partnerships for migration, modernisation and FinOps." },
-      { title: "Ready for regulated work", body: "From CMMC Level 1 across 750+ legacy codebases to an AI platform for government, we build where compliance is not optional." },
+      { title: "Ready for regulated work", body: "From CMMC Level 1 in under 3 months to an AI platform for government, we build where compliance is not optional." },
       { title: "18+ years of engineering", body: "Nearly two decades of shipping software for teams across the GCC, North America and Europe." },
     ],
   },
@@ -844,10 +855,10 @@ const en = {
   },
   aboutPage: {
     eyebrow: "About Talos",
-    title: "Engineering the future, together.",
+    title: "18 years of building systems that can't afford to fail.",
     intro: "We work as your strategic technology partner to modernise systems, integrate AI and build custom software that drives real business impact.",
     whoEyebrow: "Who we are",
-    who: "We're an AI-first engineering partner helping organisations design, build and scale intelligent systems that deliver lasting business value.",
+    who: "800+ professionals, 150+ of them in AI, who build AI, cloud and software for enterprises and government, then stay to run and protect it. Talos was formerly Virtual IP.",
     story: [
       "In Greek myth, Talos was a giant of bronze: the first intelligent machine, built to protect the island of Crete. He never slept, never stopped watching, and never let an attacker through.",
       "That is the standard we hold ourselves to. For more than 18 years, our 800+ professionals have built AI, cloud and software systems for organisations that can't afford to fail, and kept them protected long after launch.",
@@ -867,7 +878,7 @@ const en = {
       },
     ],
     valuesEyebrow: "What we stand for",
-    valuesTitle: "Built for production. Not for the slide deck.",
+    valuesTitle: "Four commitments we hold ourselves to.",
     values: [
       { title: "Bold", body: "We take on hard problems and say clearly what we think." },
       { title: "Trustworthy", body: "We protect your systems, your data and your reputation like our own." },
@@ -883,6 +894,7 @@ const en = {
     title: "Build things that matter. Protect what counts.",
     intro:
       "Join 800+ professionals working on AI, cloud and security for clients across the GCC, North America and Europe.",
+    perksEyebrow: "Life at Talos",
     perksTitle: "Why people join Talos",
     perks: [
       { title: "Real production work", body: "Ship systems that thousands of people rely on." },
@@ -891,7 +903,8 @@ const en = {
       { title: "Flexible working", body: "Hybrid and remote options for most roles." },
     ],
     rolesTitle: "Open roles",
-    rolesEmpty: "We're always looking for great people. Send your CV and the role you're interested in to",
+    rolesEmpty: "We're always looking for great engineers. Tell us about yourself through the contact form and name the role you want.",
+    rolesCta: "Introduce yourself",
     careersEmail: "[CAREERS EMAIL]",
   },
   contactPage: {
@@ -934,6 +947,7 @@ const en = {
       required: "Required",
       errors: {
         required: "Please fill in this field.",
+        service: "Choose the service closest to your need, or “Something else”.",
         email: "Enter a valid email address, like name@company.com.",
         phone: "Use digits, spaces, brackets, dashes and + only.",
         short: "Please add a little more detail (at least 10 characters).",

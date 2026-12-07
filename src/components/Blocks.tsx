@@ -21,7 +21,7 @@ export function ServiceRows({ t, locale, only, start = 0 }: { t: Dict; locale: L
               href={`/${locale}/services/${s}`}
               className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-line py-7 transition-colors hover:bg-white sm:gap-8 sm:px-4 lg:grid-cols-[80px_1.2fr_1fr_auto] lg:py-10"
             >
-              <span aria-hidden="true" className="font-mono text-sm text-muted" dir="ltr">{String(start + i + 1).padStart(2, "0")}</span>
+              <span aria-hidden="true" className="font-mono text-sm text-muted" dir="ltr">{String((only ? services.indexOf(s) : start + i) + 1).padStart(2, "0")}</span>
               <span className="flex items-center gap-4">
                 <span className="hidden size-14 items-center justify-center rounded-2xl bg-sand text-bronze transition-colors group-hover:bg-ink group-hover:text-bronze-light sm:flex">
                   <Icon size={26} />
@@ -33,7 +33,7 @@ export function ServiceRows({ t, locale, only, start = 0 }: { t: Dict; locale: L
                     <span className="sr-only">{securityLabel}: </span>
                     {d.security}
                   </span>
-                  <span className="line-clamp-2 text-base text-ink-2 lg:hidden">{d.short}</span>
+                  <span className="text-base text-ink-2 lg:hidden">{d.short}</span>
                 </span>
               </span>
               <span className="hidden text-lg text-ink-2 lg:block">{d.short}</span>
@@ -49,22 +49,22 @@ export function ServiceRows({ t, locale, only, start = 0 }: { t: Dict; locale: L
 }
 
 /** Supporting services as a compact two-column list under the core rows. */
-export function SupportServices({ t, locale, only, title, start = 0 }: { t: Dict; locale: L; only: readonly ServiceSlug[]; title: string; start?: number }) {
+export function SupportServices({ t, locale, only, title }: { t: Dict; locale: L; only: readonly ServiceSlug[]; title: string; start?: number }) {
   return (
     <div>
       <h3 className="font-mono text-xs tracking-[0.16em] text-muted uppercase">{title}</h3>
-      <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
-        {only.map((s, i) => {
+      <ul className="mt-5 grid gap-x-10 md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2">
+        {only.map((s) => {
           const d = t.serviceDetails[s];
           const Icon = serviceIcon[s];
           return (
             <li key={s}>
               <Link href={`/${locale}/services/${s}`} className="group flex items-center gap-4 border-b border-line py-5 transition-colors hover:bg-white sm:px-3">
-                <span aria-hidden="true" className="font-mono text-sm text-muted" dir="ltr">{String(start + i + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true" className="font-mono text-sm text-muted" dir="ltr">{String(services.indexOf(s) + 1).padStart(2, "0")}</span>
                 <Icon size={20} className="shrink-0 text-bronze" />
                 <span className="flex flex-1 flex-col gap-1">
                   <span className="text-lg font-semibold">{d.name}</span>
-                  <span className="line-clamp-2 text-[15px] leading-snug text-ink-2">{d.short}</span>
+                  <span className="text-[15px] leading-snug text-ink-2">{d.short}</span>
                   <span className="flex items-center gap-1.5 text-sm font-medium text-bronze-deep">
                     <Shield size={13} className="shrink-0" />
                     <span className="sr-only">{t.home.securityLabel}: </span>

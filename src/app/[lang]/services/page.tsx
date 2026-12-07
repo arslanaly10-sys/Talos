@@ -4,7 +4,6 @@ import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { services } from "@/content/en";
 import { PageHero } from "@/components/Section";
-import { Reveal } from "@/components/Reveal";
 import { Approach } from "@/components/Approach";
 import { TechStack } from "@/components/Why";
 import { SplitButton } from "@/components/SplitButton";
@@ -21,7 +20,7 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
-        <SplitButton href={`/${locale}/contact`} tone="ink" size="lg" className="mt-10">{t.nav.cta}</SplitButton>
+        <SplitButton href={`/${locale}/contact`} size="lg" className="mt-10">{t.nav.cta}</SplitButton>
         <nav aria-label={s.eyebrow} className="mt-12">
           <ul className="flex flex-wrap gap-2.5">
             {services.map((slug) => (
@@ -56,23 +55,32 @@ export default async function ServicesPage() {
                     {s.goTo} {d.name} <ArrowUpRight />
                   </Link>
                 </div>
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {d.items.map((it, j) => (
-                    <Reveal as="li" key={it.name} delay={(j % 4) * 40} className="rounded-2xl bg-white p-5 shadow-[0_1px_0_#E4E0D6]">
-                      <h3 className="font-semibold">{it.name}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{it.body}</p>
-                    </Reveal>
-                  ))}
-                </ul>
+                <div className="lg:pt-2">
+                  <ul className="grid gap-x-10 sm:grid-cols-2">
+                    {d.items.slice(0, 8).map((it) => (
+                      <li key={it.name} className="flex items-start gap-3 border-b border-line py-3.5 text-lg">
+                        <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-bronze" />
+                        {it.name}
+                      </li>
+                    ))}
+                  </ul>
+                  {d.items.length > 8 && (
+                    <p className="mt-5 text-sm text-muted">
+                      <Link href={`/${locale}/services/${slug}`} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-bronze hover:text-ink">
+                        +{d.items.length - 8} {s.moreItems}
+                      </Link>
+                    </p>
+                  )}
+                </div>
               </section>
             );
           })}
         </div>
       </div>
+      <Approach t={t} />
       <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]"><TechStack t={t} /></div>
       </section>
-      <Approach t={t} />
     </>
   );
 }

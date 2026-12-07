@@ -97,7 +97,9 @@ export function SplitButton(props: AsLink | AsButton) {
   const h = size === "lg" ? "h-14" : "h-13";
   const root = `group inline-flex items-center gap-0.5 rounded-full font-semibold transition-[scale] duration-150 ease-out [-webkit-tap-highlight-color:transparent] ${className}`;
 
-  const inner = (
+  // The split pill with the spark is the signature of the primary (bronze) action only.
+  // Every other tone is one pill with the arrow inside, so it never reads as two buttons.
+  const inner = tone === "bronze" ? (
     <>
       <span className={`${pill} ${h} ${tones[tone]} px-6 whitespace-nowrap`}>{children}</span>
       <span className={`${pill} ${h} ${tones[tone]} gap-2 ps-4 pe-3.5`}>
@@ -105,6 +107,11 @@ export function SplitButton(props: AsLink | AsButton) {
         <Spark />
       </span>
     </>
+  ) : (
+    <span className={`${pill} ${h} ${tones[tone]} gap-3 ps-6 pe-5 whitespace-nowrap`}>
+      {children}
+      <Arrow dir={icon} />
+    </span>
   );
 
   if (props.href !== undefined && props.download) {

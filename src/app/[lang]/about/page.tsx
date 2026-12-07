@@ -4,7 +4,7 @@ import { getI18n } from "@/lib/i18n";
 import { isPlaceholder } from "@/lib/placeholder";
 import { PageHero, SectionHead, Eyebrow } from "@/components/Section";
 import { Stats, Certs } from "@/components/Blocks";
-import { Awards, ClientWall, Partners } from "@/components/Proof";
+import { Awards, Partners } from "@/components/Proof";
 import { Reveal } from "@/components/Reveal";
 import { Scribble } from "@/components/Scribble";
 import { WhyTalos, Industries } from "@/components/Why";
@@ -70,7 +70,7 @@ export default async function About() {
 
       <section className="px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
-          <SectionHead eyebrow={h.partnersEyebrow} title={h.awardsTitle} />
+          <SectionHead eyebrow={h.awardsEyebrow} title={h.awardsTitle} />
           <div className="mt-14"><Awards items={h.awards} /></div>
         </div>
       </section>
@@ -79,7 +79,6 @@ export default async function About() {
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} intro={h.aiPartnersBody} />
           <div className="mt-14"><Partners t={t} /></div>
-          <div className="mt-28"><ClientWall title={h.clientsTitle} moreLabel={h.clientsMore} /></div>
         </div>
       </section>
 

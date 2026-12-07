@@ -65,8 +65,19 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
       </div>
       </div>
 
+      {/* Certifications: the proof travels with every page. */}
+      <div className="px-6 sm:px-10">
+        <ul aria-label={t.footer.certs} className="mx-auto flex max-w-[1328px] flex-wrap gap-2.5 border-t border-graphite-2 pt-8 pb-8">
+          {t.home.certs.map((c) => (
+            <li key={c.name} dir="ltr" className="flex items-center gap-2 rounded-full border border-bronze/50 px-3.5 py-1.5 font-mono text-xs text-bone">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-bronze-light" />{c.name}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="px-6 sm:px-10"><div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-between gap-4 pb-6 text-sm text-ash">
-        <span>© {await copyrightYear()} Talos. {t.footer.rights}</span>
+        <span>© {await copyrightYear()} Talos. {t.footer.formerly} {t.footer.rights}</span>
         <span>{t.footer.blurb}</span>
       </div></div>
 

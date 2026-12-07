@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  experimental: { globalNotFound: true },
   async redirects() {
     // Old service slugs from before the nine-category catalogue.
     const moved: [string, string][] = [["ai-automation", "ai-data"], ["cloud-devops", "cloud-infrastructure"], ["app-development", "engineering"]];
