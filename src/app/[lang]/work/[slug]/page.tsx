@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import en from "@/content/en";
 import { Eyebrow } from "@/components/Section";
@@ -20,9 +21,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   if (!isCase(slug)) return {};
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const c = t.workPage.casePages[slug];
-  return { title: `${c.client}: ${t.workPage.casePage.label}`, description: c.title };
+  return pageMeta(locale, `/work/${slug}`, `${c.client}: ${t.workPage.casePage.label}`, c.title);
 }
 
 function H2({ children }: { children: React.ReactNode }) {

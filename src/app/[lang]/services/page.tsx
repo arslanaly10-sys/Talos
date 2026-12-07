@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { services } from "@/content/en";
 import { PageHero } from "@/components/Section";
@@ -10,8 +11,8 @@ import { SplitButton } from "@/components/SplitButton";
 import { ArrowUpRight, serviceIcon, Shield } from "@/components/Icons";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.services, description: t.servicesPage.intro };
+  const { t, locale } = await getI18n();
+  return pageMeta(locale, "/services", t.nav.services, t.servicesPage.intro);
 }
 
 export default async function ServicesPage() {

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getI18n } from "@/lib/i18n";
+import { pageMeta } from "@/lib/meta";
 import { Hero, heroLogoSlugs } from "@/components/Hero";
 import { clients } from "@/content/clients";
 import { ServiceRows, SupportServices, Certs, Faq } from "@/components/Blocks";
@@ -18,6 +20,12 @@ const faqServices: ServiceSlug[][] = [["engagement-models"], [], ["cybersecurity
 /** One row of client logos not already shown in the hero. */
 const homeLogos = ["interstate", "haversack", "signal", "groupon", "abb", "canvs"];
 const moreClients = clients.length - heroLogoSlugs.length - homeLogos.length;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, locale } = await getI18n();
+  const m = pageMeta(locale, "", undefined, t.meta.description);
+  return { ...m, openGraph: { ...m.openGraph, title: t.meta.title }, twitter: { ...m.twitter, title: t.meta.title } };
+}
 
 export default async function Home() {
   const { t, locale } = await getI18n();

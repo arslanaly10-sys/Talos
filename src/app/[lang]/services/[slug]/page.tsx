@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { services, type ServiceSlug } from "@/content/en";
 import { Eyebrow, SectionHead } from "@/components/Section";
@@ -19,10 +20,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   if (!isService(slug)) return {};
   const d = t.serviceDetails[slug];
-  return { title: d.name, description: d.short };
+  return pageMeta(locale, `/services/${slug}`, d.name, d.short);
 }
 
 export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {

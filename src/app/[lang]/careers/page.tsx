@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { PageHero, SectionHead } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.careers, description: t.careersPage.intro };
+  const { t, locale } = await getI18n();
+  return pageMeta(locale, "/careers", t.nav.careers, t.careersPage.intro);
 }
 
 export default async function Careers() {

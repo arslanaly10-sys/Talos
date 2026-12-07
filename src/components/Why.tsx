@@ -18,7 +18,7 @@ export function WhyTalos({ t, dark = false }: { t: Dict; dark?: boolean }) {
       <ol className={`mt-16 grid gap-px overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-4 ${dark ? "bg-graphite-2" : "bg-line"}`}>
         {w.items.map((it, i) => (
           <Reveal as="li" key={it.title} delay={(i % 4) * 60} className={`flex flex-col gap-4 p-7 sm:p-8 ${dark ? "bg-graphite" : "bg-white"}`}>
-            <span className="font-mono text-sm text-bronze" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+            <span className={`font-mono text-sm ${dark ? "text-bronze-light" : "text-bronze-deep"}`} dir="ltr">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="font-display text-xl leading-snug font-bold tracking-tight">{it.title}</h3>
             <p className={`leading-relaxed ${dark ? "text-ash" : "text-ink-2"}`}>{it.body}</p>
           </Reveal>

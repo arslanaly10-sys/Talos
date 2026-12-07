@@ -685,6 +685,104 @@ const en = {
       cta: "Talk to a senior engineer",
     },
   },
+  legal: {
+    updated: "Last updated: 7 December 2026",
+    contactLine: "Questions about this policy? Write to us through the contact page.",
+    contactCta: "Contact us",
+    privacy: {
+      intro: "This policy explains what personal information Talos collects through this website, why, and the choices you have. It covers this website only, not the systems we build for clients, which are governed by each client contract.",
+      sections: [
+        { h: "What we collect", p: [
+          "When you send the contact form: your first and last name, work email, company, phone number if you give it, the service you ask about, and your message.",
+          "When you browse, and only if you accept analytics: anonymous, aggregated page-view data such as the page visited, the referring site, the country and the device type. It does not identify you and uses no cookies.",
+          "Our hosting provider keeps short-lived technical logs (such as IP address and browser type) to deliver the site securely and stop abuse.",
+        ] },
+        { h: "Why we use it", p: [
+          "To reply to your enquiry and, if you go ahead, to discuss and manage the work you ask about.",
+          "To understand which pages are useful and improve the site.",
+          "To keep the site secure, including blocking spam and automated abuse.",
+          "We do not sell your personal information, and we do not use it for advertising.",
+        ] },
+        { h: "Legal basis", p: [
+          "We process contact-form details with your consent, which you give with the checkbox on the form, and to take steps you ask for before any contract.",
+          "We run analytics only with your consent from the cookie banner. Security logs rely on our legitimate interest in keeping the site safe.",
+        ] },
+        { h: "Who processes it for us", p: [
+          "HubSpot receives contact-form submissions so our team can reply. Vercel hosts the website and provides its cookie-free analytics.",
+          "These providers process data on our instructions and may store it outside your country, under their own safeguards for international transfers.",
+        ] },
+        { h: "How long we keep it", p: [
+          "We keep enquiry details only as long as needed to respond and to manage any relationship that follows, then delete or anonymise them.",
+          "Analytics data is aggregated and does not identify individuals.",
+        ] },
+        { h: "Your rights", p: [
+          "You can ask to access, correct or delete your personal information, object to or restrict how we use it, or withdraw consent at any time. Withdrawing consent does not affect processing that already took place.",
+          "You can change your analytics choice at any time with the cookie settings link in the footer.",
+          "You also have the right to complain to the data protection authority where you live.",
+        ] },
+        { h: "Security", p: [
+          "Talos holds ISO 27001 and SOC 2 Type II certifications. The site is served only over HTTPS, and access to enquiry data is limited to the people who need it to respond.",
+        ] },
+        { h: "Changes to this policy", p: [
+          "We may update this policy as the site or the law changes. The date at the top shows the latest version.",
+        ] },
+      ],
+    },
+    terms: {
+      intro: "These terms apply to your use of this website. By using it you agree to them. If you do not agree, please do not use the site.",
+      sections: [
+        { h: "Using the site", p: [
+          "You may browse the site and download our published resources for your own information or internal business use.",
+          "You must not misuse the site: no attempts to gain unauthorised access, disrupt it, scrape it at scale or send spam through its forms.",
+        ] },
+        { h: "Content and intellectual property", p: [
+          "The text, design, graphics and resources on this site belong to Talos or are used with permission. Client names and logos belong to their owners and appear to describe work we have done with them.",
+          "You may quote short extracts with a clear credit to Talos. Any other copying or republishing needs our written permission.",
+        ] },
+        { h: "No professional advice", p: [
+          "Content on this site, including guides, is general information. It is not advice for your specific situation, and you should not rely on it without talking to us or another qualified adviser.",
+        ] },
+        { h: "Accuracy and availability", p: [
+          "We work to keep the site accurate and available, but we provide it \"as is\" and do not guarantee that it is complete, current or free of interruptions or errors.",
+        ] },
+        { h: "Links to other sites", p: [
+          "Links to other websites are for convenience. We are not responsible for their content or their privacy practices.",
+        ] },
+        { h: "Liability", p: [
+          "To the extent the law allows, Talos is not liable for any loss arising from use of, or reliance on, this website. Nothing in these terms limits liability that cannot be limited by law.",
+          "Any work Talos does for you is governed by a separate written agreement, not by these terms.",
+        ] },
+        { h: "Changes", p: [
+          "We may update these terms. The date at the top shows the latest version, and continuing to use the site means you accept it.",
+        ] },
+      ],
+    },
+    cookies: {
+      intro: "This policy explains how this website uses cookies and similar technologies.",
+      sections: [
+        { h: "What we use", p: [
+          "This site sets no advertising or tracking cookies.",
+          "Your cookie choice is saved in your browser's local storage so we do not ask again on every page. It is not sent to us.",
+          "If you accept analytics, we use Vercel Web Analytics. It is cookie-free and counts visits in aggregate without identifying you.",
+        ] },
+        { h: "Your choice", p: [
+          "Analytics runs only after you select Accept on the banner. If you select Decline, nothing is measured.",
+          "You can change your choice at any time with the cookie settings link in the footer, or by clearing this site's data in your browser.",
+        ] },
+        { h: "Changes", p: [
+          "If we add any technology that needs your consent, we will update this policy and ask you again.",
+        ] },
+      ],
+    },
+  },
+  cookieBanner: {
+    label: "Cookie choice",
+    text: "We use no advertising or tracking cookies. With your permission, we measure visits with cookie-free, anonymous analytics.",
+    accept: "Accept",
+    decline: "Decline",
+    more: "Cookie policy",
+    settings: "Cookie settings",
+  },
   insightsPage: {
     eyebrow: "Insights",
     title: "Ideas from the forge.",
@@ -832,8 +930,16 @@ const en = {
       submit: "Send message",
       sending: "Sending…",
       success: "Thank you — we'll be in touch within one business day.",
-      error: "Something went wrong. Please try again or email us directly.",
+      error: "Something went wrong and your message was not sent. Please try again in a moment.",
       required: "Required",
+      errors: {
+        required: "Please fill in this field.",
+        email: "Enter a valid email address, like name@company.com.",
+        phone: "Use digits, spaces, brackets, dashes and + only.",
+        short: "Please add a little more detail (at least 10 characters).",
+        consent: "Please tick this box so we can reply to you.",
+        tooMany: "You have sent several messages in a short time. Please wait a few minutes and try again.",
+      },
     },
   },
   notFound: {

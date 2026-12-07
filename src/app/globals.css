@@ -72,3 +72,6 @@ body { background: var(--color-parchment); color: var(--color-ink); }
   html, body { background: #fff !important; }
   @page { margin: 16mm 14mm; }
 }
+
+/* Returning visitors who already chose: hide the server-rendered consent banner before first paint. */
+.consent-set [data-consent-banner] { display: none; }

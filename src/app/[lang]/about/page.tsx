@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { isPlaceholder } from "@/lib/placeholder";
 import { PageHero, SectionHead, Eyebrow } from "@/components/Section";
@@ -9,8 +10,8 @@ import { Scribble } from "@/components/Scribble";
 import { WhyTalos, Industries } from "@/components/Why";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.about, description: t.aboutPage.who };
+  const { t, locale } = await getI18n();
+  return pageMeta(locale, "/about", t.nav.about, t.aboutPage.who);
 }
 
 export default async function About() {

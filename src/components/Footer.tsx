@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dict } from "@/content/en";
 import { services } from "@/content/en";
 import { CtaTicket } from "./CtaTicket";
+import { CookieSettingsButton } from "./CookieConsent";
 import { isPlaceholder } from "@/lib/placeholder";
 
 async function copyrightYear() {
@@ -58,6 +59,7 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
             <li><Link href={p("/legal/privacy")} className="hover:text-bronze-light">{t.footer.privacy}</Link></li>
             <li><Link href={p("/legal/terms")} className="hover:text-bronze-light">{t.footer.terms}</Link></li>
             <li><Link href={p("/legal/cookies")} className="hover:text-bronze-light">{t.footer.cookies}</Link></li>
+            <li><CookieSettingsButton label={t.cookieBanner.settings} className="text-start hover:text-bronze-light" /></li>
           </ul>
         </div>
       </div>

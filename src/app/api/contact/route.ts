@@ -7,12 +7,45 @@ import { NextResponse } from "next/server";
  */
 const str = (v: unknown, max = 5000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+/*
+ * Spam protection, in layers:
+ * 1. a honeypot field people never see (bots fill it),
+ * 2. a minimum time on the form (bots submit instantly),
+ * 3. a per-IP rate limit (best effort: per server instance),
+ * 4. a same-origin check, so other sites cannot post here.
+ * Bots caught by 1–2 get a normal-looking success, so they learn nothing.
+ */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  if (origin && host && new URL(origin).host !== host) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+  if (str(body.website) || Number(body.elapsed) < 3000) {
+    return NextResponse.json({ ok: true });
+  }
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   }
 
   const d = {
@@ -23,8 +56,11 @@ export async function POST(req: Request) {
     phone: str(body.phone, 50),
     service: str(body.service, 100),
     message: str(body.message),
+    topic: str(body.topic, 40),
   };
-  if (!d.firstname || !d.lastname || !d.company || !d.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || body.consent !== "yes") {
+  // A guide or recording request may come without a message; a project brief may not.
+  const needsMessage = !d.topic;
+  if (!d.firstname || !d.lastname || !d.company || (needsMessage && !d.message) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) || body.consent !== "yes") {
     return NextResponse.json({ error: "Missing or invalid fields" }, { status: 422 });
   }
 
@@ -43,7 +79,7 @@ export async function POST(req: Request) {
       { name: "email", value: d.email },
       { name: "company", value: d.company },
       ...(d.phone ? [{ name: "phone", value: d.phone }] : []),
-      { name: "message", value: `[${d.service}] ${d.message}` },
+      { name: "message", value: `[${d.service}]${d.topic ? ` [request: ${d.topic}]` : ""} ${d.message}`.trim() },
     ],
     context: {
       pageUri: str(body.pageUri, 500),

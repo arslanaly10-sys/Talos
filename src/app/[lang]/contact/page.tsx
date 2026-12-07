@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { services } from "@/content/en";
 import { PageHero } from "@/components/Section";
@@ -6,8 +7,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { isPlaceholder } from "@/lib/placeholder";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.contact, description: t.contactPage.intro };
+  const { t, locale } = await getI18n();
+  return pageMeta(locale, "/contact", t.nav.contact, t.contactPage.intro);
 }
 
 export default async function Contact() {

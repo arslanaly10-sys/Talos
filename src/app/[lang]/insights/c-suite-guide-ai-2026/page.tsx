@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { getI18n } from "@/lib/i18n";
 import { Eyebrow } from "@/components/Section";
 import { SplitButton } from "@/components/SplitButton";
 import { Check, Shield } from "@/components/Icons";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.guide.title, description: t.guide.subtitle };
+  const { t, locale } = await getI18n();
+  return pageMeta(locale, "/insights/c-suite-guide-ai-2026", t.guide.title, t.guide.subtitle);
 }
 
 /** The C-Suite AI guide: a readable page that also prints cleanly to the PDF offered for download. */
