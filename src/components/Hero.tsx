@@ -2,11 +2,14 @@ import type { Dict } from "@/content/en";
 import { Scribble } from "./Scribble";
 import { SplitButton } from "./SplitButton";
 import { Chip, Cloud, Lock, Shield } from "./Icons";
+import { clients } from "@/content/clients";
+
+const heroLogos = clients.filter((c) => c.logo && c.slug !== "haversack").slice(0, 5);
 
 /** A floating object: outer handles position + tilt, inner bobs. Decorative only. */
 function Float({ pos, rot, delay = 0, children, mobile = false }: { pos: string; rot: number; delay?: number; children: React.ReactNode; mobile?: boolean }) {
   return (
-    <div aria-hidden="true" className={`absolute ${pos} ${mobile ? "" : "hidden lg:block"}`} style={{ transform: `rotate(${rot}deg)` }}>
+    <div aria-hidden="true" className={`absolute ${pos} ${mobile ? "" : "hidden lg:block"} [@media(max-height:700px)]:hidden`} style={{ transform: `rotate(${rot}deg)` }}>
       <div className="animate-bob" style={{ animationDelay: `${-delay}s` }}>{children}</div>
     </div>
   );
@@ -24,7 +27,8 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
   const dir = locale === "ar" ? "rtl" : "ltr";
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden" aria-labelledby="hero-title">
-      <div className="relative mx-auto h-full min-h-[100svh] max-w-[1440px]" dir="ltr">
+      <div className="relative mx-auto max-w-[1440px]" dir="ltr">
+        <div className="absolute inset-0">
         {/* ---- Floating objects ---- */}
         <Float pos="left-[21%] top-[11%]" rot={6} delay={2}>
           <div className="flex h-[124px] w-[156px] flex-col justify-between rounded-[18px] bg-ink p-4 text-signal shadow-[0_24px_40px_-20px_rgba(15,17,21,0.45)]">
@@ -65,35 +69,47 @@ export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
             <div className="font-mono text-xs">{c.cloud}</div>
           </div>
         </Float>
-
-        {/* ---- Wordmark + promise ---- */}
-        <div className="absolute inset-x-0 top-[30%] z-10 flex flex-col items-center px-5 lg:top-[29%]">
-          <h1 id="hero-title" className="wordmark font-display relative text-[clamp(84px,17vw,240px)] leading-none font-black tracking-[-0.05em]">
-            <span aria-hidden="true" className="wordmark relative block">
-              <Scribble variant="spark" className="absolute -top-[18%] -left-[10%] w-[0.32em] text-bronze" />
-              TALOS
-              <Scribble variant="underline" className="absolute -bottom-[16%] left-[-4%] h-[0.28em] w-[108%] text-marker" />
-            </span>
-            <span className="sr-only">Talos: {t.hero.tagline}</span>
-          </h1>
-          <div className="mt-10 max-w-2xl text-center" dir={dir}>
-            <p className="font-display text-xl leading-snug font-bold tracking-tight sm:text-3xl">{t.hero.tagline}</p>
-            <p className="mt-3 text-base leading-relaxed text-ink-2 sm:text-lg">{t.hero.position}</p>
-          </div>
         </div>
 
-        {/* ---- Proof + actions ---- */}
-        <div className="absolute inset-x-0 bottom-6 z-10 flex flex-col gap-5 px-5 sm:bottom-8 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-14" dir={dir}>
-          <div className="text-[15px] leading-relaxed font-medium text-ink-2 sm:text-base">
-            <p>{t.hero.proof}</p>
-            <p className="flex items-center gap-2 text-ink">
-              <Shield size={16} className="shrink-0 text-bronze-deep" />
-              <span>{t.hero.certs}</span>
-            </p>
+        {/* ---- Wordmark, promise, proof: one flow column so nothing overlaps at any height ---- */}
+        <div className="relative z-10 flex min-h-[100svh] flex-col px-5 pt-[22svh] pb-6 sm:px-10 sm:pb-8 lg:px-14 [@media(max-height:700px)]:pt-32">
+          <div className="flex flex-col items-center">
+            <h1 id="hero-title" className="wordmark font-display relative text-[clamp(84px,17vw,240px)] leading-none font-black tracking-[-0.05em]">
+              <span aria-hidden="true" className="wordmark relative block">
+                <Scribble variant="spark" className="absolute -top-[18%] -left-[10%] w-[0.32em] text-bronze" />
+                TALOS
+                <Scribble variant="underline" className="absolute -bottom-[16%] left-[-4%] h-[0.28em] w-[108%] text-marker" />
+              </span>
+              <span className="sr-only">Talos</span>
+            </h1>
+            <div className="mt-10 max-w-2xl text-center" dir={dir}>
+              <p className="font-display text-xl leading-snug font-bold tracking-tight sm:text-3xl">{t.hero.tagline}</p>
+              <p className="mt-3 text-base leading-relaxed text-ink-2 sm:text-lg">{t.hero.position}</p>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <SplitButton href={`/${locale}/contact`}>{t.nav.cta}</SplitButton>
-            <SplitButton href="#services" tone="outline" icon="down" className="max-sm:hidden">{t.hero.cta}</SplitButton>
+
+          <div className="mt-auto flex flex-col gap-6 pt-14 lg:flex-row lg:items-end lg:justify-between" dir={dir}>
+            <div className="flex flex-col gap-4">
+              <div className="text-[15px] leading-relaxed font-medium text-ink-2 sm:text-base">
+                <p>{t.hero.proof}</p>
+                <p className="flex items-center gap-2 text-ink">
+                  <Shield size={16} className="shrink-0 text-bronze-deep" />
+                  <span>{t.hero.certs}</span>
+                </p>
+              </div>
+              <ul aria-label={t.home.clientsTitle} className="flex flex-wrap items-center gap-x-6 gap-y-3" dir="ltr">
+                {heroLogos.map((c) => (
+                  <li key={c.slug} className="flex h-10 w-20 items-center justify-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.logo} alt={c.name} className="max-h-10 max-w-20 object-contain" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <SplitButton href={`/${locale}/contact`}>{t.nav.cta}</SplitButton>
+              <SplitButton href="#services" tone="outline" icon="down" className="max-sm:hidden">{t.hero.cta}</SplitButton>
+            </div>
           </div>
         </div>
       </div>

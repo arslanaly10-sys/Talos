@@ -69,7 +69,7 @@ export default async function About() {
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={h.partnersEyebrow} title={h.aiPartnersTitle} intro={h.aiPartnersBody} />
           <div className="mt-14"><Partners t={t} /></div>
-          <div className="mt-28"><ClientWall title={h.clientsTitle} /></div>
+          <div className="mt-28"><ClientWall title={h.clientsTitle} moreLabel={h.clientsMore} /></div>
         </div>
       </section>
 

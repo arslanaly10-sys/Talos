@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 type L = "en" | "ar";
 
 /** Big numbered list of services (Anubi-style rows). */
-export function ServiceRows({ t, locale, only }: { t: Dict; locale: L; only?: readonly ServiceSlug[] }) {
+export function ServiceRows({ t, locale, only, start = 0 }: { t: Dict; locale: L; only?: readonly ServiceSlug[]; start?: number }) {
   const list = only ?? services;
   const securityLabel = t.home.securityLabel;
   return (
@@ -21,7 +21,7 @@ export function ServiceRows({ t, locale, only }: { t: Dict; locale: L; only?: re
               href={`/${locale}/services/${s}`}
               className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-line py-7 transition-colors hover:bg-white sm:gap-8 sm:px-4 lg:grid-cols-[80px_1.2fr_1fr_auto] lg:py-10"
             >
-              <span className="font-mono text-sm text-muted" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-sm text-muted" dir="ltr">{String(start + i + 1).padStart(2, "0")}</span>
               <span className="flex items-center gap-4">
                 <span className="hidden size-14 items-center justify-center rounded-2xl bg-sand text-bronze transition-colors group-hover:bg-ink group-hover:text-bronze-light sm:flex">
                   <Icon size={26} />
@@ -47,12 +47,37 @@ export function ServiceRows({ t, locale, only }: { t: Dict; locale: L; only?: re
   );
 }
 
+/** Supporting services as a compact two-column list under the core rows. */
+export function SupportServices({ t, locale, only, title, start = 0 }: { t: Dict; locale: L; only: readonly ServiceSlug[]; title: string; start?: number }) {
+  return (
+    <div>
+      <h3 className="font-mono text-xs tracking-[0.16em] text-muted uppercase">{title}</h3>
+      <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
+        {only.map((s, i) => {
+          const d = t.serviceDetails[s];
+          const Icon = serviceIcon[s];
+          return (
+            <li key={s}>
+              <Link href={`/${locale}/services/${s}`} className="group flex items-center gap-4 border-b border-line py-5 transition-colors hover:text-bronze-deep">
+                <span className="font-mono text-sm text-muted" dir="ltr">{String(start + i + 1).padStart(2, "0")}</span>
+                <Icon size={20} className="shrink-0 text-bronze" />
+                <span className="flex-1 text-lg font-semibold">{d.name}</span>
+                <ArrowUpRight className="shrink-0" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 export function Stats({ t }: { t: Dict }) {
   return (
     <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-graphite-2 lg:grid-cols-4">
       {t.home.stats.map((s, i) => (
         <Reveal key={s.label} delay={i * 80} className="bg-graphite p-6 sm:p-8 lg:p-10">
-          <div className="wordmark font-display text-[40px] font-black tracking-tight text-bone sm:text-6xl lg:text-7xl" dir="ltr">
+          <div className="wordmark font-display text-4xl font-black tracking-tight text-bone sm:text-6xl lg:text-7xl" dir="ltr">
             {s.value}<span className="text-bronze">{s.suffix}</span>
           </div>
           <div className="mt-4 text-ash">{s.label}</div>

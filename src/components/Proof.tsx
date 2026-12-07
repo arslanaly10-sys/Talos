@@ -11,17 +11,22 @@ export function BrandMark({ k, className = "" }: { k: BrandKey; className?: stri
   return <svg viewBox={m.viewBox} fill="currentColor" aria-hidden="true" className={className} style={{ color: m.color }} dangerouslySetInnerHTML={{ __html: m.body }} />;
 }
 
-/** Client logo wall: official logos in full colour; clients without a logo file yet are typeset wordmarks. */
-export function ClientWall({ title, dark = false }: { title: string; dark?: boolean }) {
+/**
+ * Client logo wall: official logos in full colour first, then clients we have
+ * no logo file for yet as one quiet line of names (never fake wordmarks).
+ */
+export function ClientWall({ title, moreLabel, dark = false }: { title: string; moreLabel?: string; dark?: boolean }) {
+  const withLogo = clients.filter((c) => c.logo || c.mark);
+  const names = clients.filter((c) => !c.logo && !c.mark);
   return (
     <div>
       <p className={`text-center font-mono text-xs tracking-[0.16em] uppercase ${dark ? "text-ash" : "text-muted"}`}>{title}</p>
       <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14 sm:gap-y-8" dir="ltr">
-        {clients.map((c) => (
-          <li key={c.slug} className={`flex min-h-12 items-center gap-2.5 ${dark ? "text-bone" : "text-ink"}`}>
+        {withLogo.map((c) => (
+          <li key={c.slug} className={`flex h-16 items-center gap-2.5 ${dark ? "text-bone" : "text-ink"}`}>
             {c.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.logo} alt={c.name} loading="lazy" className={`${c.logoClass ?? "h-10"} w-auto object-contain`} />
+              <img src={c.logo} alt={c.name} loading="lazy" className={`${c.logoClass ?? "h-10"} max-w-32 w-auto object-contain`} />
             ) : c.mark && c.markOnly ? (
               <>
                 <BrandMark k={c.mark} className="h-12 w-16" />
@@ -29,13 +34,19 @@ export function ClientWall({ title, dark = false }: { title: string; dark?: bool
               </>
             ) : (
               <>
-                {c.mark && <BrandMark k={c.mark} className="size-6 shrink-0" />}
-                <span className="wordmark font-display text-lg leading-none font-extrabold tracking-tight whitespace-nowrap sm:text-xl">{c.name}</span>
+                {c.mark && <BrandMark k={c.mark} className="size-7 shrink-0" />}
+                <span className="text-xl leading-none font-bold tracking-tight whitespace-nowrap">{c.name}</span>
               </>
             )}
           </li>
         ))}
       </ul>
+      {names.length > 0 && (
+        <p className={`mx-auto mt-10 max-w-4xl text-center text-[15px] leading-relaxed ${dark ? "text-ash" : "text-muted"}`}>
+          {moreLabel && <span className="font-semibold">{moreLabel} </span>}
+          <span dir="ltr">{names.map((c) => c.name).join(" · ")}</span>
+        </p>
+      )}
     </div>
   );
 }
@@ -46,10 +57,10 @@ export function Partners({ t }: { t: Dict }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {aiPartners.map((p, i) => (
-        <Reveal key={p.name} delay={i * 80} className="flex flex-col justify-between gap-12 rounded-3xl bg-white p-8 shadow-[0_1px_0_#E4E0D6] sm:p-10">
-          <div className="flex items-center gap-4" dir="ltr">
-            <BrandMark k={p.mark} className="size-12 shrink-0" />
-            <span className="wordmark font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{p.name}</span>
+        <Reveal key={p.name} delay={i * 80} className="flex min-w-0 flex-col justify-between gap-12 rounded-3xl bg-white p-7 shadow-[0_1px_0_#E4E0D6] sm:p-10">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3" dir="ltr">
+            <BrandMark k={p.mark} className="size-10 shrink-0 sm:size-12" />
+            <span className="text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</span>
             {"product" in p && (
               <span className="ms-auto flex items-center gap-2 rounded-full bg-sand px-3.5 py-2 text-sm font-semibold">
                 <BrandMark k={p.product.mark} className="size-5" />
@@ -65,9 +76,9 @@ export function Partners({ t }: { t: Dict }) {
       ))}
       <div className="lg:col-span-2">
         <p className="mt-6 font-mono text-xs tracking-[0.16em] text-muted uppercase">{h.techPartnersTitle}</p>
-        <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul className="mt-5 grid gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4">
           {techPartners.map((p, i) => (
-            <Reveal as="li" key={p.name} delay={i * 60} className="flex flex-col gap-5 rounded-3xl border border-line p-6">
+            <Reveal as="li" key={p.name} delay={i * 60} className="flex min-w-0 flex-col gap-5 rounded-3xl border border-line p-5 sm:p-6">
               <span className="flex items-center gap-3" dir="ltr">
                 <BrandMark k={p.mark} className="h-8 w-auto max-w-12 shrink-0" />
                 <span className="text-lg font-semibold">{p.name}</span>
@@ -100,6 +111,20 @@ export function Awards({ items, dark = false }: { items: { name: string; detail:
   );
 }
 
+/** Awards as a compact typeset row: name in bold, detail quiet. */
+export function AwardsRow({ items }: { items: { name: string; detail: string }[] }) {
+  return (
+    <ul className="grid gap-x-10 border-t border-graphite-2 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((a) => (
+        <li key={a.name} className="flex items-baseline gap-3 border-b border-graphite-2 py-4">
+          <span className="font-semibold text-bone" dir="ltr">{a.name}</span>
+          <span className="text-sm text-ash">{a.detail}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const storyTints = ["bg-ink text-bone", "bg-volt text-white", "bg-bronze-deep text-white"];
 
 /** Featured success stories with client quotes. */
@@ -109,8 +134,14 @@ export function Stories({ t }: { t: Dict }) {
       {t.workPage.stories.map((s, i) => (
         <Reveal as="article" key={s.client} delay={i * 80} className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_#E4E0D6]">
           <div className={`relative flex flex-col justify-between gap-10 p-7 ${storyTints[i % 3]}`}>
-            <span className="wordmark font-display self-start text-3xl font-extrabold tracking-tight" dir="ltr">{s.client}</span>
-            <span className="text-sm opacity-90">{s.industry}</span>
+            <span className="flex items-baseline justify-between gap-4">
+              <span className="self-start text-xl font-bold tracking-tight" dir="ltr">{s.client}</span>
+              <span className="text-end text-sm opacity-90">{s.industry}</span>
+            </span>
+            <span className="flex items-end gap-3">
+              <span className="wordmark font-display text-6xl leading-none font-black tracking-tight" dir="ltr">{s.highlight}</span>
+              <span className="max-w-40 pb-1 text-sm leading-snug font-semibold">{s.highlightLabel}</span>
+            </span>
           </div>
           <div className="flex flex-1 flex-col p-7">
             <h3 className="font-display text-xl leading-snug font-bold tracking-tight">{s.title}</h3>
@@ -132,9 +163,9 @@ export function Stories({ t }: { t: Dict }) {
 }
 
 /** Results by industry, as a real table. Stacks on small screens. */
-export function ResultsTable({ t, locale, limit }: { t: Dict; locale: "en" | "ar"; limit?: number }) {
+export function ResultsTable({ t, locale, limit, rows: pick }: { t: Dict; locale: "en" | "ar"; limit?: number; rows?: number[] }) {
   const w = t.workPage;
-  const rows = limit ? w.results.slice(0, limit) : w.results;
+  const rows = pick ? pick.map((i) => w.results[i]).filter(Boolean) : limit ? w.results.slice(0, limit) : w.results;
   return (
     <table className="w-full border-collapse text-start">
       <thead className="max-md:sr-only">

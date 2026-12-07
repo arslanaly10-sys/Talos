@@ -57,9 +57,11 @@ html.js .reveal.in { opacity: 1; transform: none; }
 
 html { scroll-behavior: smooth; }
 h1, h2, h3 { text-wrap: balance; }
-p, li, summary { text-wrap: pretty; }
+p, li, summary, blockquote { text-wrap: pretty; }
 /* Connected Arabic script must not be letter-spaced */
 html[dir="rtl"] .uppercase, html[dir="rtl"] .font-mono { letter-spacing: 0; }
+/* Mono labels have no Arabic glyphs: set them in the Arabic face, a touch larger */
+html[dir="rtl"] .font-mono { font-family: var(--font-arabic); font-size: 13px; }
 body { background: var(--color-parchment); color: var(--color-ink); }
 ::selection { background: var(--color-marker); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-volt); outline-offset: 3px; }

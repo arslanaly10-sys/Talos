@@ -27,7 +27,7 @@ export default async function Work() {
         <div className="mx-auto max-w-[1328px]">
           <SectionHead eyebrow={w.caseStudy} title={w.caseStudiesTitle} />
           <div className="mt-12"><CaseList t={t} locale={locale} /></div>
-          <div className="mt-28"><ClientWall title={w.clientsTitle} /></div>
+          <div className="mt-28"><ClientWall title={w.clientsTitle} moreLabel={t.home.clientsMore} /></div>
         </div>
       </section>
     </>

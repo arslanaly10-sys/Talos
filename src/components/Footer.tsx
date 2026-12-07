@@ -21,7 +21,8 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
       <CtaTicket t={t} locale={locale} />
 
       {/* Columns */}
-      <div className={`mx-auto grid max-w-[1328px] grid-cols-2 gap-10 border-t border-graphite-2 px-6 py-14 sm:px-10 ${hasContact ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+      <div className="px-6 sm:px-10">
+      <div className={`mx-auto grid max-w-[1328px] grid-cols-2 gap-10 border-t border-graphite-2 py-14 ${hasContact ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
         <div>
           <h3 className="font-mono text-xs tracking-[0.14em] text-ash uppercase">{t.footer.menu}</h3>
           <ul className="mt-4 space-y-2.5">
@@ -60,11 +61,12 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
           </ul>
         </div>
       </div>
+      </div>
 
-      <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-between gap-4 px-6 pb-6 text-sm text-ash sm:px-10">
+      <div className="px-6 sm:px-10"><div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-between gap-4 pb-6 text-sm text-ash">
         <span>© {await copyrightYear()} Talos. {t.footer.rights}</span>
         <span>{t.footer.blurb}</span>
-      </div>
+      </div></div>
 
       {/* Giant wordmark */}
       <div aria-hidden="true" dir="ltr" className="wordmark font-display pointer-events-none select-none pb-[0.04em] text-center text-[22vw] leading-none font-black tracking-[-0.05em] text-bronze">

@@ -5,14 +5,17 @@ export const services = [
   "ai-data",
   "cloud-infrastructure",
   "engineering",
-  "advisory-strategy",
   "cybersecurity",
+  "advisory-strategy",
   "solution-implementation",
   "optimization-quality",
   "engagement-models",
   "business-enablement",
 ] as const;
 export type ServiceSlug = (typeof services)[number];
+/** The four core practices get full rows on the home page; the rest are listed compactly. */
+export const coreServices = services.slice(0, 4);
+export const supportServices = services.slice(4);
 
 const en = {
   meta: {
@@ -39,7 +42,7 @@ const en = {
   },
   hero: {
     tagline: "AI, cloud and software, engineered to protect.",
-    position: "An AI-first engineering partner for teams across the GCC, North America and Europe: we design, build and scale intelligent systems that deliver lasting business value.",
+    position: "Enterprise AI, cloud, software and cybersecurity engineering for teams across the GCC, North America and Europe, with security built into every system we ship.",
     proof: "18+ years · 800+ professionals · 150+ AI specialists",
     certs: "ISO 27001 · SOC 2 Type II · CMMI DEV 3",
     cta: "Explore services",
@@ -52,45 +55,54 @@ const en = {
     },
   },
   home: {
-    clientsTitle: "Trusted by hundreds of teams",
+    clientsTitle: "Trusted by hundreds of teams, including",
+    clientsMore: "Also:",
     servicesEyebrow: "Our services",
-    servicesTitle: "Services that power growth, not just delivery.",
+    servicesTitle: "Nine practices. Security built into every one.",
     servicesIntro:
-      "Partner with us across AI, cloud, engineering and product to build reliable digital solutions that grow with your business.",
+      "Four core engineering practices and five that support them, each delivered inside the controls behind our ISO 27001 and SOC 2 Type II certifications.",
     talkToExpert: "Talk to an expert",
     viewService: "View service",
     allServices: "All services",
+    moreServices: "Also from Talos",
     securityLabel: "Security layer",
     ai: {
       eyebrow: "AI-first",
-      title: "Reimagine your business with AI.",
+      title: "AI in production, not in pilots.",
       body: "Talos connects AI to real workflows and builds intelligent solutions that learn, adapt and scale.",
       listTitle: "Our AI services",
+      listLink: "Explore AI & Data Innovation",
       list: [
         "AI Discovery, Strategy & Roadmap",
         "AI Workflow Automation",
         "AI Agents",
-        "AI Pods",
+        "AI Pods: dedicated AI squads",
         "AI Ops, Governance & Gateway",
         "AI for the Office of the CFO",
       ],
-      featureTag: "Signal · Security & mobile patrol",
-      featureTitle: "AI built to close: 25% faster sales for Signal.",
+      featureTag: "Canvs AI · SaaS & technology",
+      featureStat: "10x",
+      featureTitle: "OpenAI-powered analytics for Canvs AI: 10x scalability, 6x faster insights.",
       featureBody:
-        "Talos unified Signal's field operations and sales on one AI-native platform, cutting missed opportunities by 35% and speeding lead-to-close by 25%.",
+        "Talos engineered the analytics platform behind Canvs AI on OpenAI models, so it scales ten times further and turns data into insight six times faster.",
       featureCta: "See our work in AI",
       successTitle: "Our AI success",
-      success: ["CCOF", "Canvs AI", "BBJ La Tavola"],
+      success: [
+        { name: "CCOF", metric: "50% faster discovery" },
+        { name: "BBJ La Tavola", metric: "60% faster responses" },
+        { name: "Signal", metric: "35% fewer missed opportunities" },
+      ],
       paperTitle: "C-Suite Guide to AI for Businesses in 2026",
-      paperCta: "Get the whitepaper",
+      paperCta: "Request the guide",
     },
     storiesEyebrow: "Success stories",
-    storiesTitle: "Featured success stories.",
+    storiesTitle: "Work that shipped.",
+    workSubhead: "Results by industry",
     storiesAll: "All case studies",
     statsEyebrow: "Evidence",
     statsTitle: "Nearly two decades of building. A dedicated AI practice at the core.",
     stats: [
-      { value: "18", suffix: "+", label: "Years on the market" },
+      { value: "18", suffix: "+", label: "Years in business" },
       { value: "800", suffix: "+", label: "Professionals on board" },
       { value: "150", suffix: "+", label: "AI professionals" },
       { value: "73", suffix: "%", label: "Of clients return for long-term partnerships" },
@@ -113,7 +125,7 @@ const en = {
       { name: "Forbes", detail: "Coaches Council · Technology Council" },
     ],
     partnersEyebrow: "Partners",
-    aiPartnersTitle: "Official partnerships with AI industry leaders.",
+    aiPartnersTitle: "Official partners of OpenAI and Anthropic.",
     aiPartnersBody:
       "Our partnerships with OpenAI and Anthropic help us deliver production-ready AI solutions that drive measurable business impact.",
     aiPartnerTiers: { OpenAI: "Official Service Partner", Anthropic: "Official Network Partner" } as Record<string, string>,
@@ -125,7 +137,11 @@ const en = {
       Salesforce: "Implementation partner",
     } as Record<string, string>,
     resultsEyebrow: "Results",
-    resultsTitle: "Results we've delivered across industries.",
+    resultsTitle: "Results by industry.",
+    enquiry: {
+      title: "Have a deadline, an audit or a stalled pilot?",
+      body: "Tell us what you're up against. A senior engineer replies within one business day.",
+    },
     whyEyebrow: "Why Talos",
     whyTitle: "Built for production. Not for the slide deck.",
     faqEyebrow: "FAQ",
@@ -335,7 +351,7 @@ const en = {
     result: "Result",
     caseStudiesTitle: "Case studies",
     caseStudy: "Case study",
-    clientsTitle: "Trusted by hundreds of teams",
+    clientsTitle: "Trusted by hundreds of teams, including",
     casePage: {
       back: "All work",
       label: "Case study",
@@ -532,6 +548,8 @@ const en = {
     stories: [
       {
         client: "Signal",
+        highlight: "35%",
+        highlightLabel: "fewer missed opportunities",
         industry: "Security & mobile patrol services",
         title: "35% fewer missed opportunities with AI-powered lead enrichment and routing",
         tags: "AI Agents · Artificial Intelligence · Agentic Workflows",
@@ -540,6 +558,8 @@ const en = {
       },
       {
         client: "Tenexity",
+        highlight: "6",
+        highlightLabel: "manual AP processes automated",
         industry: "Distribution",
         title: "An AI-native SaaS platform for distribution industry workflows",
         tags: "Agentic Workflow · AI Agents · Artificial Intelligence",
@@ -548,6 +568,8 @@ const en = {
       },
       {
         client: "Eminnt",
+        highlight: "9+",
+        highlightLabel: "AI agents across 5+ integrations",
         industry: "Martech",
         title: "9+ AI agents unifying content workflows across 5+ integrations",
         tags: "AI Agents · Artificial Intelligence · Agentic OS",
@@ -562,8 +584,8 @@ const en = {
     intro: "Practical thinking on AI, cloud and security from our engineers.",
     soon: "Coming soon",
     resources: [
-      { kind: "Whitepaper", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Get the whitepaper" },
-      { kind: "Webinar", title: "FinOps for AI Workflows: Controlling Cloud Costs for Businesses", cta: "Watch now" },
+      { kind: "Whitepaper", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Request the whitepaper" },
+      { kind: "Webinar", title: "FinOps for AI Workflows: Controlling Cloud Costs for Businesses", cta: "Request the recording" },
     ],
     topics: [
       { tag: "AI", title: "From pilot to production: why most AI projects stall" },

@@ -95,7 +95,7 @@ type AsButton = Common & { href?: never; type: "submit" | "button"; disabled?: b
 export function SplitButton(props: AsLink | AsButton) {
   const { children, tone = "bronze", icon = "up-right", size = "md", className = "" } = props;
   const h = size === "lg" ? "h-14" : "h-13";
-  const root = `group inline-flex items-center gap-1 rounded-full font-semibold transition-[scale] duration-150 ease-out [-webkit-tap-highlight-color:transparent] ${className}`;
+  const root = `group inline-flex items-center gap-0.5 rounded-full font-semibold transition-[scale] duration-150 ease-out [-webkit-tap-highlight-color:transparent] ${className}`;
 
   const inner = (
     <>
