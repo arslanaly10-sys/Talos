@@ -7,6 +7,8 @@ export function Reveal({ children, as: Tag = "div", className = "", delay = 0 }:
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Already scrolled past before hydration (fast scroll, back navigation): show it at once.
+    if (el.getBoundingClientRect().bottom < 0) { el.classList.add("in"); return; }
     const io = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } },
       { rootMargin: "0px 0px -10% 0px" }
