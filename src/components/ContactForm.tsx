@@ -84,6 +84,7 @@ export function ContactForm({ f, services, locale }: Props) {
         <input type="checkbox" name="consent" value="yes" required className="mt-0.5 size-5 accent-bronze" />
         {f.consent}
       </label>
+      <p className="-mt-2 text-sm text-muted sm:col-span-2">{f.privacy}</p>
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
         <SplitButton type="submit" tone="ink" size="lg" disabled={status === "sending"}>
           {status === "sending" ? f.sending : request?.submit ?? f.submit}

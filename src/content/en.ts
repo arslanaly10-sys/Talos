@@ -13,6 +13,8 @@ export const services = [
   "business-enablement",
 ] as const;
 export type ServiceSlug = (typeof services)[number];
+/** URL slug of the C-Suite AI guide under /insights. */
+export const guideSlug = "c-suite-guide-ai-2026";
 /** The four core practices get full rows on the home page; the rest are listed compactly. */
 export const coreServices = services.slice(0, 4);
 export const supportServices = services.slice(4);
@@ -95,7 +97,7 @@ const en = {
         { name: "GreenGro Biologicals", metric: "50% less support workload" },
       ],
       paperTitle: "C-Suite Guide to AI for Businesses in 2026",
-      paperCta: "Request the guide",
+      paperCta: "Read the guide",
     },
     storiesEyebrow: "Success stories",
     storiesTitle: "Work that shipped.",
@@ -582,13 +584,114 @@ const en = {
       },
     ],
   },
+  guide: {
+    eyebrow: "Guide · 2026",
+    title: "C-Suite Guide to AI for Businesses in 2026",
+    subtitle: "A practical playbook for taking AI from pilot to production, safely.",
+    intro:
+      "Most companies have run an AI pilot. Far fewer have AI running in production, measured and trusted. This guide is for the executives who decide what happens next: where to start, how to keep it safe, and how to know whether it is working.",
+    download: "Download PDF",
+    contents: "In this guide",
+    sections: [
+      {
+        title: "Start with one workflow, not a strategy deck",
+        body: "AI earns its budget on a specific, repeated piece of work, not on a company-wide vision.",
+        points: [
+          "Pick a workflow that is frequent, slow and well understood: support replies, document review, invoice matching, lead routing.",
+          "Name one owner on the business side who feels the pain and will judge the result.",
+          "Write down how the work is done today, step by step, before anyone writes a prompt.",
+        ],
+      },
+      {
+        title: "Decide what \"working\" means before you build",
+        body: "A pilot without a baseline can only ever be called promising.",
+        points: [
+          "Measure today's cycle time, error rate and cost per case on the chosen workflow.",
+          "Agree the target and the threshold below which you will stop.",
+          "Track the same numbers weekly once the system is live, not only at launch.",
+        ],
+      },
+      {
+        title: "Build governance in from day one",
+        body: "Security and compliance added at the end are what stall most AI projects on the way to production.",
+        points: [
+          "Classify the data the system may see, and keep sensitive data out of prompts unless it is approved.",
+          "Log every model call, its inputs and outputs, with access controls and an audit trail.",
+          "Decide where data is processed and stored, and check it against your regulators and contracts.",
+          "Keep a human approval step for decisions that affect customers, money or compliance.",
+        ],
+      },
+      {
+        title: "Choose models and partners for the job",
+        body: "No single model is best at everything, and the best one changes every few months.",
+        points: [
+          "Route calls through a gateway so you can switch or combine providers without rebuilding.",
+          "Compare models on your own tasks and data, not on public benchmarks.",
+          "Prefer partners who build on more than one provider and can show systems running in production.",
+        ],
+      },
+      {
+        title: "Plan for production, not the demo",
+        body: "A demo needs to work once. Production needs to work every day, at a known cost.",
+        points: [
+          "Monitor quality, latency and cost per task, with alerts when any of them drift.",
+          "Set budgets and usage limits per team; AI costs grow quietly with adoption.",
+          "Design the fallback: what happens when the model is down, slow or unsure.",
+          "Version prompts, models and evaluation sets the way you version code.",
+        ],
+      },
+      {
+        title: "Build the team around the work",
+        body: "AI changes how a team works, so adoption is a management task as much as a technical one.",
+        points: [
+          "Give one small, cross-functional squad end-to-end ownership: engineering, data, security and the business owner.",
+          "Train the people who use the system on what it does well and where to check it.",
+          "Share results internally, including what did not work, so the next workflow starts faster.",
+        ],
+      },
+    ],
+    plan: {
+      title: "A 90-day plan",
+      steps: [
+        { when: "Days 1–30", title: "Discovery", body: "Choose the workflow, measure the baseline, map the data and the risks, and agree the success threshold." },
+        { when: "Days 31–60", title: "Proof of concept", body: "Build on real data inside your security controls, and test it against the baseline with the people who do the work." },
+        { when: "Days 61–90", title: "Production pilot", body: "Run it live for one team with monitoring, cost limits and a fallback, then decide: scale, change or stop." },
+      ],
+    },
+    checklist: {
+      title: "Eight questions to ask any AI partner",
+      items: [
+        "Which of your AI systems are running in production today, and what do they measure?",
+        "How do you keep our data out of model training and inside our chosen region?",
+        "Can we switch model providers without rebuilding the system?",
+        "How are prompts, models and evaluations versioned and tested?",
+        "What does monitoring look like after launch, and who responds to alerts?",
+        "How will we see and control the running cost per task?",
+        "Which security and quality certifications cover the team that builds it?",
+        "What happens to the system, the code and the data if we part ways?",
+      ],
+    },
+    talos: {
+      title: "How Talos can help",
+      body: "Talos builds and runs AI in production, inside the same certified security controls as the rest of our engineering work.",
+      facts: [
+        "150+ AI professionals",
+        "Official OpenAI Service Partner and Anthropic Network Partner",
+        "ISO 27001 and SOC 2 Type II certified",
+        "CCOF: 50% faster discovery with an AI knowledge agent",
+        "BBJ La Tavola: 60% faster responses with AI-automated email",
+        "Canvs AI: 10x scalability on an OpenAI-powered analytics platform",
+      ],
+      cta: "Talk to a senior engineer",
+    },
+  },
   insightsPage: {
     eyebrow: "Insights",
     title: "Ideas from the forge.",
     intro: "Practical thinking on AI, cloud and security from our engineers.",
     soon: "Coming soon",
     resources: [
-      { kind: "Whitepaper", topic: "guide", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Request the guide" },
+      { kind: "Whitepaper", topic: "guide", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Read the guide" },
       { kind: "Webinar", topic: "webinar", title: "FinOps for AI Workflows: Controlling Cloud Costs for Businesses", cta: "Request the recording" },
     ],
     topics: [
@@ -720,6 +823,7 @@ const en = {
         webinar: { label: "You are requesting the recording of \"FinOps for AI Workflows\".", submit: "Request the recording" },
       } as Record<string, { label: string; submit: string }>,
       requestNote: "A member of the team will reply within one business day.",
+      privacy: "We use your details only to reply to this enquiry.",
       topics: {
         guide: "Please send me the C-Suite Guide to AI for Businesses in 2026.",
         webinar: "Please send me the recording of \"FinOps for AI Workflows: Controlling Cloud Costs for Businesses\".",

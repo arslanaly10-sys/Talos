@@ -3,6 +3,7 @@ import { getI18n } from "@/lib/i18n";
 import { PageHero } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { SplitButton } from "@/components/SplitButton";
+import { guideSlug } from "@/content/en";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -25,7 +26,7 @@ export default async function Insights() {
                 <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs">{r.kind}</span>
                 <h2 className="font-display mt-6 text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">{r.title}</h2>
               </div>
-              <SplitButton href={`/${locale}/contact?service=ai-data&topic=${r.topic}`} tone="outline-light" className="self-start">{r.cta}</SplitButton>
+              <SplitButton href={r.topic === "guide" ? `/${locale}/insights/${guideSlug}` : `/${locale}/contact?service=ai-data&topic=${r.topic}`} tone="outline-light" className="self-start">{r.cta}</SplitButton>
             </Reveal>
           ))}
         </div>

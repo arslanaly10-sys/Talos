@@ -65,3 +65,10 @@ html[dir="rtl"] .font-mono { font-family: var(--font-arabic); font-size: 13px; }
 body { background: var(--color-parchment); color: var(--color-ink); }
 ::selection { background: var(--color-marker); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-volt); outline-offset: 3px; }
+
+/* Print (used for the downloadable guide PDFs): page content only. */
+@media print {
+  body > header, header.fixed, footer, [data-skip-link] { display: none !important; }
+  html, body { background: #fff !important; }
+  @page { margin: 16mm 14mm; }
+}

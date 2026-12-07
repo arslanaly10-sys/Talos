@@ -89,7 +89,7 @@ type Common = {
   className?: string;
 };
 
-type AsLink = Common & { href: string; type?: never; disabled?: never };
+type AsLink = Common & { href: string; type?: never; disabled?: never; /** A file to save (e.g. a PDF): a plain link with the download attribute. */ download?: boolean };
 type AsButton = Common & { href?: never; type: "submit" | "button"; disabled?: boolean };
 
 export function SplitButton(props: AsLink | AsButton) {
@@ -107,6 +107,13 @@ export function SplitButton(props: AsLink | AsButton) {
     </>
   );
 
+  if (props.href !== undefined && props.download) {
+    return (
+      <a href={props.href} download className={`${root} active:scale-[0.96]`}>
+        {inner}
+      </a>
+    );
+  }
   if (props.href !== undefined) {
     return (
       <Link href={props.href} className={`${root} active:scale-[0.96]`}>

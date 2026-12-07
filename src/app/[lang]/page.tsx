@@ -8,7 +8,7 @@ import { SectionHead } from "@/components/Section";
 import { SplitButton } from "@/components/SplitButton";
 import { ArrowUpRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
-import { coreServices, supportServices, type ServiceSlug } from "@/content/en";
+import { coreServices, supportServices, guideSlug, type ServiceSlug } from "@/content/en";
 
 /* py/-my enlarges the tap target to 44px without moving anything. */
 const textLink = "-my-2.5 inline-flex shrink-0 items-center gap-2 self-start py-2.5 font-semibold underline decoration-bronze decoration-2 underline-offset-8 lg:self-auto";
@@ -57,7 +57,7 @@ export default async function Home() {
             <Link href={`/${locale}/services/ai-data`} className={`${textLink} mt-8`}>{ai.listLink} <ArrowUpRight /></Link>
             <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-3xl border border-graphite-2 p-6">
               <p className="max-w-xs font-display text-lg leading-snug font-bold">{ai.paperTitle}</p>
-              <SplitButton href={`/${locale}/contact?service=ai-data&topic=guide`} tone="outline-light">{ai.paperCta}</SplitButton>
+              <SplitButton href={`/${locale}/insights/${guideSlug}`} tone="outline-light">{ai.paperCta}</SplitButton>
             </div>
           </div>
           <Reveal className="flex min-w-0 flex-col rounded-3xl bg-graphite p-7 sm:p-10">
