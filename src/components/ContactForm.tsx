@@ -11,12 +11,18 @@ const field = "mt-2 w-full rounded-2xl border border-line bg-white px-4 py-3.5 t
 export function ContactForm({ f, services, locale }: Props) {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const serviceRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  // Preselect the service from ?service=… (links from service pages).
+  // Preselect the service from ?service=… (links from service pages), and
+  // prefill the message from ?topic=… (guide and webinar requests).
   useEffect(() => {
-    const s = new URLSearchParams(window.location.search).get("service");
+    const q = new URLSearchParams(window.location.search);
+    const s = q.get("service");
     if (s && serviceRef.current && services.some((x) => x.slug === s)) serviceRef.current.value = s;
-  }, [services]);
+    const topic = q.get("topic");
+    const text = topic ? f.topics[topic] : undefined;
+    if (text && messageRef.current && !messageRef.current.value) messageRef.current.value = text;
+  }, [services, f.topics]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,7 +67,7 @@ export function ContactForm({ f, services, locale }: Props) {
           <option value="other">{f.other}</option>
         </select>
       </label>
-      <label className="text-sm font-medium sm:col-span-2">{f.message} *<textarea name="message" required rows={5} className={field} /></label>
+      <label className="text-sm font-medium sm:col-span-2">{f.message} *<textarea ref={messageRef} name="message" required rows={5} className={field} /></label>
       <label className="flex items-start gap-3 text-sm text-ink-2 sm:col-span-2">
         <input type="checkbox" name="consent" value="yes" required className="mt-0.5 size-5 accent-bronze" />
         {f.consent}

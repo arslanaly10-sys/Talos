@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
+import { Scribble } from "./Scribble";
 
 export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
@@ -10,11 +11,33 @@ export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?
   );
 }
 
-export function SectionHead({ eyebrow, title, intro, dark = false, className = "" }: { eyebrow: string; title: string; intro?: string; dark?: boolean; className?: string }) {
+/** Underline one word of a title with the marker scribble (the One Hand: at most one per section). */
+function Marked({ title, mark }: { title: string; mark?: string }) {
+  const i = mark ? title.indexOf(mark) : -1;
+  if (!mark || i < 0) return <>{title}</>;
+  // Keep punctuation that follows the marked word on the same line.
+  const end = i + mark.length;
+  const punct = /^[^\s]*/.exec(title.slice(end))?.[0] ?? "";
+  return (
+    <>
+      {title.slice(0, i)}
+      <span className="whitespace-nowrap">
+        <span className="relative isolate inline-block">
+          {mark}
+          <Scribble variant="underline" className="absolute -bottom-[0.18em] -left-[2%] -z-10 h-[0.22em] w-[104%] text-marker" />
+        </span>
+        {punct}
+      </span>
+      {title.slice(end + punct.length)}
+    </>
+  );
+}
+
+export function SectionHead({ eyebrow, title, intro, dark = false, className = "", mark }: { eyebrow: string; title: string; intro?: string; dark?: boolean; className?: string; mark?: string }) {
   return (
     <Reveal className={`max-w-3xl ${className}`}>
       <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-      <h2 className="font-display mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">{title}</h2>
+      <h2 className="font-display mt-5 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"><Marked title={title} mark={mark} /></h2>
       {intro && <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${dark ? "text-ash" : "text-ink-2"}`}>{intro}</p>}
     </Reveal>
   );

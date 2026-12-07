@@ -12,24 +12,27 @@ export function BrandMark({ k, className = "" }: { k: BrandKey; className?: stri
 }
 
 /**
- * Client logo wall: official logos in full colour first, then clients we have
- * no logo file for yet as one quiet line of names (never fake wordmarks).
+ * Client logo wall: official logos in full colour, each in the same size box so
+ * the band reads evenly. Clients with no logo file yet appear as one quiet line
+ * of names (never fake wordmarks). `only` curates a short row and links to the rest.
  */
-export function ClientWall({ title, moreLabel, dark = false }: { title: string; moreLabel?: string; dark?: boolean }) {
-  const withLogo = clients.filter((c) => c.logo || c.mark);
-  const names = clients.filter((c) => !c.logo && !c.mark);
+export function ClientWall({ title, moreLabel, dark = false, only, more }: { title: string; moreLabel?: string; dark?: boolean; only?: string[]; more?: { href: string; label: string } }) {
+  const withLogo = only
+    ? only.map((s) => clients.find((c) => c.slug === s)).filter((c): c is (typeof clients)[number] => Boolean(c))
+    : clients.filter((c) => c.logo || c.mark);
+  const names = only ? [] : clients.filter((c) => !c.logo && !c.mark);
   return (
     <div>
       <p className={`text-center font-mono text-xs tracking-[0.16em] uppercase ${dark ? "text-ash" : "text-muted"}`}>{title}</p>
-      <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14 sm:gap-y-8" dir="ltr">
+      <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-4" dir="ltr">
         {withLogo.map((c) => (
-          <li key={c.slug} className={`flex h-16 items-center gap-2.5 ${dark ? "text-bone" : "text-ink"}`}>
+          <li key={c.slug} className={`flex h-16 w-36 items-center justify-center gap-2 sm:w-40 ${dark ? "text-bone" : "text-ink"}`}>
             {c.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.logo} alt={c.name} loading="lazy" className={`${c.logoClass ?? "h-10"} max-w-32 w-auto object-contain`} />
+              <img src={c.logo} alt={c.name} loading="lazy" className={`${c.logoClass ?? "h-10"} max-h-14 max-w-full object-contain`} />
             ) : c.mark && c.markOnly ? (
               <>
-                <BrandMark k={c.mark} className="h-12 w-16" />
+                <BrandMark k={c.mark} className="h-10 w-14" />
                 <span className="sr-only">{c.name}</span>
               </>
             ) : (
@@ -45,6 +48,13 @@ export function ClientWall({ title, moreLabel, dark = false }: { title: string; 
         <p className={`mx-auto mt-10 max-w-4xl text-center text-[15px] leading-relaxed ${dark ? "text-ash" : "text-muted"}`}>
           {moreLabel && <span className="font-semibold">{moreLabel} </span>}
           <span dir="ltr">{names.map((c) => c.name).join(" · ")}</span>
+        </p>
+      )}
+      {more && (
+        <p className="mt-8 text-center">
+          <Link href={more.href} className="inline-flex items-center gap-2 font-semibold underline decoration-bronze decoration-2 underline-offset-8">
+            {more.label} <ArrowUpRight />
+          </Link>
         </p>
       )}
     </div>
@@ -130,7 +140,7 @@ const storyTints = ["bg-ink text-bone", "bg-volt text-white", "bg-bronze-deep te
 /** Featured success stories with client quotes. */
 export function Stories({ t }: { t: Dict }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid items-start gap-6 lg:grid-cols-3">
       {t.workPage.stories.map((s, i) => (
         <Reveal as="article" key={s.client} delay={i * 80} className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_#E4E0D6]">
           <div className={`relative flex flex-col justify-between gap-10 p-7 ${storyTints[i % 3]}`}>

@@ -15,18 +15,18 @@ const tiles: React.ReactNode[] = [
   // 1 bronze shield
   <div key="s" className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_35%_30%,#E8B07A,#B8732E_55%,#6E3F12)] text-[#FFF6EA]"><Shield size={64} /></div>,
   // 2 uptime
-  <div key="u" className="flex h-full flex-col justify-end gap-2 bg-white p-5">
+  <div key="u" className="flex h-full flex-col justify-end gap-2 bg-graphite p-5">
     <div className="flex h-20 items-end gap-1.5">
       {[45, 70, 55, 85, 65, 95].map((h, i) => <div key={i} className={`flex-1 rounded-sm ${i % 2 ? "bg-volt" : "bg-volt-soft"}`} style={{ height: `${h}%` }} />)}
     </div>
-    <div className="font-mono text-xs text-muted" dir="ltr">uptime</div>
+    <div className="font-mono text-xs text-ash" dir="ltr">uptime</div>
   </div>,
   // 3 chip
   <div key="c" className="flex h-full items-center justify-center bg-ink text-signal"><Chip size={64} /></div>,
   // 4 ISO
-  <div key="i" className="flex h-full items-center justify-center bg-sand" dir="ltr">
-    <div className="flex size-24 flex-col items-center justify-center rounded-full border-[3px] border-ink">
-      <span className="font-display text-base font-extrabold">ISO</span><span className="font-mono text-xs">27001</span>
+  <div key="i" className="flex h-full items-center justify-center bg-ink" dir="ltr">
+    <div className="flex size-24 flex-col items-center justify-center rounded-full border-[3px] border-bronze text-bone">
+      <span className="font-display text-base font-extrabold">ISO</span><span className="font-mono text-xs text-ash">27001</span>
     </div>
   </div>,
   // 5 cloud
@@ -40,10 +40,10 @@ const tiles: React.ReactNode[] = [
     </div>
   </div>,
   // 8 node graph
-  <div key="n" className="flex h-full items-center justify-center bg-white p-4">
+  <div key="n" className="flex h-full items-center justify-center bg-ink p-4">
     <svg aria-hidden="true" viewBox="0 0 188 90" className="w-full max-w-44" fill="none" stroke="#2F5BFF" strokeWidth="1.6">
       <path d="M20 45 70 18M20 45l50 27M70 18l50 27M70 72l50-27M120 45l48-25M120 45l48 25M70 18v54" />
-      <g fill="#fff" strokeWidth="2.4"><circle cx="20" cy="45" r="7" /><circle cx="70" cy="18" r="7" /><circle cx="70" cy="72" r="7" /><circle cx="168" cy="20" r="7" /><circle cx="168" cy="70" r="7" /></g>
+      <g fill="#0F1115" strokeWidth="2.4"><circle cx="20" cy="45" r="7" /><circle cx="70" cy="18" r="7" /><circle cx="70" cy="72" r="7" /><circle cx="168" cy="20" r="7" /><circle cx="168" cy="70" r="7" /></g>
       <circle cx="120" cy="45" r="10" fill="#B8732E" stroke="#B8732E" />
     </svg>
   </div>,
@@ -52,10 +52,10 @@ const tiles: React.ReactNode[] = [
   // 10 800+
   <div key="800" className="flex h-full flex-col justify-end bg-ink p-5" dir="ltr">
     <span className="font-display text-5xl font-black tracking-tight text-bone">800<span className="text-bronze">+</span></span>
-    <span className="mt-1 font-mono text-xs text-ash">engineers</span>
+    <span className="mt-1 font-mono text-xs text-ash">professionals</span>
   </div>,
   // 11 k8s wheel
-  <div key="k" className="flex h-full items-center justify-center bg-parchment text-ink [&_circle:nth-of-type(2)]:fill-bronze [&_circle:nth-of-type(2)]:stroke-bronze"><Wheel size={64} /></div>,
+  <div key="k" className="flex h-full items-center justify-center bg-graphite text-bone [&_circle:nth-of-type(2)]:fill-bronze [&_circle:nth-of-type(2)]:stroke-bronze"><Wheel size={64} /></div>,
 ];
 
 // 18 cells: 6 columns × 3 rows on desktop
@@ -82,7 +82,7 @@ export function CtaTicket({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
           <div key={i} className={`overflow-hidden ${i >= 12 ? "hidden md:block" : ""}`}>{tiles[tileIndex]}</div>
         ))}
       </div>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/65" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-night/40" />
 
       {/* Ticket */}
       <div className="px-4 drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] sm:px-10">

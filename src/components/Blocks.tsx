@@ -58,10 +58,17 @@ export function SupportServices({ t, locale, only, title, start = 0 }: { t: Dict
           const Icon = serviceIcon[s];
           return (
             <li key={s}>
-              <Link href={`/${locale}/services/${s}`} className="group flex items-center gap-4 border-b border-line py-5 transition-colors hover:text-bronze-deep">
+              <Link href={`/${locale}/services/${s}`} className="group flex items-center gap-4 border-b border-line py-5 transition-colors hover:bg-white sm:px-3">
                 <span className="font-mono text-sm text-muted" dir="ltr">{String(start + i + 1).padStart(2, "0")}</span>
                 <Icon size={20} className="shrink-0 text-bronze" />
-                <span className="flex-1 text-lg font-semibold">{d.name}</span>
+                <span className="flex flex-1 flex-col gap-1">
+                  <span className="text-lg font-semibold">{d.name}</span>
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-bronze-deep">
+                    <Shield size={13} className="shrink-0" />
+                    <span className="sr-only">{t.home.securityLabel}: </span>
+                    {d.security}
+                  </span>
+                </span>
                 <ArrowUpRight className="shrink-0" />
               </Link>
             </li>

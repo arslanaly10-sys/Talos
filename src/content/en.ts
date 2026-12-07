@@ -55,13 +55,12 @@ const en = {
     },
   },
   home: {
-    clientsTitle: "Trusted by hundreds of teams, including",
+    clientsTitle: "Clients include",
     clientsMore: "Also:",
     servicesEyebrow: "Our services",
-    servicesTitle: "Nine practices. Security built into every one.",
+    servicesTitle: "Nine services. Security built into every one.",
     servicesIntro:
-      "Four core engineering practices and five that support them, each delivered inside the controls behind our ISO 27001 and SOC 2 Type II certifications.",
-    talkToExpert: "Talk to an expert",
+      "Four core engineering services and five that support them, all delivered inside the same certified security controls.",
     viewService: "View service",
     allServices: "All services",
     moreServices: "Also from Talos",
@@ -69,7 +68,8 @@ const en = {
     ai: {
       eyebrow: "AI-first",
       title: "AI in production, not in pilots.",
-      body: "Talos connects AI to real workflows and builds intelligent solutions that learn, adapt and scale.",
+      titleMark: "production",
+      body: "We wire AI into the workflows your teams already use, with the governance and monitoring to keep it running.",
       listTitle: "Our AI services",
       listLink: "Explore AI & Data Innovation",
       list: [
@@ -90,16 +90,20 @@ const en = {
       success: [
         { name: "CCOF", metric: "50% faster discovery" },
         { name: "BBJ La Tavola", metric: "60% faster responses" },
-        { name: "Signal", metric: "35% fewer missed opportunities" },
+        { name: "GreenGro Biologicals", metric: "50% less support workload" },
       ],
       paperTitle: "C-Suite Guide to AI for Businesses in 2026",
       paperCta: "Request the guide",
     },
     storiesEyebrow: "Success stories",
     storiesTitle: "Work that shipped.",
+    storiesTitleMark: "shipped",
     workSubhead: "Results by industry",
     storiesAll: "All case studies",
     statsEyebrow: "Evidence",
+    evidenceTitle: "Certified, audited and recognised.",
+    evidenceStat: { value: "73", suffix: "%", label: "of clients return for long-term partnerships" },
+    clientsAll: "See all clients",
     statsTitle: "Nearly two decades of building. A dedicated AI practice at the core.",
     stats: [
       { value: "18", suffix: "+", label: "Years in business" },
@@ -115,7 +119,7 @@ const en = {
       { name: "ISO 9001", detail: "Quality management" },
       { name: "CMMI DEV 3", detail: "Development maturity" },
     ],
-    awardsTitle: "Recognised by the best, year after year",
+    awardsTitle: "Awards and recognition",
     awards: [
       { name: "Inc. 5000", detail: "America's Fastest Growing Companies" },
       { name: "Inspiring Workplaces", detail: "Top 15 Inspiring Workplaces 2026" },
@@ -127,7 +131,7 @@ const en = {
     partnersEyebrow: "Partners",
     aiPartnersTitle: "Official partners of OpenAI and Anthropic.",
     aiPartnersBody:
-      "Our partnerships with OpenAI and Anthropic help us deliver production-ready AI solutions that drive measurable business impact.",
+      "Talos is an official OpenAI Service Partner and Anthropic Network Partner, and builds production AI on both companies' models.",
     aiPartnerTiers: { OpenAI: "Official Service Partner", Anthropic: "Official Network Partner" } as Record<string, string>,
     techPartnersTitle: "Our partnerships with industry leaders",
     techPartners: {
@@ -138,10 +142,6 @@ const en = {
     } as Record<string, string>,
     resultsEyebrow: "Results",
     resultsTitle: "Results by industry.",
-    enquiry: {
-      title: "Have a deadline, an audit or a stalled pilot?",
-      body: "Tell us what you're up against. A senior engineer replies within one business day.",
-    },
     whyEyebrow: "Why Talos",
     whyTitle: "Built for production. Not for the slide deck.",
     faqEyebrow: "FAQ",
@@ -175,8 +175,8 @@ const en = {
   },
   cta: {
     eyebrow: "Ready when you are",
-    title: "Let's build together.",
-    body: "Tell us what you're building, or what keeps you up at night. A senior engineer will reply within one business day.",
+    title: "Have a deadline, an audit or a stalled pilot?",
+    body: "Tell us what you're up against. A senior engineer replies within one business day.",
     button: "Start a project",
     orEmail: "or write to us at",
   },
@@ -216,7 +216,7 @@ const en = {
   serviceDetails: {
     "ai-data": {
       name: "AI & Data Innovation",
-      short: "Turning your data into intelligent action that drives measurable business results and innovation across every department.",
+      short: "Turning your data into models, agents and automations that run in production, with governance from day one.",
       security: "AI governance, risk management and monitoring",
       items: [
         { name: "AI Pods", body: "Build production-ready AI systems in weeks with a focused AI team." },
@@ -254,7 +254,7 @@ const en = {
     },
     engineering: {
       name: "Engineering",
-      short: "Design, build and modernise digital products, applications and platforms that drive business performance and customer value.",
+      short: "Design, build and modernise web, mobile and enterprise products, shipped through tested, secure delivery pipelines.",
       security: "Secure integrations, automated tests and CI/CD",
       items: [
         { name: "UX/UI Design", body: "Design user experiences that cut friction and improve performance." },
@@ -351,7 +351,7 @@ const en = {
     result: "Result",
     caseStudiesTitle: "Case studies",
     caseStudy: "Case study",
-    clientsTitle: "Trusted by hundreds of teams, including",
+    clientsTitle: "Clients include",
     casePage: {
       back: "All work",
       label: "Case study",
@@ -561,7 +561,7 @@ const en = {
         highlight: "6",
         highlightLabel: "manual AP processes automated",
         industry: "Distribution",
-        title: "An AI-native SaaS platform for distribution industry workflows",
+        title: "6 manual AP processes automated with an AI-native SaaS platform for distribution",
         tags: "Agentic Workflow · AI Agents · Artificial Intelligence",
         quote: "Talos has done awesome work and made great progress. They took a complex vision and helped turn it into a real platform we can build on.",
         author: "Nick Pericle, Founder of Tenexity",
@@ -584,8 +584,8 @@ const en = {
     intro: "Practical thinking on AI, cloud and security from our engineers.",
     soon: "Coming soon",
     resources: [
-      { kind: "Whitepaper", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Request the whitepaper" },
-      { kind: "Webinar", title: "FinOps for AI Workflows: Controlling Cloud Costs for Businesses", cta: "Request the recording" },
+      { kind: "Whitepaper", topic: "guide", title: "C-Suite Guide to AI for Businesses in 2026", cta: "Request the guide" },
+      { kind: "Webinar", topic: "webinar", title: "FinOps for AI Workflows: Controlling Cloud Costs for Businesses", cta: "Request the recording" },
     ],
     topics: [
       { tag: "AI", title: "From pilot to production: why most AI projects stall" },
@@ -704,6 +704,10 @@ const en = {
       servicePlaceholder: "Choose a service",
       other: "Something else",
       message: "Tell us about your project",
+      topics: {
+        guide: "Please send me the C-Suite Guide to AI for Businesses in 2026.",
+        webinar: "Please send me the recording of \"FinOps for AI Workflows: Controlling Cloud Costs for Businesses\".",
+      } as Record<string, string>,
       consent: "I agree to Talos storing my details to respond to this enquiry.",
       submit: "Send message",
       sending: "Sending…",

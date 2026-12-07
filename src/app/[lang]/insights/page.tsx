@@ -20,12 +20,12 @@ export default async function Insights() {
       <section className="px-6 pb-16 sm:px-10">
         <div className="mx-auto grid max-w-[1328px] gap-6 md:grid-cols-2">
           {p.resources.map((r, i) => (
-            <Reveal key={r.title} delay={i * 80} className={`flex flex-col justify-between gap-12 rounded-3xl p-8 sm:p-10 ${i ? "bg-volt text-white" : "bg-ink text-bone"}`}>
+            <Reveal key={r.title} delay={i * 80} className={`flex min-w-0 flex-col justify-between gap-12 rounded-3xl p-7 sm:p-10 ${i ? "bg-volt text-white" : "bg-ink text-bone"}`}>
               <div>
                 <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs">{r.kind}</span>
                 <h2 className="font-display mt-6 text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">{r.title}</h2>
               </div>
-              <SplitButton href={`/${locale}/contact?service=ai-data`} tone="outline-light" className="self-start">{r.cta}</SplitButton>
+              <SplitButton href={`/${locale}/contact?service=ai-data&topic=${r.topic}`} tone="outline-light" className="self-start">{r.cta}</SplitButton>
             </Reveal>
           ))}
         </div>

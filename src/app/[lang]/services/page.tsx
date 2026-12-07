@@ -20,7 +20,7 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro}>
-        <SplitButton href={`/${locale}/contact`} tone="ink" size="lg" className="mt-10">{t.home.talkToExpert}</SplitButton>
+        <SplitButton href={`/${locale}/contact`} tone="ink" size="lg" className="mt-10">{t.nav.cta}</SplitButton>
         <nav aria-label={s.eyebrow} className="mt-12">
           <ul className="flex flex-wrap gap-2.5">
             {services.map((slug) => (

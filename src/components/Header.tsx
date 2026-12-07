@@ -77,7 +77,7 @@ export function Header({ locale, nav }: Props) {
             <LogoMark />
             <span className="flex flex-col leading-tight">
               <span className="wordmark font-display text-lg font-extrabold max-[400px]:sr-only">Talos</span>
-              <span className="hidden text-xs text-muted sm:block">{nav.tagline}</span>
+              <span className="hidden text-xs text-muted sm:block lg:hidden xl:block">{nav.tagline}</span>
             </span>
           </Link>
 
