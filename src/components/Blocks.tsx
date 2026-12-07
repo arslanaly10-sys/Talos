@@ -3,7 +3,6 @@ import type { Dict } from "@/content/en";
 import { services, type ServiceSlug } from "@/content/en";
 import { ArrowUpRight, Plus, serviceIcon, Shield } from "./Icons";
 import { Reveal } from "./Reveal";
-import { Scribble } from "./Scribble";
 
 type L = "en" | "ar";
 
@@ -22,7 +21,7 @@ export function ServiceRows({ t, locale, only }: { t: Dict; locale: L; only?: re
               href={`/${locale}/services/${s}`}
               className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-line py-7 transition-colors hover:bg-white sm:gap-8 sm:px-4 lg:grid-cols-[80px_1.2fr_1fr_auto] lg:py-10"
             >
-              <span className="font-mono text-sm text-muted">0{i + 1}</span>
+              <span className="font-mono text-sm text-muted" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
               <span className="flex items-center gap-4">
                 <span className="hidden size-14 items-center justify-center rounded-2xl bg-sand text-bronze transition-colors group-hover:bg-ink group-hover:text-bronze-light sm:flex">
                   <Icon size={26} />
@@ -63,66 +62,9 @@ export function Stats({ t }: { t: Dict }) {
   );
 }
 
-const caseTints = ["bg-ink text-bone", "bg-volt text-white", "bg-bronze-deep text-white", "bg-marker text-ink"];
-
-export function WorkGrid({ t, limit }: { t: Dict; limit?: number }) {
-  const cases = limit ? t.workPage.cases.slice(0, limit) : t.workPage.cases;
-  return (
-    <div className="grid gap-6 md:grid-cols-2">
-      {cases.map((c, i) => (
-        <Reveal key={i} delay={(i % 2) * 100} className={i % 2 ? "md:mt-20" : ""}>
-          <article>
-            <div className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl ${caseTints[i % 4]}`}>
-              <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:48px_48px]" />
-              <Scribble variant={i % 2 ? "loop" : "arrow"} animate={false} className="absolute -end-6 -bottom-6 w-48 opacity-60" />
-              <span className="relative font-mono text-sm">{t.workPage.placeholderNote}</span>
-            </div>
-            <div className="mt-5">
-              <h3 className="text-xl font-semibold">{c.title}</h3>
-              <p className="mt-1 text-sm text-muted">{c.industry} · {c.service}</p>
-            </div>
-          </article>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export function LogoStrip({ title, placeholder }: { title: string; placeholder: string }) {
-  return (
-    <div>
-      <p className="text-center font-mono text-xs tracking-[0.16em] text-muted uppercase">{title}</p>
-      <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="flex h-20 items-center justify-center rounded-2xl border border-dashed border-line font-mono text-xs text-muted">
-            {placeholder.replace("]", ` ${i + 1}]`)}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function WhyGrid({ items }: { items: { title: string; body: string; proof: string }[] }) {
-  return (
-    <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-      {items.map((w, i) => (
-        <Reveal key={w.title} delay={(i % 2) * 80} className="border-t-2 border-ink pt-7">
-          <h3 className="font-display text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">{w.title}</h3>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-2">{w.body}</p>
-          <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-bronze-deep">
-            <Shield size={16} className="shrink-0" />
-            {w.proof}
-          </p>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
 export function Certs({ items, dark = false }: { items: { name: string; detail: string }[]; dark?: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
       {items.map((c, i) => (
         <Reveal key={c.name} delay={i * 60}>
           <div className={`flex h-full flex-col items-center rounded-3xl p-6 text-center ${dark ? "bg-graphite" : "bg-white shadow-[0_1px_0_#E4E0D6]"}`}>

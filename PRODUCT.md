@@ -18,7 +18,7 @@ Talos (formerly Virtual IP) is an enterprise technology services company. The we
 
 - **Security built into everything:** ISO 27001 and SOC 2 Type II certified; security is part of design, development and deployment, not an add-on.
 - **Production AI, not pilots:** AI engineers who ship real systems with measurable business impact.
-- **Scale and 24/7 delivery:** 800+ engineers and specialists across 4 global delivery hubs.
+- **Scale and 24/7 delivery:** 800+ professionals, 150+ of them in AI, across 4 global delivery hubs.
 - **Regional fit for the GCC:** full Arabic (RTL) site, knowledge of regional regulation, overlapping working hours with GCC, US and EU clients.
 
 The name comes from Talos, the bronze guardian of Greek myth — the first intelligent machine, built to protect.
@@ -29,8 +29,8 @@ Visitors arrive from search, referrals and outbound sales, often on desktop at w
 
 ## Capabilities and Constraints
 
-- Five services, each with its own page: AI Automation, AI & Data, Cloud & DevOps, App Development, Cybersecurity.
-- Pages: Home, Services, 5 service pages, Work, Insights, About, Careers, Contact, Legal (privacy, terms, cookies).
+- Nine service categories, each with its own page and sub-services: AI & Data Innovation, Cloud & Infrastructure, Engineering, Advisory & Strategy, Cybersecurity, Solution Implementation, Optimisation & Quality, Engagement Models, Business Enablement.
+- Pages: Home, Services, 9 service pages, Work, Insights, About, Careers, Contact, Legal (privacy, terms, cookies).
 - Bilingual: English (`/en`) and Arabic (`/ar`, right-to-left). All copy lives in `src/content/en.ts` and `src/content/ar.ts`; Arabic must mirror the English structure. Arabic needs native-speaker review.
 - Stack: Next.js 16 (App Router, Cache Components) + Tailwind CSS 4, deployed on Vercel from `main`.
 - Contact form posts to `/api/contact`, which submits to a HubSpot form (needs `HUBSPOT_PORTAL_ID`, `HUBSPOT_FORM_GUID`).
@@ -44,9 +44,11 @@ Visitors arrive from search, referrals and outbound sales, often on desktop at w
 
 ## Evidence on Hand
 
-Confirmed real by the owner: 17+ years, 800+ engineers & specialists, 73% client retention, 4 global delivery hubs; ISO 27001, SOC 2 Type II, AWS Advanced Consulting Partner, Microsoft (Digital & App Innovation), Google Cloud Premier Partner ecosystem, Forbes Technology Council member.
+Confirmed real by the owner: 18+ years, 800+ professionals, 150+ AI professionals, 73% of clients return for long-term partnerships; ISO 27001, SOC 2 Type II, ISO 20000, ISO 9001, CMMI DEV 3; official partner of OpenAI and Anthropic; AWS Advanced Consulting Partner, Microsoft (Digital & App Innovation), Google Cloud Premier Partner ecosystem, Salesforce; Inc. 5000, Top 15 Inspiring Workplaces 2026, TITAN Business Platinum (AI & Automation), Financial Times, Mogul People Leader, Forbes Coaches Council and Technology Council. Clients (named on the site): Signal, Groupon, ABB, Knowles, Sterne, Lumatax, Canvs, Live More, Pendulum, Crowd Biotic, Adventise Risk, Sway, Southern, Oserison, Union Marlee, Futureprenure, BBJ, Centereys, Profitoptics. Case studies, results by industry, and two client quotes (Signal, Tenexity) are in the content files.
 
-Not yet provided — do not fabricate: client logos, case studies, testimonials, contact details (phone, email, offices), delivery-hub cities, careers email, legal policy text, articles for Insights. These appear as `[BRACKETED]` placeholders in the content files.
+Brand marks: partner logos and the Groupon and ABB marks are bundled as single-colour SVGs in `src/content/brandMarks.ts`. Other clients show as typeset wordmarks until their own logo files are added (`public/logos/clients/`, then `logo` in `src/content/clients.ts`).
+
+Not yet provided, do not fabricate: contact details (phone, email, offices), delivery-hub cities, careers email, legal policy text, articles for Insights, whitepaper and webinar files. These appear as `[BRACKETED]` placeholders or link to the contact form.
 
 ## Product Principles
 

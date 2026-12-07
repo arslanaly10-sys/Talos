@@ -21,10 +21,21 @@ export const Bolt = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...ba
 export const Code = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>);
 export const Data = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg>);
 
+export const Compass = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><circle cx="12" cy="12" r="9.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>);
+export const Puzzle = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="3.75" /></svg>);
+export const Gauge = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><path d="M3.5 17a9 9 0 1 1 17 0" /><path d="m12 14 4-5" /><circle cx="12" cy="14" r="1.5" fill="currentColor" /></svg>);
+export const Team = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.5-3.6 3.2-6 6.5-6s6 2.4 6.5 6" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.5c1.7.9 2.8 2.9 3 5.5" /></svg>);
+export const Briefcase = ({ size = 24, ...p }: P) => (<svg viewBox="0 0 24 24" {...base(size)} {...p}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M3 13h18" /></svg>);
+export const Quote = ({ size = 32, ...p }: P) => (<svg viewBox="0 0 32 24" width={size} height={size * 0.75} fill="currentColor" aria-hidden {...p}><path d="M0 24V13.7C0 5.9 4.2 1.3 12.2 0l1.2 3.9C9 5.2 6.9 7.7 6.7 11.4H12V24zm18.6 0V13.7C18.6 5.9 22.8 1.3 30.8 0L32 3.9c-4.4 1.3-6.5 3.8-6.7 7.5h5.3V24z" /></svg>);
+
 export const serviceIcon = {
-  "ai-automation": Bolt,
-  "ai-data": Data,
-  "cloud-devops": Cloud,
-  "app-development": Code,
+  "ai-data": Bolt,
+  "cloud-infrastructure": Cloud,
+  engineering: Code,
+  "advisory-strategy": Compass,
   cybersecurity: Shield,
+  "solution-implementation": Puzzle,
+  "optimization-quality": Gauge,
+  "engagement-models": Team,
+  "business-enablement": Briefcase,
 } as const;

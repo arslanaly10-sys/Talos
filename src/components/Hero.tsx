@@ -15,9 +15,9 @@ function Float({ pos, rot, delay = 0, children, mobile = false }: { pos: string;
 const card = "rounded-[18px] bg-white shadow-[0_24px_40px_-20px_rgba(15,17,21,0.35)]";
 
 /*
- * One floating object per service:
- * AI Automation (chip), AI & Data (pipeline), Cloud & DevOps (cloud),
- * App Development (deploy terminal), Cybersecurity (bronze lock).
+ * One floating object per core practice:
+ * AI (chip), Data (pipeline), Cloud (cloud),
+ * Engineering (deploy terminal), Cybersecurity (bronze lock).
  */
 export function Hero({ t, locale }: { t: Dict; locale: "en" | "ar" }) {
   const c = t.hero.cards;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getI18n } from "@/lib/i18n";
-import { PageHero } from "@/components/Section";
-import { WorkGrid, LogoStrip } from "@/components/Blocks";
+import { PageHero, SectionHead } from "@/components/Section";
+import { Stories, ResultsTable, CaseList, ClientWall } from "@/components/Proof";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -14,10 +14,20 @@ export default async function Work() {
   return (
     <>
       <PageHero eyebrow={w.eyebrow} title={w.title} intro={w.intro} />
-      <section className="px-6 pb-28 sm:px-10">
+      <section className="px-6 pb-24 sm:px-10">
+        <div className="mx-auto max-w-[1328px]"><Stories t={t} /></div>
+      </section>
+      <section className="bg-sand px-6 py-24 sm:px-10 lg:py-32">
         <div className="mx-auto max-w-[1328px]">
-          <WorkGrid t={t} />
-          <div className="mt-28"><LogoStrip title={t.home.logosTitle} placeholder={t.workPage.logoPlaceholder} /></div>
+          <SectionHead eyebrow={t.home.resultsEyebrow} title={w.resultsTitle} />
+          <div className="mt-14"><ResultsTable t={t} /></div>
+        </div>
+      </section>
+      <section className="px-6 py-24 sm:px-10 lg:py-32">
+        <div className="mx-auto max-w-[1328px]">
+          <SectionHead eyebrow={w.caseStudy} title={w.caseStudiesTitle} />
+          <div className="mt-12"><CaseList t={t} /></div>
+          <div className="mt-28"><ClientWall title={w.clientsTitle} /></div>
         </div>
       </section>
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getI18n } from "@/lib/i18n";
 import { PageHero } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
+import { SplitButton } from "@/components/SplitButton";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -11,11 +12,24 @@ export async function generateMetadata(): Promise<Metadata> {
 const tints = ["bg-volt text-white", "bg-bronze text-white", "bg-ink text-bone"];
 
 export default async function Insights() {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const p = t.insightsPage;
   return (
     <>
       <PageHero eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
+      <section className="px-6 pb-16 sm:px-10">
+        <div className="mx-auto grid max-w-[1328px] gap-6 md:grid-cols-2">
+          {p.resources.map((r, i) => (
+            <Reveal key={r.title} delay={i * 80} className={`flex flex-col justify-between gap-12 rounded-3xl p-8 sm:p-10 ${i ? "bg-volt text-white" : "bg-ink text-bone"}`}>
+              <div>
+                <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs">{r.kind}</span>
+                <h2 className="font-display mt-6 text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">{r.title}</h2>
+              </div>
+              <SplitButton href={`/${locale}/contact?service=ai-data`} tone="outline-light" className="self-start">{r.cta}</SplitButton>
+            </Reveal>
+          ))}
+        </div>
+      </section>
       <section className="px-6 pb-28 sm:px-10">
         <div className="mx-auto grid max-w-[1328px] gap-6 md:grid-cols-3">
           {p.topics.map((a, i) => (
@@ -25,7 +39,7 @@ export default async function Insights() {
                   <span className="rounded-full bg-white/20 px-3 py-1 font-mono text-xs">{a.tag}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h2 className="text-xl font-semibold">{a.title}</h2>
+                  <h3 className="text-xl font-semibold">{a.title}</h3>
                   <span className="mt-auto pt-6 font-mono text-xs tracking-[0.14em] text-muted uppercase">{p.soon}</span>
                 </div>
               </article>
