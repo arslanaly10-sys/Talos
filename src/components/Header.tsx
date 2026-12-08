@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { ArrowUpRight, Menu, Close } from "./Icons";
 import type { Dict } from "@/content/en";
 
@@ -75,8 +75,8 @@ export function Header({ locale, nav }: Props) {
         >
           <Link href={`/${locale}`} className="flex items-center gap-2.5" aria-label={nav.homeLabel}>
             <LogoMark />
-            <span className="flex flex-col leading-tight">
-              <span className="wordmark font-display text-lg font-extrabold max-[400px]:sr-only">Talos</span>
+            <span className="flex flex-col gap-1 leading-tight">
+              <Wordmark className="h-[17px] w-auto self-start text-ink max-[400px]:hidden" />
               <span className="hidden text-xs text-muted sm:block lg:hidden xl:block">{nav.tagline}</span>
             </span>
           </Link>

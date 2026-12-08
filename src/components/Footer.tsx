@@ -1,3 +1,4 @@
+import { Wordmark } from "./Logo";
 import Link from "next/link";
 import type { Dict } from "@/content/en";
 import { services } from "@/content/en";
@@ -82,8 +83,8 @@ export async function Footer({ locale, t }: { locale: "en" | "ar"; t: Dict }) {
       </div></div>
 
       {/* Giant wordmark */}
-      <div aria-hidden="true" dir="ltr" className="wordmark font-display pointer-events-none select-none pb-[0.04em] text-center text-[22vw] leading-none font-black tracking-[-0.05em] text-bronze">
-        TALOS
+      <div dir="ltr" className="pointer-events-none select-none px-6 pt-4 pb-8 text-bronze sm:px-10 lg:px-14 lg:pb-12">
+        <Wordmark className="mx-auto block h-auto w-full max-w-[1600px]" />
       </div>
     </footer>
   );
