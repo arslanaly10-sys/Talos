@@ -6,6 +6,7 @@ const paths = [
   "",
   "/services",
   ...services.map((s) => `/services/${s}`),
+  "/ai-agents",
   "/work",
   ...Object.keys(en.workPage.casePages).map((s) => `/work/${s}`),
   "/insights",
